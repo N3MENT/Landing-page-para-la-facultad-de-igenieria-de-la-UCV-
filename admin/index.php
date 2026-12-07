@@ -1,0 +1,82 @@
+<?php
+require_once dirname(__FILE__) . '/../includes/functions.php';
+requiereAdmin();
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Panel Docente - <?php echo APP_NAME; ?></title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="admin-wrap">
+        <aside class="admin-sidebar">
+            <h3>Panel Docente</h3>
+            <ul>
+                <li><a href="index.php" class="activo">Dashboard</a></li>
+                <li><a href="horarios.php">Horarios</a></li>
+                <li><a href="eventos.php">Eventos</a></li>
+                <li><a href="textos.php">Textos y Contenidos</a></li>
+                <li><a href="galeria.php">Reseñas</a></li>
+                <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
+                <li><a href="pensum.php">Pensum</a></li>
+                <li><a href="index.php?tab=programas">Ver programas</a></li>
+                <li><a href="#entorno">Contacto / Visita</a></li>
+                <li><a href="credenciales.php">Cambiar Clave/Usuario</a></li>
+            </ul>
+            <br>
+            <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
+        </aside>
+        <main class="admin-main">
+            <h1>Panel de Administración Docente</h1>
+            <a class="btn-volver" href="../index.php">← Volver al sitio público</a>
+
+            <div class="msg">
+                Bienvenido, <strong><?php echo h(isset($_SESSION['admin_user']) ? $_SESSION['admin_user'] : ''); ?></strong>.
+                Gestione el sitio desde los módulos del menú izquierdo.
+            </div>
+
+            <div class="grupo">
+                <h3>Acciones Rápidas</h3>
+                <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                    <a class="btn-guardar" href="horarios.php">Gestionar Horarios</a>
+                    <a class="btn-guardar" href="eventos.php">Gestionar Eventos</a>
+                    <a class="btn-guardar" href="textos.php">Editar Textos</a>
+                    <a class="btn-guardar" href="perfiles.php">Modificar Perfil / Bibliografía</a>
+                    <button class="btn-guardar" onclick="actualizarSitio()">Actualizar Sitio</button>
+                </div>
+            </div>
+
+            <div class="grupo">
+                <h3>Módulos Disponibles</h3>
+                <div class="modulos" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px;">
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Horarios de Cursado</h4>
+                        <p style="color:#555;font-size:0.9rem;">Asignaturas, días, horas, aulas y profesores.</p>
+                        <a class="btn-guardar" href="horarios.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Almanaque de Eventos</h4>
+                        <p style="color:#555;font-size:0.9rem;">Eventos académicos, feriados, charlas y fechas.</p>
+                        <a class="btn-guardar" href="eventos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Textos y Contenidos</h4>
+                        <p style="color:#555;font-size:0.9rem;">Edite todos los placeholders del sitio.</p>
+                        <a class="btn-guardar" href="textos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    function actualizarSitio() {
+        if (confirm('¿Recargar el sitio público para aplicar cambios?')) {
+            window.location.href = '../index.php';
+        }
+    }
+    </script>
+</body>
+</html>

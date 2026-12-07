@@ -1,0 +1,19 @@
+# Protección básica del sitio
+Options -Indexes
+
+<FilesMatch "\.(inc|php)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Headers CSP permisivos para evitar problemas con extensiones de navegador
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; style-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self';"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# URL amigables opcionales (comentar si el servidor no soporta mod_rewrite)
+# RewriteEngine On
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php [L]

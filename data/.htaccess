@@ -1,0 +1,5 @@
+# Protección de datos - denegar acceso directo
+<FilesMatch "\.(json|php|txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
