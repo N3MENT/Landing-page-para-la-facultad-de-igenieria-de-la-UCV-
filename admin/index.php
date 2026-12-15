@@ -6,6 +6,7 @@ requiereAdmin();
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panel Docente - <?php echo APP_NAME; ?></title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -18,7 +19,10 @@ requiereAdmin();
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php">Reseñas</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
                 <li><a href="index.php?tab=programas">Ver programas</a></li>
@@ -43,6 +47,7 @@ requiereAdmin();
                     <a class="btn-guardar" href="horarios.php">Gestionar Horarios</a>
                     <a class="btn-guardar" href="eventos.php">Gestionar Eventos</a>
                     <a class="btn-guardar" href="textos.php">Editar Textos</a>
+                    <a class="btn-guardar" href="centro-estudiantes.php">Centro de Estudiantes</a>
                     <a class="btn-guardar" href="perfiles.php">Modificar Perfil / Bibliografía</a>
                     <button class="btn-guardar" onclick="actualizarSitio()">Actualizar Sitio</button>
                 </div>
@@ -65,6 +70,11 @@ requiereAdmin();
                         <h4 style="margin-top:0;color:var(--azul-profundo);">Textos y Contenidos</h4>
                         <p style="color:#555;font-size:0.9rem;">Edite todos los placeholders del sitio.</p>
                         <a class="btn-guardar" href="textos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Centro de Estudiantes</h4>
+                        <p style="color:#555;font-size:0.9rem;">Textos, junta directiva, recursos, contacto y fotografías.</p>
+                        <a class="btn-guardar" href="centro-estudiantes.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
                     </div>
                 </div>
             </div>

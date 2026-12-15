@@ -3,7 +3,7 @@
 <section id="noticias" class="noticias">
     <div class="noticia-lider">
         <div class="imagen-lider">
-            <img src="<?php echo placeholder('NOTICIA_LIDER_IMG'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_LIDER]">
+            <img data-src="<?php echo placeholder('NOTICIA_LIDER_IMG'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_LIDER]" class="lazy" width="800" height="450">
         </div>
         <div class="texto-lider">
             <h3><?php echo placeholder('NOTICIA_LIDER_TITULO'); ?></h3>
@@ -14,7 +14,7 @@
     <div class="noticias-secundarias">
         <div class="noticia-card">
             <div class="imagen-card">
-                <img src="<?php echo placeholder('IMAGEN_NOTICIA_2'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_2]">
+                <img data-src="<?php echo placeholder('IMAGEN_NOTICIA_2'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_2]" class="lazy" width="400" height="300">
             </div>
             <div class="info-card">
                 <span class="categoria"><?php echo placeholder('CATEGORIA_NOTICIA_2'); ?></span>
@@ -24,7 +24,7 @@
         </div>
         <div class="noticia-card">
             <div class="imagen-card">
-                <img src="<?php echo placeholder('IMAGEN_NOTICIA_3'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_3]">
+                <img data-src="<?php echo placeholder('IMAGEN_NOTICIA_3'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_3]" class="lazy" width="400" height="300">
             </div>
             <div class="info-card">
                 <span class="categoria"><?php echo placeholder('CATEGORIA_NOTICIA_3'); ?></span>
@@ -34,7 +34,7 @@
         </div>
         <div class="noticia-card">
             <div class="imagen-card">
-                <img src="<?php echo placeholder('IMAGEN_NOTICIA_4'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_4]">
+                <img data-src="<?php echo placeholder('IMAGEN_NOTICIA_4'); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_4]" class="lazy" width="400" height="300">
             </div>
             <div class="info-card">
                 <span class="categoria"><?php echo placeholder('CATEGORIA_NOTICIA_4'); ?></span>

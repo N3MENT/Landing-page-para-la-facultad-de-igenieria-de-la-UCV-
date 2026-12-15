@@ -1,6 +1,9 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
+
+global $repository;
 
 $msg = '';
 
@@ -17,7 +20,7 @@ if (isset($_POST['indice_editar']) && is_numeric($_POST['indice_editar'])) {
     $modoEditar = true;
 }
 if ($modoEditar && $indiceEditar !== null) {
-    $todos = Storage::read('eventos');
+    $todos = $repository->read('eventos');
     if (isset($todos[$indiceEditar])) {
         $registroEditar = $todos[$indiceEditar];
     }
@@ -25,7 +28,7 @@ if ($modoEditar && $indiceEditar !== null) {
 
 if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     if (isset($_GET['csrf_token']) && verificarCsrf($_GET['csrf_token'])) {
-        Storage::delete('eventos', (int)$_GET['eliminar']);
+        $repository->delete('eventos', (int)$_GET['eliminar']);
         header('Location: eventos.php?msg=eliminado');
         exit;
     } else {
@@ -47,26 +50,27 @@ if (isset($_POST['guardar_evento'])) {
             'descripcion' => isset($_POST['descripcion']) ? $_POST['descripcion'] : ''
         );
         if ($modoEditar && $indiceEditar !== null) {
-            Storage::update('eventos', $indiceEditar, $registro);
+            $repository->update('eventos', $indiceEditar, $registro);
             $msg = 'Evento actualizado.';
-            $todos = Storage::read('eventos');
+            $todos = $repository->read('eventos');
             if (isset($todos[$indiceEditar])) {
                 $registroEditar = $todos[$indiceEditar];
             }
         } else {
-            Storage::append('eventos', $registro);
+            $repository->append('eventos', $registro);
             $msg = 'Evento creado.';
         }
     }
 }
 
 $categorias = array('Académico', 'Inscripción', 'Examen', 'Feriado', 'Charla/Taller');
-$eventos = Storage::read('eventos');
+$eventos = $repository->read('eventos');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Eventos - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -79,6 +83,9 @@ $eventos = Storage::read('eventos');
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php" class="activo">Eventos</a></li>
                 <li><a href="textos.php">Textos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>

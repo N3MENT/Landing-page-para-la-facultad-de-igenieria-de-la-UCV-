@@ -1,0 +1,609 @@
+[2026-12-08 14:42:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:13] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:13] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:13] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:13] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:13] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:13] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:42:14] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:42:14] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:44] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:44] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:44] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:44] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:45] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:45] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:46] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:46] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:47] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:48] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:48] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:49] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:49] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:49] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:49] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:49] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:49] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:51] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:51] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:45:53] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:45:53] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:46:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:46:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:46:15] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:46:15] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:46:22] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:46:22] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:46:26] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:46:26] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:15] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:15] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:27] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:27] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:33] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:33] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:33] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:33] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:33] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:33] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:50:33] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:50:33] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:08] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:08] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:10] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:10] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:10] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:10] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:11] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:11] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-08 14:51:12] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\programas.php:7 | Call to undefined method RepositoryFactory::getInstance()
+[2026-12-08 14:51:12] [FATAL_ERROR] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74 | Uncaught ArgumentCountError: Too few arguments to function error_handler(), 4 passed and exactly 5 expected in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php:74
+Stack trace:
+#0 [internal function]: error_handler(2, 'http_response_c...', 'C:\\Users\\diego\\...', 66)
+#1 C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\error_handler.php(66): http_response_code(500)
+#2 [internal function]: exception_handler(Object(Error))
+#3 {main}
+  thrown
+[2026-12-10 13:34:25] [FATAL_ERROR] IP: UNKNOWN | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\repository.php:20 | Cannot redeclare interface RepositoryInterface (previously declared in C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\includes\repository.php:20)
+[2026-12-10 16:31:10] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:31:13] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:31:13] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:31:26] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:31:35] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:31:53] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-10 16:32:24] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:133 | Call to undefined function valor_contenido()
+[2026-12-11 13:55:08] [EXCEPTION] IP: ::1 | C:\Users\diego\OneDrive\Desktop\pagina para la facultad de ingenieria de la UCV\admin\biblioteca.php:134 | Call to undefined function valor_contenido()

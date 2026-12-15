@@ -1,35 +1,54 @@
 <?php require_once dirname(__FILE__) . '/../config/config.php'; ?>
+        </main>
     </div>
 
     <!-- Footer Institucional -->
     <footer class="footer">
-        <div class="footer-bloque-izq">
-            <div class="escudo-footer">[ESPACIO_ESCUDO_PIE]</div>
-            <div class="datos-footer">
-                <div><strong><?php echo placeholder('NOMBRE_INSTITUCION'); ?></strong></div>
-                <div><?php echo placeholder('DIRECCION'); ?></div>
-                <div>Tel: <?php echo placeholder('TELEFONO'); ?></div>
-                <div><?php echo placeholder('COPYRIGHT'); ?></div>
+        <?php
+        $logoEscuela = isset($CONTENIDO['LOGO_ESCUELA_URL']) ? $CONTENIDO['LOGO_ESCUELA_URL'] : '';
+        $logoEscuelaValido = ($logoEscuela !== '' && strpos($logoEscuela, '{{') === false);
+        $logosOtros = isset($CONTENIDO['LOGOS_OTROS_URL']) ? $CONTENIDO['LOGOS_OTROS_URL'] : '';
+        $logosOtrosValido = ($logosOtros !== '' && strpos($logosOtros, '{{') === false);
+        ?>
+        <div class="footer-interior">
+            <div class="footer-bloque-superior">
+                <div class="enlaces-footer">
+                    <div class="col-enlaces">
+                        <h4>Institucional</h4>
+                        <ul>
+                            <li><a href="#"><?php echo placeholder('ENLACE_INST_1'); ?></a></li>
+                            <li><a href="#"><?php echo placeholder('ENLACE_INST_2'); ?></a></li>
+                            <li><a href="#"><?php echo placeholder('ENLACE_INST_3'); ?></a></li>
+                        </ul>
+                    </div>
+                    <div class="col-enlaces">
+                        <h4>Legales</h4>
+                        <ul>
+                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_1'); ?></a></li>
+                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_2'); ?></a></li>
+                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_3'); ?></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <?php if ($logosOtrosValido): ?>
+                <div class="footer-logos-otros">
+                    <img src="<?php echo h($logosOtros); ?>" alt="Otros logos institucionales">
+                </div>
+                <?php endif; ?>
             </div>
-        </div>
-        <div class="footer-bloque-der">
-            <div class="enlaces-footer">
-                <div class="col-enlaces">
-                    <h4>Institucional</h4>
-                    <ul>
-                        <li><a href="#"><?php echo placeholder('ENLACE_INST_1'); ?></a></li>
-                        <li><a href="#"><?php echo placeholder('ENLACE_INST_2'); ?></a></li>
-                        <li><a href="#"><?php echo placeholder('ENLACE_INST_3'); ?></a></li>
-                    </ul>
+
+            <div class="footer-final">
+                <div class="datos-footer">
+                    <div><strong><?php echo placeholder('NOMBRE_INSTITUCION'); ?></strong></div>
+                    <div><?php echo placeholder('DIRECCION'); ?></div>
+                    <div>Tel: <?php echo placeholder('TELEFONO'); ?></div>
+                    <div><?php echo placeholder('COPYRIGHT'); ?></div>
                 </div>
-                <div class="col-enlaces">
-                    <h4>Legales</h4>
-                    <ul>
-                        <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_1'); ?></a></li>
-                        <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_2'); ?></a></li>
-                        <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_3'); ?></a></li>
-                    </ul>
+                <?php if ($logoEscuelaValido): ?>
+                <div class="escudo-footer">
+                    <img src="<?php echo h($logoEscuela); ?>" alt="Logo Escuela de Ingeniería">
                 </div>
+                <?php endif; ?>
             </div>
         </div>
     </footer>

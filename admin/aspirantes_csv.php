@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
 
 if (isset($_GET['csrf_token']) && !verificarCsrf($_GET['csrf_token'])) {
@@ -7,7 +8,8 @@ if (isset($_GET['csrf_token']) && !verificarCsrf($_GET['csrf_token'])) {
     exit;
 }
 
-$inscripciones = Storage::read('inscripciones');
+$repository = RepositoryFactory::getRepository();
+$inscripciones = $repository->read('inscripciones');
 
 header('Content-Type: text/csv; charset=UTF-8');
 header('Content-Disposition: attachment; filename="aspirantes_' . date('Ymd_His') . '.csv"');

@@ -11,6 +11,7 @@ header('Content-Type: text/html; charset=UTF-8');
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Diagnóstico de Servidor - Facultad de Ingeniería</title>
     <style>
         body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:30px;padding:20px;line-height:1.6;}

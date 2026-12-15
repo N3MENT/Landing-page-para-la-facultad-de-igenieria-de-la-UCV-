@@ -1,7 +1,10 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
 require_once dirname(__FILE__) . '/../config/config.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
+
+global $repository, $CONTENIDO;
 
 $msg = '';
 
@@ -9,7 +12,6 @@ if (isset($_POST['guardar_gallery'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
         $msg = 'Token de seguridad inválido.';
     } else {
-        global $CONTENIDO;
         $galeria = array();
         $dirImg = dirname(__FILE__) . '/../data/galeria/';
         if (!is_dir($dirImg)) {
@@ -30,8 +32,8 @@ if (isset($_POST['guardar_gallery'])) {
             $CONTENIDO['NOMBRE_IMAGEN_' . $i] = $nombre;
             $CONTENIDO['REESENA_' . $i] = $resena;
         }
-        $ok1 = Storage::write('config_textos', $CONTENIDO);
-        $ok2 = Storage::write('config_galeria', $galeria);
+        $ok1 = $repository->write('config_textos', $CONTENIDO);
+        $ok2 = $repository->write('config_galeria', $galeria);
         if ($ok1 && $ok2) {
             $msg = 'Reseñas actualizadas correctamente.';
         } else {
@@ -41,7 +43,7 @@ if (isset($_POST['guardar_gallery'])) {
 }
 
 // Cargar datos existentes
-$datosGaleria = Storage::read('config_galeria');
+$datosGaleria = $repository->read('config_galeria');
 if (is_string($datosGaleria) && $datosGaleria !== '') {
     $datosGaleria = @unserialize($datosGaleria);
 }
@@ -61,6 +63,7 @@ for ($i = 1; $i <= 3; $i++) {
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reseñas - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -73,7 +76,10 @@ for ($i = 1; $i <= 3; $i++) {
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php" class="activo">Reseñas</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>

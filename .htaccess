@@ -17,3 +17,22 @@ Options -Indexes
 # RewriteCond %{REQUEST_FILENAME} !-f
 # RewriteCond %{REQUEST_FILENAME} !-d
 # RewriteRule ^(.*)$ index.php [L]
+# --- Límites de subida para la biblioteca (solo aplica con Apache + mod_php) ---
+<IfModule php_module>
+    php_value upload_max_filesize 32M
+    php_value post_max_size 40M
+    php_value max_execution_time 120
+    php_value memory_limit 256M
+</IfModule>
+<IfModule php7_module>
+    php_value upload_max_filesize 32M
+    php_value post_max_size 40M
+    php_value max_execution_time 120
+    php_value memory_limit 256M
+</IfModule>
+<IfModule mod_php.c>
+    php_value upload_max_filesize 32M
+    php_value post_max_size 40M
+    php_value max_execution_time 120
+    php_value memory_limit 256M
+</IfModule>

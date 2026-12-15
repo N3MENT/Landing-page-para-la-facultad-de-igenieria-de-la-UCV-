@@ -9,7 +9,9 @@ define('DATA_DIR', dirname(__FILE__) . '/../data/');
 
 // Credenciales iniciales del panel docente (CAMBIAR EN PRIMER USO)
 define('ADMIN_USER', 'admin');
-define('ADMIN_PASS', '00000000');
+// Hash bcrypt de la contraseña inicial (cambiar en primer uso desde el panel)
+define('ADMIN_PASS_HASH', '$2y$12$LO0vDEVhKPpgSS4NqI23DemYXqaraSnAA/Kh/VBgEUJ8QYNiv5xca');
+
 
 // Sesión
 define('SESSION_NAME', 'facultad_admin');
@@ -34,8 +36,14 @@ $CONTENIDO = array(
     // Hero
     'HERO_VIDEO_URL' => '{{HERO_VIDEO_URL}}',
     'HERO_POSTER_URL' => '{{HERO_POSTER_URL}}',
+    'HERO_IMAGEN_URL' => '{{HERO_IMAGEN_URL}}',
     'TITULO_FACULTAD' => '{{TITULO_FACULTAD}}',
     'SUBTITULO_HERO' => '{{SUBTITULO_HERO}}',
+
+    // Logos
+    'LOGO_ISOTIPO_URL' => '{{LOGO_ISOTIPO_URL}}',
+    'LOGO_ESCUELA_URL' => '{{LOGO_ESCUELA_URL}}',
+    'LOGOS_OTROS_URL' => '{{LOGOS_OTROS_URL}}',
 
     // CTA
     'CTA_INSCRIPCION' => '{{CTA_INSCRIPCION}}',
@@ -54,6 +62,44 @@ $CONTENIDO = array(
     'PILAR_2' => '{{PILAR_2}}',
     'PILAR_3' => '{{PILAR_3}}',
     'PILAR_4' => '{{PILAR_4}}',
+
+    // Misión, Visión y Valores
+    'MISION_TEXTO' => '{{MISION_TEXTO}}',
+    'VISION_TEXTO' => '{{VISION_TEXTO}}',
+    'VALORES_TEXTO' => '{{VALORES_TEXTO}}',
+
+    // Investigación (página propia)
+    'INV_EYEBROW' => 'Área de Investigación',
+    'INV_TITULO' => 'Investigación',
+    'INV_INTRO' => 'Un espacio para el avance del conocimiento, la producción científica y la búsqueda de soluciones a los problemas de nuestro entorno.',
+    'INV_DIRECCION_TITULO' => 'Dirección de Investigación',
+    'INV_DIRECCION_SUBTITULO' => 'La investigación como función esencial de la Universidad.',
+    'INV_DIRECCION_LEAD_TITULO' => 'Una función esencial',
+    'INV_DIRECCION_LEAD' => 'Sistema abierto y flexible, responsable de implementar las políticas de investigación en armonía con los principios académicos de la institución.',
+    'INV_DIRECCION_TEXTO_1' => 'La investigación constituye una función esencial de la Universidad, tanto para el avance del conocimiento como para su aplicación y solución a problemas específicos. Representa un sistema abierto y flexible, responsable de implementar las políticas de investigación, en armonía con los principios académicos que sustentan la Universidad en su rol generador del conocimiento, realizando actividades para actualización, revisión y ajustes de la investigación en forma focalizada y en el marco de los estándares nacionales e internacionales tradicionalmente aceptados y reconocidos por la comunidad científica, tecnológica y disciplinaria, por los términos de referencia que determinan la acreditación de esas actividades a nivel institucional.',
+    'INV_DIRECCION_TEXTO_2' => 'Lo anterior se materializa mediante investigaciones de excelencia fundamentadas en el desarrollo de un pensamiento crítico y autónomo que respondan a los desafíos de un entorno dinámico, que mejore la calidad de vida de las personas y de la institución con base en la valoración del ser humano, el desarrollo de la creatividad y la cooperación interinstitucional, comunitaria y empresarial.',
+    'INV_MV_TITULO' => 'Misión y Visión',
+    'INV_MV_SUBTITULO' => 'El compromiso del área de investigación con la formación y la sociedad.',
+    'INV_MISION_TITULO' => 'Misión',
+    'INV_MISION_TEXTO' => 'Formación de personal altamente calificado mediante el desarrollo de investigaciones imbricadas en la producción y difusión del saber, en estrecha vinculación con los programas académicos de Pregrado y Posgrado, a través de la generación de soluciones a problemas socioeconómicos, culturales y políticos que promuevan a un ser humano integral.',
+    'INV_VISION_TITULO' => 'Visión',
+    'INV_VISION_TEXTO' => 'Se representa en ser un centro para la reflexión que contribuya con el proceso de construcción de una comunidad académica y creativa, orientada a garantizar la pertinencia y eficiencia de la sociedad de un ser humano armoniosamente relacionado con su entorno regional, nacional y global.',
+    'INV_LINEAS_TITULO' => 'Líneas de Investigación',
+    'INV_LINEAS_INTRO' => 'Las Líneas de Investigación Institucionales constituyen aspectos fundamentales que determinan la identidad y la razón de ser de las instituciones. Expresan la actividad científica y académica del contexto y se manifiestan a través de los distintos aspectos estructurales, organizacionales, filosóficos y académicos que conforman y expresan la institución, instituyéndose en determinantes de la actividad científica que se cumple en todas y cada una de las instancias, equipos y centros de investigación.',
+    'INV_LINEA_1_TITULO' => 'Línea de Investigación Institucional',
+    'INV_LINEA_1_TEXTO' => 'Es una plataforma teórica, conceptual y metodológica que tiene un compromiso sistemático institucional para generar corrientes de pensamiento cuyos avances y definiciones permitan enriquecer la producción y la divulgación de conocimientos.',
+    'INV_LINEA_2_TITULO' => 'Líneas de Investigación Asociada',
+    'INV_LINEA_2_TEXTO' => 'Para la determinación de las líneas asociadas de investigación se articularon las áreas temáticas, de las cuales además se desprenden los tópicos emergentes correspondientes a cada una de las líneas matrices de investigación previamente definidas.',
+    'INV_LINEA_3_TITULO' => 'Áreas Temáticas',
+    'INV_LINEA_3_TEXTO' => 'Uno de los criterios que permite definir tanto las líneas institucionales como las líneas asociadas es la identificación de un área temática del cual forman parte. Esa identificación propicia variadas investigaciones y la interactividad intelectual e investigativa.',
+    'INV_POLITICAS_TITULO' => 'Políticas de Investigación',
+    'INV_POLITICAS_SUBTITULO' => 'Orientadas a organizar, coordinar, fomentar y apoyar la actividad investigativa de la institución.',
+    'INV_POLITICAS_TEXTO' => 'Las políticas de investigación están dirigidas a organizar la actividad investigativa, coordinar, fomentar y apoyar las actividades desarrolladas por las unidades académicas y los investigadores de la Universidad en las distintas áreas del conocimiento, lo cual conduce a la producción de conocimientos y su transferencia a los sectores prioritarios de la sociedad. A largo plazo se espera construir una nueva práctica de investigación comprometida, endógena, dialógica, transdisciplinaria, colectiva y activa que produzca conocimiento situado y pertinente para la vida. Se trata de consolidar los mecanismos existentes a través de los cuales se desarrollan las actividades de investigación, así como construir y consolidar aquellos que sean necesarios para una gestión que permita potenciar las capacidades actuales.',
+    'INV_OBJETIVOS_TITULO' => 'Objetivos de las Políticas Institucionales',
+    'INV_OBJETIVO_1' => 'Fortalecer la capacidad de investigación, así como la construcción y difusión del conocimiento dentro y desde la universidad, con miras a hacer aportes al desarrollo del pensamiento.',
+    'INV_OBJETIVO_2' => 'Fomentar la formación de equipos de investigación transdisciplinarios, la inserción de éstos en redes de investigación nacional e internacional y su acceso a fuentes de financiamiento externas.',
+    'INV_OBJETIVO_3' => 'Fortalecer los vínculos entre la investigación, la docencia y la extensión, de tal manera que el conocimiento científico, tecnológico y humanístico se transforme en un elemento enriquecedor e integrador del conocimiento y su aplicación a la realidad nacional.',
+    'INV_OBJETIVO_4' => 'Asegurar que los trabajos de grado y tesis doctorales tengan la rigurosidad científica y académica requerida.',
 
     // Noticias
     'NOTICIA_LIDER_TITULO' => '{{NOTICIA_LIDER_TITULO}}',
@@ -130,7 +176,142 @@ $CONTENIDO = array(
     'MODALIDAD' => '{{MODALIDAD}}',
     'CREDITOS' => '{{CREDITOS}}',
     'PLAN_ESTUDIOS' => '{{PLAN_ESTUDIOS}}',
-    'REQUISITOS' => '{{REQUISITOS}}'
+    'REQUISITOS' => '{{REQUISITOS}}',
+
+    // Biblioteca
+    'LIBRO_TITULO_1' => '{{LIBRO_TITULO_1}}',
+    'LIBRO_AUTOR_1' => '{{LIBRO_AUTOR_1}}',
+    'LIBRO_ARCHIVO_1' => '{{LIBRO_ARCHIVO_1}}',
+    'LIBRO_DESC_1' => '{{LIBRO_DESC_1}}',
+
+    // Departamentos (grilla 3x2 en la landing)
+    'DEPARTAMENTOS_TITULO' => '{{DEPARTAMENTOS_TITULO}}',
+    'DEPARTAMENTO_NOMBRE_1' => '{{DEPARTAMENTO_NOMBRE_1}}',
+    'DEPARTAMENTO_NOMBRE_2' => '{{DEPARTAMENTO_NOMBRE_2}}',
+    'DEPARTAMENTO_NOMBRE_3' => '{{DEPARTAMENTO_NOMBRE_3}}',
+    'DEPARTAMENTO_NOMBRE_4' => '{{DEPARTAMENTO_NOMBRE_4}}',
+    'DEPARTAMENTO_NOMBRE_5' => '{{DEPARTAMENTO_NOMBRE_5}}',
+    'DEPARTAMENTO_NOMBRE_6' => '{{DEPARTAMENTO_NOMBRE_6}}',
+    'DEPARTAMENTO_IMG_1' => '{{DEPARTAMENTO_IMG_1}}',
+    'DEPARTAMENTO_IMG_2' => '{{DEPARTAMENTO_IMG_2}}',
+    'DEPARTAMENTO_IMG_3' => '{{DEPARTAMENTO_IMG_3}}',
+    'DEPARTAMENTO_IMG_4' => '{{DEPARTAMENTO_IMG_4}}',
+    'DEPARTAMENTO_IMG_5' => '{{DEPARTAMENTO_IMG_5}}',
+    'DEPARTAMENTO_IMG_6' => '{{DEPARTAMENTO_IMG_6}}',
+
+    // Centro de Estudiantes (página propia)
+    'CE_EYEBROW' => 'Representación estudiantil',
+    'CE_TITULO' => 'Centro de Estudiantes',
+    'CE_INTRO' => 'Somos el espacio de representación, acompañamiento y encuentro de los estudiantes de la Facultad de Ingeniería. Defendemos tus derechos, impulsamos iniciativas y te conectamos con los recursos que necesitas para tu formación integral.',
+    'CE_CTA_1_TEXTO' => 'Contáctanos',
+    'CE_CTA_1_ENLACE' => '#ce-contacto',
+    'CE_CTA_2_TEXTO' => 'Conoce nuestros servicios',
+    'CE_CTA_2_ENLACE' => '#ce-servicios',
+    'CE_NAV_1_TEXTO' => 'Funciones y Servicios',
+    'CE_NAV_1_ENLACE' => '#ce-servicios',
+    'CE_NAV_2_TEXTO' => 'Junta Directiva',
+    'CE_NAV_2_ENLACE' => '#ce-junta',
+    'CE_NAV_3_TEXTO' => 'Recursos y Anuncios',
+    'CE_NAV_3_ENLACE' => '#ce-recursos',
+    'CE_NAV_4_TEXTO' => 'Contacto y Reportes',
+    'CE_NAV_4_ENLACE' => '#ce-contacto',
+
+    // Funciones y Servicios
+    'CE_SERVICIOS_TITULO' => 'Funciones y Servicios',
+    'CE_SERVICIOS_SUBTITULO' => 'Trabajamos para que tu experiencia académica sea más completa, justa y participativa. Estas son las áreas en las que puedes contar con nosotros.',
+    'CE_SERVICIO_1_TITULO' => 'Representación Estudiantil',
+    'CE_SERVICIO_1_TEXTO' => 'Somos tu voz ante las autoridades de la Facultad. Canalizamos inquietudes, damos seguimiento a solicitudes y promovemos la participación en los espacios de decisión.',
+    'CE_SERVICIO_1_ITEMS' => "Vocería ante consejos y comisiones\nAcompañamiento en trámites académicos\nDefensa de derechos estudiantiles",
+    'CE_SERVICIO_2_TITULO' => 'Apoyo Académico y Recursos',
+    'CE_SERVICIO_2_TEXTO' => 'Facilitamos material de estudio, orientación académica y acceso a la biblioteca, además de acompañar los procesos de inscripción, pensum y evaluación.',
+    'CE_SERVICIO_2_ITEMS' => "Guías y material de apoyo\nOrientación sobre pensum y trámites\nEnlace con la Biblioteca de la Facultad",
+    'CE_SERVICIO_3_TITULO' => 'Actividades y Comunidad',
+    'CE_SERVICIO_3_TEXTO' => 'Organizamos jornadas, talleres y actividades culturales y deportivas para fortalecer la convivencia y el sentido de pertenencia entre los estudiantes.',
+    'CE_SERVICIO_3_ITEMS' => "Jornadas, talleres y charlas\nActividades culturales y deportivas\nVoluntariado y proyectos estudiantiles",
+
+    // Junta Directiva
+    'CE_JUNTA_TITULO' => 'Junta Directiva',
+    'CE_JUNTA_SUBTITULO' => 'Representantes electos para el período vigente. Los cargos se renuevan según el reglamento del Centro de Estudiantes.',
+    'CE_JUNTA_NOTA' => 'La conformación de la junta directiva se actualiza al inicio de cada período académico. Este espacio está reservado para las fotografías y los datos oficiales de cada representante.',
+    'CE_MIEMBRO_1_CARGO' => 'Presidencia',
+    'CE_MIEMBRO_1_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_1_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_1_INICIALES' => 'PR',
+    'CE_MIEMBRO_1_FOTO' => '',
+    'CE_MIEMBRO_2_CARGO' => 'Vicepresidencia',
+    'CE_MIEMBRO_2_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_2_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_2_INICIALES' => 'VP',
+    'CE_MIEMBRO_2_FOTO' => '',
+    'CE_MIEMBRO_3_CARGO' => 'Secretaría Académica',
+    'CE_MIEMBRO_3_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_3_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_3_INICIALES' => 'SA',
+    'CE_MIEMBRO_3_FOTO' => '',
+    'CE_MIEMBRO_4_CARGO' => 'Secretaría de Organización',
+    'CE_MIEMBRO_4_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_4_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_4_INICIALES' => 'SO',
+    'CE_MIEMBRO_4_FOTO' => '',
+    'CE_MIEMBRO_5_CARGO' => 'Tesorería',
+    'CE_MIEMBRO_5_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_5_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_5_INICIALES' => 'TR',
+    'CE_MIEMBRO_5_FOTO' => '',
+    'CE_MIEMBRO_6_CARGO' => 'Vocería de Comunicaciones',
+    'CE_MIEMBRO_6_NOMBRE' => 'Por designar',
+    'CE_MIEMBRO_6_PERIODO' => 'Período 2026–2027',
+    'CE_MIEMBRO_6_INICIALES' => 'CO',
+    'CE_MIEMBRO_6_FOTO' => '',
+
+    // Recursos y Anuncios
+    'CE_RECURSOS_TITULO' => 'Recursos y Anuncios',
+    'CE_RECURSOS_SUBTITULO' => 'Documentos, enlaces y convocatorias de interés para la comunidad estudiantil de Ingeniería.',
+    'CE_RECURSO_1_TIPO' => 'Anuncio',
+    'CE_RECURSO_1_TITULO' => 'Convocatoria a comisiones y voluntariado',
+    'CE_RECURSO_1_TEXTO' => 'Participa en las comisiones de trabajo del Centro de Estudiantes y suma tu experiencia en actividades académicas, culturales y de extensión.',
+    'CE_RECURSO_1_ENLACE' => 'index.php?tab=eventos#programas',
+    'CE_RECURSO_1_ENLACE_TEXTO' => 'Ver convocatorias',
+    'CE_RECURSO_2_TIPO' => 'Recurso académico',
+    'CE_RECURSO_2_TITULO' => 'Guías de estudio y material de apoyo',
+    'CE_RECURSO_2_TEXTO' => 'Consulta los libros y materiales disponibles para los alumnos de la Escuela de Ingeniería y refuerza los contenidos de tus asignaturas.',
+    'CE_RECURSO_2_ENLACE' => 'biblioteca.php',
+    'CE_RECURSO_2_ENLACE_TEXTO' => 'Ir a la Biblioteca',
+    'CE_RECURSO_3_TIPO' => 'Normativa',
+    'CE_RECURSO_3_TITULO' => 'Reglamento y derechos estudiantiles',
+    'CE_RECURSO_3_TEXTO' => 'Conoce tus derechos, deberes y los procedimientos para presentar solicitudes o reportes dentro de la Facultad de Ingeniería.',
+    'CE_RECURSO_3_ENLACE' => 'mailto:centro.estudiantes@ucv.ve?subject=Solicitud%20de%20reglamento%20estudiantil',
+    'CE_RECURSO_3_ENLACE_TEXTO' => 'Solicitar el reglamento',
+    'CE_RECURSO_4_TIPO' => 'Académico',
+    'CE_RECURSO_4_TITULO' => 'Pensum y ficha de carrera',
+    'CE_RECURSO_4_TEXTO' => 'Revisa las asignaturas, créditos y el plan de estudios vigente para organizar tu avance académico semestre a semestre.',
+    'CE_RECURSO_4_ENLACE' => 'index.php?tab=catalogo#programas',
+    'CE_RECURSO_4_ENLACE_TEXTO' => 'Consultar pensum',
+
+    // Contacto y Reportes
+    'CE_CONTACTO_TITULO' => 'Canal de Contacto y Reportes',
+    'CE_CONTACTO_SUBTITULO' => 'Escríbenos para consultas académicas, solicitudes de apoyo o reportes. Tu mensaje será tratado de forma confidencial por la junta directiva.',
+    'CE_FORM_NOMBRE_LABEL' => 'Nombre y apellido',
+    'CE_FORM_EMAIL_LABEL' => 'Correo electrónico',
+    'CE_FORM_CARRERA_LABEL' => 'Carrera / Semestre',
+    'CE_FORM_CARRERA_PLACEHOLDER' => 'Ingeniería Civil · 5.º semestre',
+    'CE_FORM_MOTIVO_LABEL' => 'Motivo',
+    'CE_FORM_MOTIVO_OPCIONES' => "Consulta académica\nSolicitud de apoyo\nReporte o denuncia\nPropuesta o actividad\nOtro",
+    'CE_FORM_MENSAJE_LABEL' => 'Mensaje',
+    'CE_FORM_MENSAJE_PLACEHOLDER' => 'Cuéntanos con detalle tu consulta, solicitud o reporte.',
+    'CE_FORM_BOTON' => 'Enviar mensaje',
+    'CE_FORM_PRIVACIDAD' => 'Tus datos solo se usarán para gestionar tu solicitud y darte respuesta.',
+    'CE_FORM_OK' => '¡Gracias por escribirnos! Tu mensaje fue recibido y la junta directiva le dará seguimiento.',
+    'CE_PANEL_TITULO' => 'Otras vías de contacto',
+    'CE_PANEL_TEXTO' => 'También puedes escribirnos directamente o visitarnos en la Facultad de Ingeniería.',
+    'CE_CORREO' => 'centro.estudiantes@ucv.ve',
+    'CE_CORREO_LABEL' => 'Correo institucional',
+    'CE_HORARIO_LABEL' => 'Horario de atención',
+    'CE_HORARIO' => 'Lunes a viernes · 8:00 a 17:00',
+    'CE_UBICACION_LABEL' => 'Ubicación',
+    'CE_UBICACION' => 'Módulo del Centro de Estudiantes, Facultad de Ingeniería',
+    'CE_INSTAGRAM' => 'https://www.instagram.com/',
+    'CE_X' => 'https://x.com/'
 );
 
 // Carreras para select dinámico

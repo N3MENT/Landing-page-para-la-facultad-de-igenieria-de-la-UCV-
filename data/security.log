@@ -1,0 +1,40 @@
+[2026-12-07 16:19:45] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-07 16:19:49] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-07 16:19:50] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-07 16:23:19] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-07 16:23:25] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-07 16:23:27] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:24:26] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:25:00] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:25:06] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:25:12] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:25:28] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:25:35] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:27:52] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-07 16:31:24] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-08 12:45:48] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 14:45:51] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 14:46:15] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-08 14:46:22] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-08 14:46:26] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-08 14:50:10] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-08 14:50:15] [WARNING] IP: ::1 | User: guest | Intento de login fallido para usuario: admin
+[2026-12-08 14:50:27] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-08 14:56:49] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-08 14:57:19] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-08 15:15:43] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 15:15:51] [WARNING] IP: ::1 | User: admin | Intento de login fallido para usuario: admin
+[2026-12-08 15:15:56] [WARNING] IP: ::1 | User: guest | Login bloqueado por rate limit desde IP: ::1
+[2026-12-08 15:16:08] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 15:21:33] [WARNING] IP: ::1 | User: admin | Intento de login fallido para usuario: [redactado]
+[2026-12-08 15:25:10] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 15:25:20] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-08 18:10:09] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-09 12:13:41] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-10 12:49:28] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-10 13:11:21] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-10 16:14:38] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-11 13:54:12] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-11 15:09:38] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-11 18:19:40] [INFO] IP: ::1 | User: admin | Login exitoso de administrador
+[2026-12-15 13:19:03] [INFO] IP: ::1 | User: admin | Login exitoso de administrador

@@ -1,13 +1,16 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
 
-$inscripciones = Storage::read('inscripciones');
+$repository = RepositoryFactory::getRepository();
+$inscripciones = $repository->read('inscripciones');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Aspirantes Registrados - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -20,6 +23,9 @@ $inscripciones = Storage::read('inscripciones');
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>

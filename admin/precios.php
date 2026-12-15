@@ -1,9 +1,11 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
 
+global $repository, $CARRERAS;
+
 $msg = '';
-global $CARRERAS;
 
 $modoEditar = false;
 $indiceEditar = null;
@@ -19,7 +21,7 @@ if (isset($_POST['indice_editar']) && is_numeric($_POST['indice_editar'])) {
     $modoEditar = true;
 }
 if ($modoEditar && $indiceEditar !== null) {
-    $todos = Storage::read('precios');
+    $todos = $repository->read('precios');
     if (isset($todos[$indiceEditar])) {
         $registroEditar = $todos[$indiceEditar];
     }
@@ -28,7 +30,7 @@ if ($modoEditar && $indiceEditar !== null) {
 // Eliminar con CSRF
 if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     if (isset($_GET['csrf_token']) && verificarCsrf($_GET['csrf_token'])) {
-        Storage::delete('precios', (int)$_GET['eliminar']);
+        $repository->delete('precios', (int)$_GET['eliminar']);
         header('Location: precios.php?msg=eliminado');
         exit;
     } else {
@@ -51,26 +53,27 @@ if (isset($_POST['guardar_precio'])) {
             'vigencia' => isset($_POST['vigencia']) ? $_POST['vigencia'] : ''
         );
         if ($modoEditar && $indiceEditar !== null) {
-            Storage::update('precios', $indiceEditar, $registro);
+            $repository->update('precios', $indiceEditar, $registro);
             $msg = 'Precio actualizado.';
             // Volver a leer para que el formulario muestre el valor nuevo
-            $todos = Storage::read('precios');
+            $todos = $repository->read('precios');
             if (isset($todos[$indiceEditar])) {
                 $registroEditar = $todos[$indiceEditar];
             }
         } else {
-            Storage::append('precios', $registro);
+            $repository->append('precios', $registro);
             $msg = 'Precio creado.';
         }
     }
 }
 
-$precios = Storage::read('precios');
+$precios = $repository->read('precios');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Precios Trimestrales - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -83,6 +86,9 @@ $precios = Storage::read('precios');
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>

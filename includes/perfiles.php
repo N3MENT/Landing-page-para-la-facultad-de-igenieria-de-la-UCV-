@@ -10,7 +10,7 @@
                 $fotoPersona = isset($CONTENIDO['FOTO_PERSONA_ARCHIVO']) ? $CONTENIDO['FOTO_PERSONA_ARCHIVO'] : '';
                 $rutaFoto = dirname(__FILE__) . '/../data/perfiles/' . $fotoPersona;
                 if ($fotoPersona !== '' && file_exists($rutaFoto)) {
-                    echo '<img src="data/perfiles/' . h(rawurlencode($fotoPersona)) . '" alt="[FOTO_PERSONA]">';
+                    echo '<img data-src="data/perfiles/' . h(rawurlencode($fotoPersona)) . '" alt="[FOTO_PERSONA]" class="lazy" width="240" height="240">';
                 } else {
                     echo '<span class="espacio-img">[ESPACIO_IMAGEN_PERSONA]</span>';
                 }

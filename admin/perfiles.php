@@ -1,7 +1,10 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
 require_once dirname(__FILE__) . '/../config/config.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
+
+global $repository, $CONTENIDO;
 
 $msg = '';
 
@@ -44,7 +47,7 @@ if (isset($_POST['guardar_perfil'])) {
         }
 
         if ($ok) {
-            if (Storage::write('config_textos', $CONTENIDO)) {
+            if ($repository->write('config_textos', $CONTENIDO)) {
                 $msg = 'Perfil actualizado correctamente.';
             } else {
                 $msg = 'No se pudo guardar el perfil.';
@@ -66,7 +69,7 @@ if (isset($_POST['eliminar_foto_persona'])) {
             }
         }
         $CONTENIDO['FOTO_PERSONA_ARCHIVO'] = '';
-        if (Storage::write('config_textos', $CONTENIDO)) {
+        if ($repository->write('config_textos', $CONTENIDO)) {
             $msg = 'Imagen eliminada.';
         } else {
             $msg = 'No se pudo eliminar la imagen.';
@@ -87,7 +90,7 @@ if (isset($_POST['eliminar_bibliografia'])) {
             }
         }
         $CONTENIDO['BIBLIOGRAFIA_ARCHIVO'] = '';
-        if (Storage::write('config_textos', $CONTENIDO)) {
+        if ($repository->write('config_textos', $CONTENIDO)) {
             $msg = 'Archivo de bibliografía eliminado.';
         } else {
             $msg = 'No se pudo eliminar el archivo.';
@@ -96,7 +99,7 @@ if (isset($_POST['eliminar_bibliografia'])) {
 }
 
 // Cargar datos existentes
-$datos = Storage::read('config_textos');
+$datos = $repository->read('config_textos');
 if ($datos) {
     $CONTENIDO = $datos;
 } else {
@@ -107,6 +110,7 @@ if ($datos) {
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Perfil y Cita - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -119,7 +123,10 @@ if ($datos) {
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php">Reseñas</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                 <li><a href="perfiles.php" class="activo">Perfil y Cita</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>

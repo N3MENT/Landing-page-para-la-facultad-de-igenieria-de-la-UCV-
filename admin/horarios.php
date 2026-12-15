@@ -1,10 +1,11 @@
 <?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
 
-$msg = '';
-global $CARRERAS, $TRIMESTRES;
+global $repository, $CARRERAS, $TRIMESTRES;
 
+$msg = '';
 $modoEditar = false;
 $indiceEditar = null;
 $registroEditar = array();
@@ -18,7 +19,7 @@ if (isset($_POST['indice_editar']) && is_numeric($_POST['indice_editar'])) {
     $modoEditar = true;
 }
 if ($modoEditar && $indiceEditar !== null) {
-    $todos = Storage::read('horarios');
+    $todos = $repository->read('horarios');
     if (isset($todos[$indiceEditar])) {
         $registroEditar = $todos[$indiceEditar];
     }
@@ -26,7 +27,7 @@ if ($modoEditar && $indiceEditar !== null) {
 
 if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     if (isset($_GET['csrf_token']) && verificarCsrf($_GET['csrf_token'])) {
-        Storage::delete('horarios', (int)$_GET['eliminar']);
+        $repository->delete('horarios', (int)$_GET['eliminar']);
         header('Location: horarios.php?msg=eliminado');
         exit;
     } else {
@@ -38,10 +39,44 @@ if (isset($_POST['guardar_horario'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
         $msg = 'Token de seguridad inválido.';
     } else {
+        $programa = isset($_POST['programa']) ? trim($_POST['programa']) : '';
+        if ($programa !== '' && strpos($programa, '{{') === false) {
+            $saved_carreras = $repository->read('config_carreras');
+            if (!is_array($saved_carreras)) {
+                $saved_carreras = is_array($CARRERAS) ? $CARRERAS : array();
+            }
+            $saved_carreras = array_values(array_filter($saved_carreras, function($item) {
+                return strpos($item, '{{') === false && trim($item) !== '';
+            }));
+            if (!in_array($programa, $saved_carreras, true)) {
+                $saved_carreras[] = $programa;
+                $repository->write('config_carreras', $saved_carreras);
+                $CARRERAS = $saved_carreras;
+            }
+        }
+
         $dias = isset($_POST['dias']) && is_array($_POST['dias']) ? implode(', ', $_POST['dias']) : '';
+
+        // Guardar también el trimestre en el historial si es nuevo
+        $trimestre = isset($_POST['trimestre']) ? trim($_POST['trimestre']) : '';
+        if ($trimestre !== '' && strpos($trimestre, '{{') === false) {
+            $saved_trimestres = $repository->read('config_trimestres');
+            if (!is_array($saved_trimestres)) {
+                $saved_trimestres = is_array($TRIMESTRES) ? $TRIMESTRES : array();
+            }
+            $saved_trimestres = array_values(array_filter($saved_trimestres, function($item) {
+                return strpos($item, '{{') === false && trim($item) !== '';
+            }));
+            if (!in_array($trimestre, $saved_trimestres, true)) {
+                $saved_trimestres[] = $trimestre;
+                $repository->write('config_trimestres', $saved_trimestres);
+                $TRIMESTRES = $saved_trimestres;
+            }
+        }
+
         $registro = array(
-            'programa' => isset($_POST['programa']) ? $_POST['programa'] : '',
-            'trimestre' => isset($_POST['trimestre']) ? $_POST['trimestre'] : '',
+            'programa' => $programa,
+            'trimestre' => $trimestre,
             'asignatura' => isset($_POST['asignatura']) ? $_POST['asignatura'] : '',
             'dias' => $dias,
             'hora_inicio' => isset($_POST['hora_inicio']) ? $_POST['hora_inicio'] : '',
@@ -50,26 +85,27 @@ if (isset($_POST['guardar_horario'])) {
             'profesor' => isset($_POST['profesor']) ? $_POST['profesor'] : ''
         );
         if ($modoEditar && $indiceEditar !== null) {
-            Storage::update('horarios', $indiceEditar, $registro);
+            $repository->update('horarios', $indiceEditar, $registro);
             $msg = 'Horario actualizado.';
-            $todos = Storage::read('horarios');
+            $todos = $repository->read('horarios');
             if (isset($todos[$indiceEditar])) {
                 $registroEditar = $todos[$indiceEditar];
             }
         } else {
-            Storage::append('horarios', $registro);
+            $repository->append('horarios', $registro);
             $msg = 'Horario creado.';
         }
     }
 }
 
 $diasSemana = array('Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado');
-$horarios = Storage::read('horarios');
+$horarios = $repository->read('horarios');
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Horarios - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -82,6 +118,9 @@ $horarios = Storage::read('horarios');
                 <li><a href="horarios.php" class="activo">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>
@@ -98,31 +137,33 @@ $horarios = Storage::read('horarios');
                 <div class="campos-dobles">
                     <div class="campo">
                         <label>Programa / Carrera</label>
-                        <select name="programa" required>
-                            <option value="">Seleccione</option>
+                        <input type="text" name="programa" list="carreras_list" value="<?php echo isset($registroEditar['programa']) ? h($registroEditar['programa']) : ''; ?>" placeholder="Escriba o seleccione una carrera" required autocomplete="off">
+                        <datalist id="carreras_list">
                             <?php
                             if (is_array($CARRERAS)) {
                                 foreach ($CARRERAS as $c) {
-                                    $sel = (isset($registroEditar['programa']) && $registroEditar['programa'] === $c) ? ' selected' : '';
-                                    echo '<option value="' . h($c) . '"' . $sel . '>' . h($c) . '</option>';
+                                    if (strpos($c, '{{') === false) {
+                                        echo '<option value="' . h($c) . '">';
+                                    }
                                 }
                             }
                             ?>
-                        </select>
+                        </datalist>
                     </div>
                     <div class="campo">
                         <label>Trimestre / Nivel</label>
-                        <select name="trimestre" required>
-                            <option value="">Seleccione</option>
+                        <input type="text" name="trimestre" list="trimestres_list" value="<?php echo isset($registroEditar['trimestre']) ? h($registroEditar['trimestre']) : ''; ?>" placeholder="Escriba o seleccione un trimestre" required autocomplete="off">
+                        <datalist id="trimestres_list">
                             <?php
                             if (is_array($TRIMESTRES)) {
                                 foreach ($TRIMESTRES as $t) {
-                                    $sel = (isset($registroEditar['trimestre']) && $registroEditar['trimestre'] === $t) ? ' selected' : '';
-                                    echo '<option value="' . h($t) . '"' . $sel . '>' . h($t) . '</option>';
+                                    if (strpos($t, '{{') === false) {
+                                        echo '<option value="' . h($t) . '">';
+                                    }
                                 }
                             }
                             ?>
-                        </select>
+                        </datalist>
                     </div>
                 </div>
                 <div class="campo">
@@ -184,7 +225,7 @@ $horarios = Storage::read('horarios');
                             echo '<td>' . h(isset($h['profesor']) ? $h['profesor'] : '') . '</td>';
                             echo '<td class="acciones">';
                             echo '<a href="horarios.php?editar=' . $i . '">Editar</a>';
-                            echo '<a href="horarios.php?eliminar=' . $i . '&csrf_token=' . csrfToken() . '" class="eliminar" onclick="return confirm(\'¿Eliminar este registro?\')">Eliminar</a>';
+                            echo '<a href="#" class="eliminar btn-eliminar" data-url="horarios.php?eliminar=' . $i . '&csrf_token=' . csrfToken() . '">Eliminar</a>';
                             echo '</td>';
                             echo '</tr>';
                         }
@@ -196,5 +237,55 @@ $horarios = Storage::read('horarios');
             </table>
         </main>
     </div>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div id="modal-eliminar" class="modal-overlay" style="display:none;">
+        <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <div class="modal-icono">&#9888;</div>
+            <h3 id="modal-titulo">¿Eliminar este registro?</h3>
+            <p class="modal-texto">Esta acción no se puede deshacer. El horario será eliminado permanentemente.</p>
+            <div class="modal-botones">
+                <button type="button" id="modal-confirmar" class="btn-modal btn-modal-peligro">Eliminar</button>
+                <button type="button" id="modal-cancelar" class="btn-modal btn-modal-secundario">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var modal = document.getElementById('modal-eliminar');
+        var btnConfirmar = document.getElementById('modal-confirmar');
+        var btnCancelar = document.getElementById('modal-cancelar');
+        var urlPendiente = '';
+
+        function abrirModal(url) {
+            urlPendiente = url;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function cerrarModal() {
+            modal.style.display = 'none';
+            urlPendiente = '';
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.btn-eliminar').forEach(function (enlace) {
+            enlace.addEventListener('click', function (e) {
+                e.preventDefault();
+                abrirModal(enlace.getAttribute('data-url'));
+            });
+        });
+        btnConfirmar.addEventListener('click', function () {
+            if (urlPendiente) { window.location.href = urlPendiente; }
+        });
+        btnCancelar.addEventListener('click', cerrarModal);
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) { cerrarModal(); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { cerrarModal(); }
+        });
+    })();
+    </script>
 </body>
 </html>

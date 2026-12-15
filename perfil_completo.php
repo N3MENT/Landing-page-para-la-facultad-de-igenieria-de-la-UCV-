@@ -6,6 +6,7 @@ require_once dirname(__FILE__) . '/config/config.php';
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Perfil Completo - Facultad de Ingeniería</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -25,7 +26,7 @@ require_once dirname(__FILE__) . '/config/config.php';
             $fotoArchivo = isset($CONTENIDO['FOTO_PERSONA_ARCHIVO']) ? $CONTENIDO['FOTO_PERSONA_ARCHIVO'] : '';
             $rutaFoto = dirname(__FILE__) . '/data/perfiles/' . $fotoArchivo;
             if ($fotoArchivo && file_exists($rutaFoto)) {
-                echo '<p><img src="data/perfiles/' . h(rawurlencode($fotoArchivo)) . '" alt="' . h(isset($CONTENIDO['NOMBRE_PERSONA']) ? $CONTENIDO['NOMBRE_PERSONA'] : 'Foto') . '" style="max-width:220px;border-radius:10px;border:1px solid #ddd;"></p>';
+                echo '<p><img data-src="data/perfiles/' . h(rawurlencode($fotoArchivo)) . '" alt="' . h(isset($CONTENIDO['NOMBRE_PERSONA']) ? $CONTENIDO['NOMBRE_PERSONA'] : 'Foto') . '" class="lazy" width="220" height="220" style="max-width:220px;border-radius:10px;border:1px solid #ddd;"></p>';
             }
             ?>
             <p><strong>Nombre:</strong> <?php echo placeholder('NOMBRE_PERSONA'); ?></p>

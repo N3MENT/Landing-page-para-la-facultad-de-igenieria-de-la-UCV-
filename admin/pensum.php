@@ -1,13 +1,16 @@
-﻿<?php
+<?php
 require_once dirname(__FILE__) . '/../includes/functions.php';
 require_once dirname(__FILE__) . '/../config/config.php';
+require_once dirname(__FILE__) . '/../includes/repository.php';
 requiereAdmin();
+
+global $repository, $CONTENIDO;
 
 $msg = '';
 
 if (isset($_POST['guardar_pensum'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
-        $msg = 'Token de seguridad inválido.';
+        $msg = 'Token de seguridad inv�lido.';
     } else {
         if (isset($_FILES['pensum_archivo']) && $_FILES['pensum_archivo']['error'] === UPLOAD_ERR_OK) {
             $nombreArchivo = basename($_FILES['pensum_archivo']['name']);
@@ -17,7 +20,7 @@ if (isset($_POST['guardar_pensum'])) {
             }
             if (move_uploaded_file($_FILES['pensum_archivo']['tmp_name'], $directorio . $nombreArchivo)) {
                 $CONTENIDO['PENSUM_ARCHIVO'] = $nombreArchivo;
-                if (Storage::write('config_textos', $CONTENIDO)) {
+                if ($repository->write('config_textos', $CONTENIDO)) {
                     $msg = 'Pensum actualizado correctamente.';
                 } else {
                     $msg = 'No se pudo guardar el pensum.';
@@ -33,7 +36,7 @@ if (isset($_POST['guardar_pensum'])) {
 
 if (isset($_POST['eliminar_pensum'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
-        $msg = 'Token de seguridad inválido.';
+        $msg = 'Token de seguridad inv�lido.';
     } else {
         $archivo = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIVO'] : '';
         if ($archivo !== '') {
@@ -43,7 +46,7 @@ if (isset($_POST['eliminar_pensum'])) {
             }
         }
         $CONTENIDO['PENSUM_ARCHIVO'] = '';
-        if (Storage::write('config_textos', $CONTENIDO)) {
+        if ($repository->write('config_textos', $CONTENIDO)) {
             $msg = 'Archivo de pensum eliminado.';
         } else {
             $msg = 'No se pudo eliminar el archivo.';
@@ -51,7 +54,7 @@ if (isset($_POST['eliminar_pensum'])) {
     }
 }
 
-$datos = Storage::read('config_textos');
+$datos = $repository->read('config_textos');
 if ($datos) {
     $CONTENIDO = $datos;
 }
@@ -61,6 +64,7 @@ $archivoActual = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIV
 <html lang="es">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pensum - Panel Docente</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -73,16 +77,19 @@ $archivoActual = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIV
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Eventos</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
+                <li><a href="investigacion.php">Investigación</a></li>
+                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
+                <li><a href="galeria.php">Rese�as</a></li>
+                <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="perfiles.php">Perfil / Bibliograf�a</a></li>
                 <li><a href="pensum.php" class="activo">Pensum</a></li>
             </ul>
             <br>
-            <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
+            <a href="logout.php" style="color:#ffb3b3;">Cerrar sesi�n</a>
         </aside>
         <main class="admin-main">
             <h1>Pensum de Estudio</h1>
-            <a class="btn-volver" href="index.php">← Volver al panel</a>
+            <a class="btn-volver" href="index.php">? Volver al panel</a>
 
             <?php if ($msg): ?><div class="msg"><?php echo h($msg); ?></div><?php endif; ?>
 
@@ -115,4 +122,3 @@ $archivoActual = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIV
     </div>
 </body>
 </html>
-

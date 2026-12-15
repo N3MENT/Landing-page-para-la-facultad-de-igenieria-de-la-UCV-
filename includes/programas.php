@@ -1,12 +1,14 @@
 <?php
 require_once dirname(__FILE__) . '/../config/config.php';
 require_once dirname(__FILE__) . '/storage.php';
+require_once dirname(__FILE__) . '/repository.php';
 
 global $CARRERAS, $TRIMESTRES, $CONTENIDO;
 
-$precios = Storage::read('precios');
-$horarios = Storage::read('horarios');
-$eventos = Storage::read('eventos');
+$repository = RepositoryFactory::getRepository();
+$precios = $repository->read('precios');
+$horarios = $repository->read('horarios');
+$eventos = $repository->read('eventos');
 
 $archivoPensum = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIVO'] : '';
 $rutaPensum = dirname(__FILE__) . '/../data/pensum/' . $archivoPensum;
@@ -27,22 +29,12 @@ $filtroTurno = isset($_GET['turno']) ? $_GET['turno'] : '';
 
     <!-- Catálogo -->
     <div class="tab-panel active" id="tab-catalogo">
-        <h3><?php echo placeholder('TITULO_CATALOGO'); ?></h3>
         <div style="max-width:800px;margin:0 auto 20px;text-align:center;">
             <?php if ($urlPensum !== '') { ?>
                 <a href="<?php echo h($urlPensum); ?>" target="_blank" class="btn-guardar" style="display:inline-block;padding:12px 24px;background:var(--azul-profundo);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;">Ver Pensum de Estudio</a>
             <?php } else { ?>
                 <span style="display:inline-block;padding:12px 24px;background:#ccc;color:#666;border-radius:10px;font-weight:600;">Pensum no disponible</span>
             <?php } ?>
-        </div>
-        <div class="ficha-carrera" style="background:#fff;border:1px solid #ddd;border-radius:16px;padding:30px;max-width:800px;margin:0 auto;">
-            <p><strong>Título otorgado:</strong> <?php echo placeholder('TITULO_OTORGADO'); ?></p>
-            <p><strong>Código oficial:</strong> <?php echo placeholder('CODIGO_OFICIAL'); ?></p>
-            <p><strong>Duración:</strong> <?php echo placeholder('DURACION_TRIMESTRES'); ?> trimestres</p>
-            <p><strong>Modalidad:</strong> <?php echo placeholder('MODALIDAD'); ?></p>
-            <p><strong>Créditos:</strong> <?php echo placeholder('CREDITOS'); ?></p>
-            <p><strong>Plan de estudios:</strong> <?php echo placeholder('PLAN_ESTUDIOS'); ?></p>
-            <p><strong>Requisitos:</strong> <?php echo placeholder('REQUISITOS'); ?></p>
         </div>
     </div>
 

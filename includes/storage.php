@@ -6,6 +6,8 @@ require_once dirname(__FILE__) . '/../config/config.php';
 
 class Storage {
     private static $use_json = true;
+    private static $cache = array();
+    private static $cache_ttl = 60; // segundos (TTL para caché en memoria)
 
     public static function init() {
         self::$use_json = function_exists('json_encode') && function_exists('json_decode');
@@ -19,6 +21,19 @@ class Storage {
     }
 
     public static function read($key) {
+        $now = time();
+        
+        // Verificar caché estática con TTL
+        if (isset(self::$cache[$key])) {
+            $cached = self::$cache[$key];
+            if ($now - $cached['time'] < self::$cache_ttl) {
+                return $cached['data'];
+            } else {
+                // Expirado, limpiar
+                unset(self::$cache[$key]);
+            }
+        }
+
         $file = self::getPath($key . '.json');
         if (!file_exists($file)) {
             return array();
@@ -30,11 +45,14 @@ class Storage {
         if (self::$use_json) {
             $data = json_decode($content, true);
             if (is_array($data)) {
+                // Guardar en caché
+                self::$cache[$key] = array('data' => $data, 'time' => $now);
                 return $data;
             }
         }
         $data = @unserialize($content);
         if (is_array($data)) {
+            self::$cache[$key] = array('data' => $data, 'time' => $now);
             return $data;
         }
         return array();
@@ -64,6 +82,10 @@ class Storage {
             @flock($fp, LOCK_UN);
         }
         @fclose($fp);
+        // Invalidar caché para esta clave tras escritura
+        if (isset(self::$cache[$key])) {
+            unset(self::$cache[$key]);
+        }
         return true;
     }
 

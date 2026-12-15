@@ -1,6 +1,7 @@
 <?php
 require_once dirname(__FILE__) . '/../config/config.php';
 require_once dirname(__FILE__) . '/storage.php';
+require_once dirname(__FILE__) . '/repository.php';
 // Módulo 8: Buscador de Programas y Áreas Académicas
 $q = isset($_GET['q']) ? trim($_GET['q']) : '';
 $resultados = array();
@@ -23,7 +24,8 @@ if ($q !== '') {
         }
     }
     // Buscar en eventos
-    $eventos = Storage::read('eventos');
+    $repo = RepositoryFactory::getRepository();
+    $eventos = $repo->read('eventos');
     if (is_array($eventos)) {
         foreach ($eventos as $e) {
             $titulo = isset($e['titulo']) ? $e['titulo'] : '';

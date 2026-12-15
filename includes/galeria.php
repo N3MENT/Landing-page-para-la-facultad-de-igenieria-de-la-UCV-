@@ -20,7 +20,7 @@ if (!function_exists('galeria_src')) {
         <!-- Ítem 1 -->
         <div class="bloque-foto">
             <div class="placeholder-foto">
-                <img src="<?php echo galeria_src(1); ?>" alt="[ESPACIO_IMAGEN_GALERIA_1]">
+                <img data-src="<?php echo galeria_src(1); ?>" alt="[ESPACIO_IMAGEN_GALERIA_1]" class="lazy" width="400" height="300">
             </div>
             <div class="overlay-reseña">
                 <h4><?php echo placeholder('NOMBRE_IMAGEN_1'); ?></h4>
@@ -30,7 +30,7 @@ if (!function_exists('galeria_src')) {
         <!-- Ítem 2 -->
         <div class="bloque-foto">
             <div class="placeholder-foto">
-                <img src="<?php echo galeria_src(2); ?>" alt="[ESPACIO_IMAGEN_GALERIA_2]">
+                <img data-src="<?php echo galeria_src(2); ?>" alt="[ESPACIO_IMAGEN_GALERIA_2]" class="lazy" width="400" height="300">
             </div>
             <div class="overlay-reseña">
                 <h4><?php echo placeholder('NOMBRE_IMAGEN_2'); ?></h4>
@@ -40,7 +40,7 @@ if (!function_exists('galeria_src')) {
         <!-- Ítem 3 -->
         <div class="bloque-foto">
             <div class="placeholder-foto">
-                <img src="<?php echo galeria_src(3); ?>" alt="[ESPACIO_IMAGEN_GALERIA_3]">
+                <img data-src="<?php echo galeria_src(3); ?>" alt="[ESPACIO_IMAGEN_GALERIA_3]" class="lazy" width="400" height="300">
             </div>
             <div class="overlay-reseña">
                 <h4><?php echo placeholder('NOMBRE_IMAGEN_3'); ?></h4>
