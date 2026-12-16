@@ -36,7 +36,7 @@ if (defined('USE_DATABASE') && USE_DATABASE === true) {
 }
 
 // Verificar extensiones requeridas
-$requiredExts = ['pdo', 'pdo_pgsql', 'json', 'mbstring', 'gd', 'fileinfo', 'curl'];
+$requiredExts = ['pdo', 'pdo_pgsql', 'json', 'mbstring', 'fileinfo', 'curl'];
 $missing = [];
 foreach ($requiredExts as $ext) {
     if (!extension_loaded($ext)) $missing[] = $ext;

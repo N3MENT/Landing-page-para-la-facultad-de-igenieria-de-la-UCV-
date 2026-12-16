@@ -268,24 +268,6 @@ function csrf_verify($token) {
 }
 
 /**
- * Alias de compatibilidad
- */
-function verificarCsrf($token) {
-    return csrf_verify($token);
-}
-
-function csrfToken() {
-    return csrf_token();
-}
-
-/**
- * Alias de compatibilidad - redirige al nuevo require_admin()
- */
-function requiereAdmin() {
-    require_admin();
-}
-
-/**
  * Registrar eventos de seguridad en log dedicado
  * En producción usa DB, en local usa archivo
  */

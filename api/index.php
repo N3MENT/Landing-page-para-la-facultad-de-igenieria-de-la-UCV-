@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Vercel entrypoint/router (single Serverless Function).
  * Routes requests to the project's existing PHP pages/endpoints.
@@ -86,12 +86,26 @@ if (!is_file($candidate)) {
 
 $ext = strtolower(pathinfo($candidate, PATHINFO_EXTENSION));
 if ($ext !== 'php') {
-    // Static files should be served by Vercel filesystem; if we got here, 404.
+    // Vercel serves existing static files from the filesystem before this rewrite.
+    // Returning false lets PHP's built-in server do the same in local verification.
+    if (is_file($candidate)) {
+        return false;
+    }
     http_response_code(404);
     header('Content-Type: text/plain; charset=utf-8');
     echo 'Not Found';
     exit;
 }
+
+// Default HTML content type for pages; APIs override it with application/json.
+$isApi = (strpos($target, '/api/') === 0 || strpos($target, '/includes/api_') === 0);
+if (!$isApi) {
+    header('Content-Type: text/html; charset=utf-8');
+}
+
+// Make relative includes and self-referencing forms resolve to the requested page.
+$_SERVER['SCRIPT_NAME'] = $target;
+$_SERVER['SCRIPT_FILENAME'] = $candidate;
 
 // Adjust working dir and include
 chdir(dirname($candidate));

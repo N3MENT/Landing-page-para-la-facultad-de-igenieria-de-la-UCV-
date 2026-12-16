@@ -9,7 +9,6 @@
     "ext-pdo_pgsql": "*",
     "ext-json": "*",
     "ext-mbstring": "*",
-    "ext-gd": "*",
     "ext-fileinfo": "*",
     "ext-curl": "*",
     "vlucas/phpdotenv": "^5.6"
