@@ -45,12 +45,14 @@ $blockedIncludes = (strpos($target, '/includes/') === 0 && !preg_match('#^/inclu
 
 if (in_array($target, $blockedExact, true) || $blockedIncludes) {
     http_response_code(403);
+    header('Content-Type: text/plain; charset=utf-8');
     echo 'Forbidden';
     exit;
 }
 foreach ($blockedPrefixes as $p) {
     if (strpos($target, $p) === 0) {
         http_response_code(403);
+        header('Content-Type: text/plain; charset=utf-8');
         echo 'Forbidden';
         exit;
     }
@@ -63,6 +65,7 @@ $candidate = realpath($root . $target);
 // Prevent traversal and non-php static fallthrough
 if ($candidate === false || strpos($candidate, $root) !== 0) {
     http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
     echo 'Not Found';
     exit;
 }
@@ -76,6 +79,7 @@ if ($candidate === $self) {
 
 if (!is_file($candidate)) {
     http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
     echo 'Not Found';
     exit;
 }
@@ -84,6 +88,7 @@ $ext = strtolower(pathinfo($candidate, PATHINFO_EXTENSION));
 if ($ext !== 'php') {
     // Static files should be served by Vercel filesystem; if we got here, 404.
     http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
     echo 'Not Found';
     exit;
 }

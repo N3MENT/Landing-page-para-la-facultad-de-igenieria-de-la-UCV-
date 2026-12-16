@@ -7,7 +7,7 @@
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.php" }
+    { "source": "/((?!assets/).*)", "destination": "/api/index.php" }
   ],
   "headers": [
     {
@@ -19,7 +19,7 @@
   ],
   "env": {
     "APP_ENV": "production",
-    "USE_DATABASE": "true",
+    "USE_DATABASE": "false",
     "DB_DRIVER": "pgsql"
   }
 }
