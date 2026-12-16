@@ -1,31 +1,100 @@
 <?php
-// Configuración general - Facultad de Ingeniería
-// Compatible PHP 5.2/5.3. Sin [], sin ??, sin tipado estricto.
+/**
+ * Configuración general - Facultad de Ingeniería UCV
+ * Compatible PHP 8.1+ (Vercel) y PHP 5.2+ (Legacy)
+ * 
+ * En producción (Vercel): valores desde .env / variables de entorno
+ * En desarrollo local: valores por defecto en este archivo
+ */
 
-define('APP_NAME', 'Facultad de Ingeniería');
+// Cargar .env si existe (para desarrollo local con phpdotenv)
+if (file_exists(dirname(__FILE__) . '/../.env') && class_exists('Dotenv\Dotenv')) {
+    $dotenv = Dotenv\Dotenv::createImmutable(dirname(__FILE__) . '/..');
+    $dotenv->load();
+}
+
+// Helper para obtener variable de entorno con fallback
+if (!function_exists('env')) {
+    function env($key, $default = '') {
+        $val = getenv($key);
+        if ($val !== false) return $val;
+        return isset($_ENV[$key]) ? $_ENV[$key] : $default;
+    }
+}
+
+if (!function_exists('envBool')) {
+    function envBool($key, $default = false) {
+        $val = strtolower(env($key, ''));
+        return in_array($val, ['true', '1', 'yes', 'on'], true) ? true : ($default ? true : false);
+    }
+}
+
+if (!function_exists('envInt')) {
+    function envInt($key, $default = 0) {
+        $val = env($key, '');
+        return $val !== '' ? (int)$val : $default;
+    }
+}
+
+// ============================================================
+// Constantes de la aplicación
+// ============================================================
+define('APP_NAME', env('APP_NAME', 'Facultad de Ingeniería UCV'));
 define('APP_VERSION', '1.0.0');
-define('BASE_URL', '');
+define('BASE_URL', env('BASE_URL', ''));
 define('DATA_DIR', dirname(__FILE__) . '/../data/');
 
-// Credenciales iniciales del panel docente (CAMBIAR EN PRIMER USO)
-define('ADMIN_USER', 'admin');
-// Hash bcrypt de la contraseña inicial (cambiar en primer uso desde el panel)
-define('ADMIN_PASS_HASH', '$2y$12$LO0vDEVhKPpgSS4NqI23DemYXqaraSnAA/Kh/VBgEUJ8QYNiv5xca');
+// ============================================================
+// Credenciales del panel docente
+// ============================================================
+define('ADMIN_USER', env('ADMIN_USER', 'admin'));
+define('ADMIN_PASS_HASH', env('ADMIN_PASS_HASH', '$2y$12$LO0vDEVhKPpgSS4NqI23DemYXqaraSnAA/Kh/VBgEUJ8QYNiv5xca'));
 
-
+// ============================================================
 // Sesión
-define('SESSION_NAME', 'facultad_admin');
-define('SESSION_TTL', 3600);
+// ============================================================
+define('SESSION_NAME', env('SESSION_NAME', 'facultad_admin'));
+define('SESSION_TTL', envInt('SESSION_TTL', 3600));
 
-// Almacenamiento
-define('USE_MYSQL', false);
+// ============================================================
+// Configuración de Base de Datos
+// ============================================================
+define('USE_DATABASE', envBool('USE_DATABASE', false));
+define('DB_DRIVER', env('DB_DRIVER', 'pgsql'));
+define('DB_HOST', env('DB_HOST', 'localhost'));
+define('DB_PORT', envInt('DB_PORT', 5432));
+define('DB_NAME', env('DB_NAME', 'facultad_ucv'));
+define('DB_USER', env('DB_USER', 'postgres'));
+define('DB_PASS', env('DB_PASS', ''));
+define('DB_SSL_MODE', env('DB_SSL_MODE', 'require'));
+
+// ============================================================
+// Vercel Blob Storage
+// ============================================================
+if (env('BLOB_READ_WRITE_TOKEN')) {
+    define('BLOB_READ_WRITE_TOKEN', env('BLOB_READ_WRITE_TOKEN'));
+}
+
+// ============================================================
+// Seguridad
+// ============================================================
+define('CSRF_SECRET', env('CSRF_SECRET', ''));
+define('ADMIN_ALLOWED_IP', env('ADMIN_ALLOWED_IP', '127.0.0.1'));
+
+// ============================================================
+// Almacenamiento legacy (archivos JSON)
+// ============================================================
+define('USE_MYSQL', false); // Legacy
 define('STORAGE_FILE', DATA_DIR . 'contenido.json');
 define('INSCRIPCIONES_FILE', DATA_DIR . 'inscripciones.json');
 define('PRECIOS_FILE', DATA_DIR . 'precios.json');
 define('HORARIOS_FILE', DATA_DIR . 'horarios.json');
 define('EVENTOS_FILE', DATA_DIR . 'eventos.json');
 
-// Placeholders vacíos del sitio (rellenar desde Panel Docente o editar este archivo)
+// ============================================================
+// Placeholders vacíos del sitio (defaults para desarrollo local)
+// En producción se sobrescriben desde DB via bootstrap.php
+// ============================================================
 $CONTENIDO = array(
     // Identidad
     'NOMBRE_INSTITUCION' => '{{NOMBRE_INSTITUCION}}',
@@ -329,45 +398,45 @@ $TRIMESTRES = array(
     '{{TRIMESTRE_3}}'
 );
 
-// Cargar valores guardados desde el Panel Docente (sobreescriben placeholders vacíos)
-if (is_dir(DATA_DIR)) {
-    $archivoTextos = DATA_DIR . 'config_textos.json';
-    if (file_exists($archivoTextos)) {
-        $contenidoGuardado = @file_get_contents($archivoTextos);
-        if ($contenidoGuardado !== false) {
-            $datosGuardados = json_decode($contenidoGuardado, true);
-            if (is_array($datosGuardados)) {
-                foreach ($datosGuardados as $clave => $valor) {
-                    $CONTENIDO[$clave] = $valor;
+// ============================================================
+// Cargar valores guardados desde archivos JSON (solo desarrollo local)
+// En producción (USE_DATABASE=true) esto se ignora y se carga desde DB via bootstrap.php
+// ============================================================
+if (!defined('USE_DATABASE') || USE_DATABASE !== true) {
+    if (is_dir(DATA_DIR)) {
+        $archivoTextos = DATA_DIR . 'config_textos.json';
+        if (file_exists($archivoTextos)) {
+            $contenidoGuardado = @file_get_contents($archivoTextos);
+            if ($contenidoGuardado !== false) {
+                $datosGuardados = json_decode($contenidoGuardado, true);
+                if (is_array($datosGuardados)) {
+                    foreach ($datosGuardados as $clave => $valor) {
+                        $CONTENIDO[$clave] = $valor;
+                    }
+                }
+            }
+        }
+
+        $archivoCarreras = DATA_DIR . 'config_carreras.json';
+        if (file_exists($archivoCarreras)) {
+            $carrerasGuardadas = @file_get_contents($archivoCarreras);
+            if ($carrerasGuardadas !== false) {
+                $datosCarreras = json_decode($carrerasGuardadas, true);
+                if (is_array($datosCarreras)) {
+                    $CARRERAS = array_values(array_filter($datosCarreras));
+                }
+            }
+        }
+
+        $archivoTrimestres = DATA_DIR . 'config_trimestres.json';
+        if (file_exists($archivoTrimestres)) {
+            $trimestresGuardados = @file_get_contents($archivoTrimestres);
+            if ($trimestresGuardados !== false) {
+                $datosTrimestres = json_decode($trimestresGuardados, true);
+                if (is_array($datosTrimestres)) {
+                    $TRIMESTRES = array_values(array_filter($datosTrimestres));
                 }
             }
         }
     }
-
-    $archivoCarreras = DATA_DIR . 'config_carreras.json';
-    if (file_exists($archivoCarreras)) {
-        $carrerasGuardadas = @file_get_contents($archivoCarreras);
-        if ($carrerasGuardadas !== false) {
-            $datosCarreras = json_decode($carrerasGuardadas, true);
-            if (is_array($datosCarreras)) {
-                $CARRERAS = array_values(array_filter($datosCarreras));
-            }
-        }
-    }
-
-    $archivoTrimestres = DATA_DIR . 'config_trimestres.json';
-    if (file_exists($archivoTrimestres)) {
-        $trimestresGuardados = @file_get_contents($archivoTrimestres);
-        if ($trimestresGuardados !== false) {
-            $datosTrimestres = json_decode($trimestresGuardados, true);
-            if (is_array($datosTrimestres)) {
-                $TRIMESTRES = array_values(array_filter($datosTrimestres));
-            }
-        }
-    }
 }
-
-// IP permitida para acceso oculto al panel docente
-// Cambiar por la IP del administrador. Ejemplo: define('ADMIN_ALLOWED_IP', '192.168.1.50');
-define('ADMIN_ALLOWED_IP', '127.0.0.1');
-?>

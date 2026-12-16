@@ -1,0 +1,85 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "composer install --no-dev --optimize-autoloader",
+  "devCommand": "php -S localhost:8000 -t public",
+  "installCommand": "composer install",
+  "framework": "none",
+  "regions": ["iad1"],
+  "functions": {
+    "api/**/*.php": {
+      "runtime": "php@8.3",
+      "maxDuration": 30
+    },
+    "admin/**/*.php": {
+      "runtime": "php@8.3",
+      "maxDuration": 30
+    },
+    "includes/api_*.php": {
+      "runtime": "php@8.3",
+      "maxDuration": 30
+    },
+    "*.php": {
+      "runtime": "php@8.3",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin/$1"
+    },
+    {
+      "source": "/includes/api_(.*)",
+      "destination": "/includes/api_$1"
+    },
+    {
+      "source": "/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/data/(.*)",
+      "destination": "/data/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.php",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "APP_ENV": "production",
+    "USE_DATABASE": "true",
+    "DB_DRIVER": "pgsql"
+  }
+}

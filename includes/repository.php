@@ -3,9 +3,8 @@
  * Capa de Abstracción de Datos - Repository Pattern
  * Facultad de Ingeniería UCV
  *
- * Permite alternar entre almacenamiento JSON (legacy/sencillo)
- * y Base de Datos Relacional (MySQL/PostgreSQL vía PDO)
- * con una sola variable de configuración: USE_DATABASE
+ * Soporta: JSON (legacy), MySQL, PostgreSQL (Neon), Vercel Postgres
+ * Configuración vía variables de entorno / .env
  */
 
 if (!defined('DATA_DIR')) {
@@ -26,7 +25,7 @@ interface RepositoryInterface {
 }
 
 /**
- * Repositorio basado en archivos JSON (implementación actual)
+ * Repositorio basado en archivos JSON (implementación legacy/local)
  */
 class JsonRepository implements RepositoryInterface {
     public function read($key) {
@@ -48,40 +47,49 @@ class JsonRepository implements RepositoryInterface {
 
 /**
  * Repositorio basado en Base de Datos Relacional vía PDO
- * Soporta MySQL y PostgreSQL
+ * Soporta MySQL y PostgreSQL (Neon, Vercel Postgres, etc.)
+ * 
+ * Tablas esperadas (ver scripts/schema.sql):
+ * - config_textos (clave PK, valor JSONB, actualizado_en)
+ * - registros_app (id BIGSERIAL PK, clave, datos_json JSONB, creado_en)
  */
 class DbRepository implements RepositoryInterface {
     private static $pdo = null;
-    private static $dsn = '';
-    private static $user = '';
-    private static $pass = '';
+    private static $driver = 'pgsql';
 
     private static function getConnection() {
         if (self::$pdo !== null) {
             return self::$pdo;
         }
 
-        $driver = defined('DB_DRIVER') ? DB_DRIVER : 'mysql';
-        $host = defined('DB_HOST') ? DB_HOST : 'localhost';
-        $port = defined('DB_PORT') ? DB_PORT : ($driver === 'pgsql' ? 5432 : 3306);
-        $dbname = defined('DB_NAME') ? DB_NAME : 'facultad_ucv';
-        self::$user = defined('DB_USER') ? DB_USER : 'root';
-        self::$pass = defined('DB_PASS') ? DB_PASS : '';
+        // Configuración desde constantes (definidas en bootstrap.php desde .env)
+        $driver = defined('DB_DRIVER') ? DB_DRIVER : 'pgsql';
+        $host   = defined('DB_HOST')   ? DB_HOST   : 'localhost';
+        $port   = defined('DB_PORT')   ? DB_PORT   : ($driver === 'pgsql' ? 5432 : 3306);
+        $dbname = defined('DB_NAME')   ? DB_NAME   : 'facultad_ucv';
+        $user   = defined('DB_USER')   ? DB_USER   : 'postgres';
+        $pass   = defined('DB_PASS')   ? DB_PASS   : '';
+        $sslmode = defined('DB_SSL_MODE') ? DB_SSL_MODE : 'require';
+
+        self::$driver = $driver;
 
         if ($driver === 'pgsql') {
-            self::$dsn = "pgsql:host={$host};port={$port};dbname={$dbname}";
+            $dsn = "pgsql:host={$host};port={$port};dbname={$dbname};sslmode={$sslmode}";
         } else {
-            self::$dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+            $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
         }
 
-        $options = array(
+        $options = [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
-        );
+            PDO::ATTR_PERSISTENT         => true,  // Importante para serverless
+        ];
 
         try {
-            self::$pdo = new PDO(self::$dsn, self::$user, self::$pass, $options);
+            self::$pdo = new PDO($dsn, $user, $pass, $options);
+            // Configurar zona horaria
+            self::$pdo->exec("SET timezone = 'America/Caracas'");
         } catch (PDOException $e) {
             error_log('Database connection error: ' . $e->getMessage());
             return null;
@@ -90,7 +98,7 @@ class DbRepository implements RepositoryInterface {
         return self::$pdo;
     }
 
-    private static function queryOne($sql, $params = array()) {
+    private static function queryOne($sql, $params = []) {
         $pdo = self::getConnection();
         if ($pdo === null) return null;
         $stmt = $pdo->prepare($sql);
@@ -98,9 +106,9 @@ class DbRepository implements RepositoryInterface {
         return $stmt->fetch();
     }
 
-    private static function queryAll($sql, $params = array()) {
+    private static function queryAll($sql, $params = []) {
         $pdo = self::getConnection();
-        if ($pdo === null) return array();
+        if ($pdo === null) return [];
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
         return $stmt->fetchAll();
@@ -109,35 +117,49 @@ class DbRepository implements RepositoryInterface {
     public function read($key) {
         $row = self::queryOne(
             "SELECT valor FROM config_textos WHERE clave = :clave",
-            array(':clave' => $key)
+            [':clave' => $key]
         );
         if ($row === false || $row === null) {
-            return array();
+            return [];
         }
         $valor = $row['valor'];
-        if (is_string($valor) && (substr($valor, 0, 1) === '[' || substr($valor, 0, 1) === '{')) {
+        // En Postgres JSONB viene como array/objeto PHP ya decodificado
+        if (is_string($valor)) {
             $decoded = json_decode($valor, true);
             if (is_array($decoded)) return $decoded;
+            return [$valor];
         }
-        return array($valor);
+        if (is_array($valor)) return $valor;
+        return [$valor];
     }
 
     public function write($key, $data) {
-        $valor = is_array($data) ? json_encode($data) : (string)$data;
+        $valor = is_array($data) ? json_encode($data, JSON_UNESCAPED_UNICODE) : (string)$data;
         $pdo = self::getConnection();
         if ($pdo === null) return false;
+        
         try {
-            $pdo->beginTransaction();
-            $stmt = $pdo->prepare("
-                INSERT INTO config_textos (clave, valor, actualizado_en)
-                VALUES (:clave, :valor, NOW())
-                ON DUPLICATE KEY UPDATE valor = :valor, actualizado_en = NOW()
-            ");
-            $stmt->execute(array(':clave' => $key, ':valor' => $valor));
-            $pdo->commit();
+            // UPSERT compatible con Postgres y MySQL
+            if (self::$driver === 'pgsql') {
+                $sql = "
+                    INSERT INTO config_textos (clave, valor, actualizado_en)
+                    VALUES (:clave, :valor::jsonb, NOW())
+                    ON CONFLICT (clave) DO UPDATE SET
+                        valor = EXCLUDED.valor,
+                        actualizado_en = NOW()
+                ";
+            } else {
+                $sql = "
+                    INSERT INTO config_textos (clave, valor, actualizado_en)
+                    VALUES (:clave, :valor, NOW())
+                    ON DUPLICATE KEY UPDATE valor = :valor, actualizado_en = NOW()
+                ";
+            }
+            
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([':clave' => $key, ':valor' => $valor]);
             return true;
         } catch (PDOException $e) {
-            $pdo->rollBack();
             error_log('DbRepository write error: ' . $e->getMessage());
             return false;
         }
@@ -146,13 +168,14 @@ class DbRepository implements RepositoryInterface {
     public function append($key, $record) {
         $pdo = self::getConnection();
         if ($pdo === null) return false;
+        
         try {
-            $json = json_encode($record);
+            $json = json_encode($record, JSON_UNESCAPED_UNICODE);
             $stmt = $pdo->prepare("
                 INSERT INTO registros_app (clave, datos_json, creado_en)
-                VALUES (:clave, :datos_json, NOW())
+                VALUES (:clave, :datos_json::jsonb, NOW())
             ");
-            $stmt->execute(array(':clave' => $key, ':datos_json' => $json));
+            $stmt->execute([':clave' => $key, ':datos_json' => $json]);
             return true;
         } catch (PDOException $e) {
             error_log('DbRepository append error: ' . $e->getMessage());
@@ -163,9 +186,10 @@ class DbRepository implements RepositoryInterface {
     public function delete($key, $index) {
         $pdo = self::getConnection();
         if ($pdo === null) return false;
+        
         try {
             $stmt = $pdo->prepare("DELETE FROM registros_app WHERE clave = :clave AND id = :id");
-            $stmt->execute(array(':clave' => $key, ':id' => $index));
+            $stmt->execute([':clave' => $key, ':id' => $index]);
             return true;
         } catch (PDOException $e) {
             error_log('DbRepository delete error: ' . $e->getMessage());
@@ -176,17 +200,33 @@ class DbRepository implements RepositoryInterface {
     public function update($key, $index, $record) {
         $pdo = self::getConnection();
         if ($pdo === null) return false;
+        
         try {
-            $json = json_encode($record);
+            $json = json_encode($record, JSON_UNESCAPED_UNICODE);
             $stmt = $pdo->prepare("
-                UPDATE registros_app SET datos_json = :datos_json WHERE clave = :clave AND id = :id
+                UPDATE registros_app SET datos_json = :datos_json::jsonb WHERE clave = :clave AND id = :id
             ");
-            $stmt->execute(array(':datos_json' => $json, ':clave' => $key, ':id' => $index));
+            $stmt->execute([':datos_json' => $json, ':clave' => $key, ':id' => $index]);
             return true;
         } catch (PDOException $e) {
             error_log('DbRepository update error: ' . $e->getMessage());
             return false;
         }
+    }
+
+    /**
+     * Métodos adicionales para consultas específicas
+     */
+    public function findRegistros($key, $limit = 100, $offset = 0) {
+        return self::queryAll(
+            "SELECT id, datos_json, creado_en FROM registros_app WHERE clave = :clave ORDER BY creado_en DESC LIMIT :limit OFFSET :offset",
+            [':clave' => $key, ':limit' => $limit, ':offset' => $offset]
+        );
+    }
+
+    public function countRegistros($key) {
+        $row = self::queryOne("SELECT COUNT(*) as total FROM registros_app WHERE clave = :clave", [':clave' => $key]);
+        return $row ? (int)$row['total'] : 0;
     }
 }
 
@@ -195,13 +235,14 @@ class DbRepository implements RepositoryInterface {
  */
 class RepositoryFactory {
     public static function getRepository() {
+        // En Vercel/producción: USE_DATABASE=true desde .env
         if (defined('USE_DATABASE') && USE_DATABASE === true) {
             return new DbRepository();
         }
+        // En desarrollo local sin DB: JSON
         return new JsonRepository();
     }
 }
 
 // Instancia global de repositorio
 $repository = RepositoryFactory::getRepository();
-?>
