@@ -19,13 +19,9 @@
     "squizlabs/php_codesniffer": "^3.7"
   },
   "autoload": {
-    "files": [
-      "includes/functions.php",
-      "includes/bootstrap.php"
-    ],
-    "psr-4": {
-      "App\\": "includes/"
-    }
+    "classmap": [
+      "includes/"
+    ]
   },
   "config": {
     "optimize-autoloader": true,
