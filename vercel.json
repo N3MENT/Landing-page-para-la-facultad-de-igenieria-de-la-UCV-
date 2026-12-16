@@ -1,60 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "composer install --no-dev --optimize-autoloader",
-  "installCommand": "composer install",
-  "functions": {
-    "api/**/*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "maxDuration": 30
-    },
-    "admin/**/*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "maxDuration": 30
-    },
-    "includes/api_*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "maxDuration": 30
-    },
-    "*.php": {
-      "runtime": "vercel-php@0.7.4",
-      "maxDuration": 30
-    }
-  },
-  "rewrites": [
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/api/admin/(.*)", "destination": "/api/admin/$1" },
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/admin/(.*)", "destination": "/admin/$1" },
-    { "source": "/includes/api_(.*)", "destination": "/includes/api_$1" },
-    { "source": "/(.*)", "destination": "/$1" }
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.php", "use": "vercel-php@0.7.4" },
+    { "src": "admin/*.php", "use": "vercel-php@0.7.4" },
+    { "src": "includes/api_*.php", "use": "vercel-php@0.7.4" },
+    { "src": "*.php", "use": "vercel-php@0.7.4" },
+    { "src": "assets/**", "use": "@vercel/static" }
   ],
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.php",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
-      ]
-    }
+  "routes": [
+    { "src": "/assets/(.*)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "dest": "/assets/$1" },
+    { "src": "/(.*)", "dest": "/$1" }
   ],
   "env": {
     "APP_ENV": "production",
