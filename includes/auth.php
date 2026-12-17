@@ -233,6 +233,10 @@ function admin_login($usuario, $clave) {
     }
     
     // Login exitoso
+    // Regenerar el ID de sesión (mitiga Session Fixation)
+    if (session_id() !== '') {
+        @session_regenerate_id(true);
+    }
     $_SESSION['admin_logged'] = true;
     $_SESSION['admin_user'] = $usuario;
     $_SESSION['admin_last_activity'] = time();

@@ -36,25 +36,12 @@ if ($locked_seconds > 0) {
             RateLimit::hit($ip);
             security_log('Intento de login con formato inválido', 'WARNING');
         } else {
-            // Comprobación segura de credenciales
-            $auth_ok = false;
-            if ($user === ADMIN_USER) {
-                if (defined('ADMIN_PASS_HASH') && password_verify($pass, ADMIN_PASS_HASH)) {
-                    $auth_ok = true;
-                } elseif (defined('ADMIN_PASS') && $pass === ADMIN_PASS) {
-                    $auth_ok = true;
-                }
-            }
+            // Verificación centralizada de credenciales (config + override
+            // guardado en Supabase/BD desde "Cambiar Clave/Usuario").
+            $auth_ok = admin_login($user, $pass);
 
             if ($auth_ok) {
-                secure_session_start();
-                session_regenerate_id(true);
-                $_SESSION['admin_logged'] = true;
                 $_SESSION['admin_logado'] = true; // compatibilidad
-                $_SESSION['admin_user'] = $user;
-                $_SESSION['admin_last_activity'] = time();
-                $_SESSION['admin_last_regenerate'] = time();
-
                 RateLimit::clear($ip);
                 security_log('Login exitoso de administrador', 'INFO');
                 header('Location: index.php');

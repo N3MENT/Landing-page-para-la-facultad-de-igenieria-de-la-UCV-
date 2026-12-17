@@ -170,4 +170,9 @@ class RateLimit {
             self::writeData($data);
         }
     }
+
+    /** Alias de compatibilidad usado por el panel de login. */
+    public static function clear($identifier) {
+        return self::reset($identifier);
+    }
 }
