@@ -1,0 +1,62 @@
+# Vercel ignore - archivos que NO se suben al despliegue
+.git
+.gitignore
+.github
+.vscode
+.idea
+*.log
+*.md
+*.txt
+.env
+.env.local
+.env.*.local
+composer.lock
+vendor/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpstan/
+.phpcs-cache
+coverage/
+tests/
+phpunit.xml*
+phpstan.neon*
+phpcs.xml*
+rector.php
+psalm.xml*
+infection.json*
+*.tgz
+*.tar.gz
+*.zip
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+*.temp
+demo/
+scripts/
+docs/
+# Archivos de diagnóstico / prueba (nunca en producción)
+prueba_php.php
+diagnostico_servidor.php
+test_validar.php
+server.log
+# Scripts y utilidades locales
+*.sh
+*.bat
+*.ps1
+Makefile
+docker-compose*.yml
+Dockerfile*
+*.dockerignore
+# NO se ignoran data/*.json: viajan en el despliegue como contenido
+# inicial de respaldo (lecturas locales) hasta configurar Supabase.

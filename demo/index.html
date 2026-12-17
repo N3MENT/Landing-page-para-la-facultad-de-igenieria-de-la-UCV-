@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escuela de Ingeniería Mecánica - Facultad de Ingeniería UCV (Demo para presentación)</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        /* Banner identificador de demo */
+        .demo-banner {
+            background: #ffc107;
+            color: #212529;
+            text-align: center;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            border-bottom: 2px solid #e0a800;
+        }
+        .demo-banner a {
+            color: #0a1f33;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-banner">
+    🟢 Modo demo estático para presentación — datos simulados, sin backend PHP. <a href="../index.php">Ver versión PHP original</a> (requiere servidor PHP).
+</div>
+
+<!-- Barra Superior de Identidad -->
+<div class="top-bar">
+    <a class="top-bar-left" href="index.html" title="Ir a la página principal" aria-label="Ir a la página principal">
+        <i class="escudo-icono">
+            <span class="escudo-texto">[ESPACIO_ESCUDO_ISOTIPO]</span>
+        </i>
+        <span>Escuela de Ingeniería Mecánica</span>
+    </a>
+    <span class="sep">|</span>
+    <span></span>
+    <span class="sep">|</span>
+    <span></span>
+    <span class="sep">|</span>
+    <span></span>
+</div>
+
+<!-- Escena Hero 100vh -->
+<section class="hero">
+    <div class="hero-imagen">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08854caf063?auto=format&fit=crop&w=1920&q=80" alt="Edificio de la facultad de ingeniería" loading="lazy" width="1920" height="1080">
+        <div class="velo"></div>
+    </div>
+    <div class="hero-contenido">
+        <div class="escudo texto-animado" id="escudoHero">[ESPACIO_ESCUDO_ISOTIPO]</div>
+        <h1 class="texto-animado">Escuela de Ingeniería Mecánica</h1>
+        <h2 class="texto-animado">Facultad de Ingeniería — Universidad Central de Venezuela (UCV)</h2>
+    </div>
+</section>
+
+<!-- Botones flotantes -->
+<a href="centro-de-estudiantes.html" class="btn-centro-estudiantes-flotante" title="Centro de Estudiantes">Centro de Estudiantes</a>
+<a href="#" class="btn-investigacion-flotante" title="Área de Investigación">Investigación</a>
+<a href="#" class="btn-biblioteca-flotante" title="Biblioteca">Biblioteca</a>
+
+<!-- Menú -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawerMenu" role="dialog" aria-modal="true" aria-labelledby="drawerMenuTitle">
+    <button class="cerrar-drawer" id="cerrarDrawerMenu" aria-label="Cerrar menú">✕</button>
+    <h3 id="drawerMenuTitle">Menú</h3>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="centro-de-estudiantes.html">Centro de Estudiantes</a></li>
+        <li><a href="#">Departamentos</a></li>
+        <li><a href="#">Noticias</a></li>
+        <li><a href="#">Pensum / Ficha de Carrera</a></li>
+        <li><a href="#">Campus / Entorno</a></li>
+    </ul>
+</div>
+
+<div class="contenido-principal">
+    <main id="main-content" role="main">
+        <section class="ce-seccion">
+            <div class="ce-wrap">
+                <h2 class="titulo-seccion">Bienvenidos a la Escuela de Ingeniería Mecánica</h2>
+                <p>Esta es una <strong>versión demo estática</strong> preparada para la presentación en Vercel. Reproduce la navegación y las vistas clave del sitio PHP original usando HTML puro, sin depender de ejecución de PHP en el servidor.</p>
+                <p>Los datos mostrados (Centro de Estudiantes, junta directiva, servicios) son <strong>simulados/mock</strong> con fines de presentación y no requieren base de datos.</p>
+                <a href="centro-de-estudiantes.html" class="ce-btn-primario">Ir al Centro de Estudiantes (demo)</a>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Entorno y secretos - NUNCA commitear
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+server.log
+
+# Archivos subidos desde el panel (van a Supabase Storage en producción)
+data/uploads/
+data/galeria/
+data/departamentos/
+data/centro-estudiantes/
+data/perfiles/
+data/pensum/
+data/libros/
+data/bibliografias/
+data/rate_limit.json
+data/security.log
+data/system_errors.*
+
+# Dependencias y herramientas
+vendor/
+node_modules/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Vercel local
+.vercel
+
+# Sesiones locales
+data/session_*.json

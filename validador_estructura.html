@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Validador de Estructura - Facultad de Ingeniería</title>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;max-width:1000px;margin:30px;padding:20px;line-height:1.6;}
+        h1{color:#0a1f33;border-bottom:2px solid #0a1f33;padding-bottom:10px;}
+        .ok{color:#1b5e20;}
+        .fail{color:#b00;}
+        .warn{color:#b8860b;}
+        table{border-collapse:collapse;width:100%;margin-top:15px;}
+        th,td{border:1px solid #ddd;padding:8px;text-align:left;}
+        th{background:#0a1f33;color:#fff;}
+        tr:nth-child(even){background:#f4f6f8;}
+        .resumen{background:#e7f3e8;padding:15px;border-radius:4px;margin:20px 0;}
+        .alerta{background:#ffe6e6;padding:15px;border-radius:4px;margin:20px 0;}
+        .detail{font-size:13px;color:#666;margin-top:4px;}
+        .expandible{cursor:pointer;color:#0a1f33;text-decoration:underline;}
+        .expandible:hover{color:#1a3a5c;}
+        .detalle-oculto{display:none;margin-top:10px;padding:10px;background:#f9f9f9;border:1px solid #eee;border-radius:4px;}
+    </style>
+</head>
+<body>
+    <h1>Validador de Estructura del Proyecto</h1>
+    <p>Este validador revisa los archivos del proyecto sin necesidad de PHP. Abre este archivo directamente en el navegador.</p>
+
+    <div id="resultado"></div>
+
+    <script>
+    // Listado de archivos esperados con su propósito
+    var archivosEsperados = [
+        {ruta: 'index.php', tipo: 'php', desc: 'Landing page principal'},
+        {ruta: 'inscripcion.php', tipo: 'php', desc: 'Formulario de preinscripción'},
+        {ruta: 'prueba_php.php', tipo: 'php', desc: 'Verificación de soporte PHP'},
+        {ruta: 'diagnostico_servidor.php', tipo: 'php', desc: 'Diagnóstico de servidor'},
+        {ruta: 'test_validar.php', tipo: 'php', desc: 'Validador estático PHP/JS'},
+        {ruta: '.htaccess', tipo: 'otro', desc: 'Protección básica del sitio'},
+        {ruta: 'GUÍA_DESPLIEGUE.md', tipo: 'otro', desc: 'Guía de despliegue FTP'},
+        {ruta: 'LEAME_ENTORNO_PRUEBA.md', tipo: 'otro', desc: 'Guía de entorno de prueba'},
+        {ruta: 'iniciar_prueba.ps1', tipo: 'otro', desc: 'Script inicio prueba (Windows)'},
+        {ruta: 'iniciar_prueba.sh', tipo: 'otro', desc: 'Script inicio prueba (Linux/Mac)'},
+        {ruta: 'config/config.php', tipo: 'php', desc: 'Configuración y placeholders'},
+        {ruta: 'includes/functions.php', tipo: 'php', desc: 'Funciones auxiliares'},
+        {ruta: 'includes/storage.php', tipo: 'php', desc: 'Capa de almacenamiento abstracta'},
+        {ruta: 'includes/header.php', tipo: 'php', desc: 'Cabecera y hero'},
+        {ruta: 'includes/footer.php', tipo: 'php', desc: 'Pie de página'},
+        {ruta: 'includes/hero.php', tipo: 'php', desc: 'Módulo Hero'},
+        {ruta: 'includes/manifiesto.php', tipo: 'php', desc: 'Módulo Manifiesto'},
+        {ruta: 'includes/grilla.php', tipo: 'php', desc: 'Módulo Grilla 2x2'},
+        {ruta: 'includes/noticias.php', tipo: 'php', desc: 'Módulo Noticias'},
+        {ruta: 'includes/galeria.php', tipo: 'php', desc: 'Módulo Galería'},
+        {ruta: 'includes/perfiles.php', tipo: 'php', desc: 'Módulo Perfiles/Testimonios'},
+        {ruta: 'includes/buscador.php', tipo: 'php', desc: 'Módulo Buscador'},
+        {ruta: 'includes/programas.php', tipo: 'php', desc: 'Módulo Programas/Precios/Horarios/Eventos/FAQ'},
+        {ruta: 'includes/faq.php', tipo: 'php', desc: 'Módulo FAQ'},
+        {ruta: 'includes/entorno.php', tipo: 'php', desc: 'Módulo Entorno'},
+        {ruta: 'data/.htaccess', tipo: 'otro', desc: 'Protección de datos'},
+        {ruta: 'data/index.php', tipo: 'php', desc: 'Evitar listado de directorio'},
+        {ruta: 'admin/login.php', tipo: 'php', desc: 'Login del panel docente'},
+        {ruta: 'admin/index.php', tipo: 'php', desc: 'Dashboard del panel'},
+        {ruta: 'admin/logout.php', tipo: 'php', desc: 'Cerrar sesión'},
+        {ruta: 'admin/precios.php', tipo: 'php', desc: 'CRUD Precios Trimestrales'},
+        {ruta: 'admin/horarios.php', tipo: 'php', desc: 'CRUD Horarios'},
+        {ruta: 'admin/eventos.php', tipo: 'php', desc: 'CRUD Eventos'},
+        {ruta: 'admin/textos.php', tipo: 'php', desc: 'Edición de placeholders'},
+        {ruta: 'admin/aspirantes.php', tipo: 'php', desc: 'Listado de aspirantes'},
+        {ruta: 'admin/aspirantes_csv.php', tipo: 'php', desc: 'Exportar CSV'},
+        {ruta: 'assets/css/style.css', tipo: 'css', desc: 'Estilos del sitio'},
+        {ruta: 'assets/js/main.js', tipo: 'js', desc: 'JavaScript ES5'}
+    ];
+
+    var errores = 0;
+    var advertencias = 0;
+    var archivosOK = 0;
+    var detallesHTML = '';
+
+    // Como no podemos leer archivos locales por seguridad del navegador,
+    // mostramos el listado esperado para que el usuario verifique manualmente
+    detallesHTML += '<table><thead><tr><th>Archivo</th><th>Tipo</th><th>Propósito</th><th>Estado</th></tr></thead><tbody>';
+    for (var i = 0; i < archivosEsperados.length; i++) {
+        var a = archivosEsperados[i];
+        var claseEstado = 'warn';
+        var textoEstado = 'Verificar manualmente';
+        detallesHTML += '<tr>';
+        detallesHTML += '<td>' + a.ruta + '</td>';
+        detallesHTML += '<td>' + a.tipo + '</td>';
+        detallesHTML += '<td>' + a.desc + '</td>';
+        detallesHTML += '<td class="' + claseEstado + '">' + textoEstado + '</td>';
+        detallesHTML += '</tr>';
+    }
+    detallesHTML += '</tbody></table>';
+
+    // Instrucciones de verificación manual
+    detallesHTML += '<div class="detalle-oculto" id="detalle-checks">';
+    detallesHTML += '<h3>Checks de verificación manual</h3>';
+    detallesHTML += '<ul>';
+    detallesHTML += '<li><strong>1.</strong> Abrir <code>index.php</code> en un servidor PHP y verificar que los placeholders {{...}} se muestren.</li>';
+    detallesHTML += '<li><strong>2.</strong> Abrir <code>admin/login.php</code> con usuario <code>admin</code> y clave <code>cambiar_esta_clave_123</code>.</li>';
+    detallesHTML += '<li><strong>3.</strong> Probar el formulario de inscripción y verificar que se guarde en <code>/data/inscripciones.json</code>.</li>';
+    detallesHTML += '<li><strong>4.</strong> Verificar que <code>/data/</code> no sea accesible directamente por URL (debería dar 403).</li>';
+    detallesHTML += '<li><strong>5.</strong> Revisar <code>assets/js/main.js</code> no contenga <code>let</code>, <code>const</code>, <code>=&gt;</code> ni <code>fetch()</code>.</li>';
+    detallesHTML += '<li><strong>6.</strong> Revisar <code>assets/css/style.css</code> no contenga <code>&lt;/style&gt;</code>.</li>';
+    detallesHTML += '<li><strong>7.</strong> Cambiar credenciales en <code>config/config.php</code> (ADMIN_USER / ADMIN_PASS) antes de producción.</li>';
+    detallesHTML += '</ul>';
+    detallesHTML += '</div>';
+
+    detallesHTML += '<button class="expandible" onclick="toggleDetalle()">Mostrar checks de verificación</button>';
+
+    var resumenHTML = '<div class="resumen">';
+    resumenHTML += '<h2>Resumen del proyecto</h2>';
+    resumenHTML += '<p><strong>Total de archivos esperados:</strong> ' + archivosEsperados.length + '</p>';
+    resumenHTML += '<p><strong>Carpetas del proyecto:</strong></p>';
+    resumenHTML += '<ul>';
+    resumenHTML += '<li><code>/</code> - Raíz (landing, inscripción, diagnóstico)</li>';
+    resumenHTML += '<li><code>/config/</code> - Configuración y placeholders</li>';
+    resumenHTML += '<li><code>/includes/</code> - Módulos de la landing + almacenamiento</li>';
+    resumenHTML += '<li><code>/data/</code> - Almacenamiento persistente (JSON)</li>';
+    resumenHTML += '<li><code>/admin/</code> - Panel docente (login + CRUD)</li>';
+    resumenHTML += '<li><code>/assets/css/</code> - Estilos</li>';
+    resumenHTML += '<li><code>/assets/js/</code> - JavaScript ES5</li>';
+    resumenHTML += '</ul>';
+    resumenHTML += '<p><strong>Nota:</strong> Este validador no puede leer archivos locales por restricciones de seguridad del navegador. Verifique la existencia de cada archivo en su explorador de archivos.</p>';
+    resumenHTML += '</div>';
+
+    document.getElementById('resultado').innerHTML = resumenHTML + detallesHTML;
+
+    function toggleDetalle() {
+        var d = document.getElementById('detalle-checks');
+        if (d.style.display === 'none' || d.style.display === '') {
+            d.style.display = 'block';
+        } else {
+            d.style.display = 'none';
+        }
+    }
+    </script>
+</body>
+</html>
