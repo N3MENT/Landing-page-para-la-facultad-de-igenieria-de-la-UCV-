@@ -11,8 +11,9 @@
 --     el Table Editor del dashboard pueden leer/escribir. Nadie anónimo.
 --   * NO borra nada: usa CREATE TABLE IF NOT EXISTS (seguro re-ejecutar).
 --
--- Las tablas base `config_textos` y `registros_app` (las que usa el sitio HOY)
--- NO se tocan; estas nuevas son el esquema organizado para el contenido.
+-- Las tablas base `config_textos` y `registros_app` NO se tocan: siguen siendo
+-- el respaldo/legacy. Estas nuevas son la fuente principal: la vista
+-- `v_modulos_contenido` (ver supabase_modulos_map.sql) las expone al sitio.
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
