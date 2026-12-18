@@ -19,28 +19,46 @@ $tituloPagina = 'Biblioteca';
     <p class="biblioteca-nota">Aquí podrás consultar y leer los libros disponibles para los alumnos de la Escuela de Ingeniería.</p>
     <div id="lista-libros" class="lista-libros">
         <?php
-        $libroTitulo = isset($CONTENIDO['LIBRO_TITULO_1']) ? $CONTENIDO['LIBRO_TITULO_1'] : '';
-        $libroAutor = isset($CONTENIDO['LIBRO_AUTOR_1']) ? $CONTENIDO['LIBRO_AUTOR_1'] : '';
-        $libroArchivo = isset($CONTENIDO['LIBRO_ARCHIVO_1']) ? $CONTENIDO['LIBRO_ARCHIVO_1'] : '';
-        $libroDesc = isset($CONTENIDO['LIBRO_DESC_1']) ? $CONTENIDO['LIBRO_DESC_1'] : '';
-        $rutaLibro = archivo_url($libroArchivo, 'libros');
-        $urlLibro = $rutaLibro;
-        if ($urlLibro !== '' && $libroTitulo !== ''): ?>
+        $libros = class_exists('ModulosMap') ? ModulosMap::lista('biblioteca') : array();
+        if (empty($libros)) {
+            // Compatibilidad: si aún no se cargó la tabla, usa el valor del panel admin.
+            $libroTitulo = isset($CONTENIDO['LIBRO_TITULO_1']) ? $CONTENIDO['LIBRO_TITULO_1'] : '';
+            $libroArchivo = isset($CONTENIDO['LIBRO_ARCHIVO_1']) ? $CONTENIDO['LIBRO_ARCHIVO_1'] : '';
+            if ($libroTitulo !== '' && strpos($libroTitulo, '{{') === false && $libroArchivo !== '') {
+                $libros = array(array(
+                    'titulo' => $libroTitulo,
+                    'autor' => isset($CONTENIDO['LIBRO_AUTOR_1']) ? $CONTENIDO['LIBRO_AUTOR_1'] : '',
+                    'archivo' => $libroArchivo,
+                    'descripcion' => isset($CONTENIDO['LIBRO_DESC_1']) ? $CONTENIDO['LIBRO_DESC_1'] : '',
+                ));
+            }
+        }
+        $hayLibros = false;
+        foreach ($libros as $libro) {
+            if (!is_array($libro)) { continue; }
+            $titulo = isset($libro['titulo']) ? $libro['titulo'] : '';
+            $archivo = isset($libro['archivo']) ? $libro['archivo'] : '';
+            $urlLibro = archivo_url($archivo, 'libros');
+            if ($urlLibro === '' || $titulo === '') { continue; }
+            $hayLibros = true;
+            ?>
             <div class="libro-card">
                 <div class="libro-info">
-                    <h3><?php echo h($libroTitulo); ?></h3>
-                    <p><strong>Autor:</strong> <?php echo h($libroAutor); ?></p>
-                    <p><?php echo h($libroDesc); ?></p>
+                    <h3><?php echo h($titulo); ?></h3>
+                    <p><strong>Autor:</strong> <?php echo h(isset($libro['autor']) ? $libro['autor'] : ''); ?></p>
+                    <p><?php echo h(isset($libro['descripcion']) ? $libro['descripcion'] : ''); ?></p>
                 </div>
                 <div class="libro-accion">
-                    <?php $ext = strtolower(pathinfo($libroArchivo, PATHINFO_EXTENSION)); ?>
+                    <?php $ext = strtolower(pathinfo($archivo, PATHINFO_EXTENSION)); ?>
                     <?php if ($ext === 'pdf'): ?>
                         <iframe src="<?php echo h($urlLibro); ?>" class="libro-preview" title="Vista previa"></iframe>
                     <?php endif; ?>
                     <a href="<?php echo h($urlLibro); ?>" target="_blank" class="btn-guardar" style="padding:10px 20px;text-decoration:none;">Leer libro</a>
                 </div>
             </div>
-        <?php else: ?>
+            <?php
+        }
+        if (!$hayLibros): ?>
             <p class="biblioteca-vacio">Próximamente se cargarán los libros de la biblioteca.</p>
         <?php endif; ?>
     </div>

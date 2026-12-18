@@ -49,6 +49,9 @@ require_once dirname(__FILE__) . '/rate_limit.php';
 // 4. Cargar capa de abstracción de datos (Repository)
 require_once dirname(__FILE__) . '/repository.php';
 
+// 4b. Mapa de tablas normalizadas -> placeholders del sitio
+require_once dirname(__FILE__) . '/modulos_map.php';
+
 // 5. Cargar manejador de errores globales
 require_once dirname(__FILE__) . '/error_handler.php';
 
@@ -108,6 +111,12 @@ class Bootstrap {
                     return is_string($t) && strpos($t, '{{') === false && trim($t) !== '';
                 }));
             }
+        }
+
+        // 7. Tablas normalizadas de Supabase -> $CONTENIDO / $CARRERAS / $TRIMESTRES
+        //    (una sola petición; solo sobrescribe valores no vacíos)
+        if (class_exists('ModulosMap')) {
+            ModulosMap::aplicar($CONTENIDO, $CARRERAS, $TRIMESTRES);
         }
 
         $APP_STATE = [

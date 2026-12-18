@@ -23,6 +23,7 @@ if (!defined('DATA_DIR')) {
 
 require_once dirname(__FILE__) . '/storage.php';
 require_once dirname(__FILE__) . '/supabase.php';
+require_once dirname(__FILE__) . '/modulos_map.php';
 
 /**
  * Interfaz común para todos los repositorios
@@ -113,6 +114,14 @@ class SupabaseRepository implements RepositoryInterface {
             return self::$cache[$key];
         }
 
+        // 0) Tablas normalizadas (vista única de módulos). Si la tabla tiene
+        //    datos, manda sobre registros_app; si está vacía se usa el legacy.
+        $mapeado = ModulosMap::lista($key);
+        if (is_array($mapeado) && count($mapeado) > 0) {
+            self::$cache[$key] = $mapeado;
+            return $mapeado;
+        }
+
         // 1) Clave de configuración (config_textos)
         $res = Supabase::rest('GET', 'config_textos', null, array(), array(
             'clave' => 'eq.' . $key,
@@ -139,10 +148,44 @@ class SupabaseRepository implements RepositoryInterface {
             'Prefer: resolution=merge-duplicates,return=minimal',
         ));
         self::invalidate($key);
+        if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
         return ($res['status'] >= 200 && $res['status'] < 300);
     }
 
     public function append($key, $record) {
+        // Los formularios públicos pasan a la tabla normalizada de mensajes.
+        if ($key === 'contactos' || $key === 'inscripciones') {
+            $fila = array(
+                'tipo' => ($key === 'inscripciones')
+                    ? 'aspirante'
+                    : (isset($record['tipo']) && $record['tipo'] !== '' ? $record['tipo'] : 'contacto-general'),
+            );
+            $campos = array(
+                'numero_solicitud', 'fecha_hora', 'nombre', 'email', 'telefono', 'carrera',
+                'asunto', 'mensaje', 'ip', 'tipo_documento', 'numero_documento',
+                'programa_interes', 'modalidad_preferida', 'turno_preferido',
+                'trimestre_ingreso', 'nivel_educativo_previo', 'institucion_procedencia',
+                'perfil_aspirante', 'comentarios_consulta',
+            );
+            foreach ($campos as $campo) {
+                if (isset($record[$campo]) && $record[$campo] !== '') {
+                    $fila[$campo] = $record[$campo];
+                }
+            }
+            if (isset($record['fecha']) && $record['fecha'] !== '' && !isset($fila['fecha_hora'])) {
+                $fila['fecha_hora'] = $record['fecha'];
+            }
+            if (isset($record['mensaje']) && $record['mensaje'] !== '' && !isset($fila['comentarios_consulta'])) {
+                $fila['comentarios_consulta'] = $record['mensaje'];
+            }
+            $res = Supabase::rest('POST', 'mensajes_contacto', $fila, array(
+                'Prefer: return=minimal',
+            ));
+            self::invalidate($key);
+            if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
+            return ($res['status'] >= 200 && $res['status'] < 300);
+        }
+
         $res = Supabase::rest('POST', 'registros_app', array(
             'clave' => $key,
             'datos_json' => $record,
@@ -150,6 +193,7 @@ class SupabaseRepository implements RepositoryInterface {
             'Prefer: return=minimal',
         ));
         self::invalidate($key);
+        if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
         return ($res['status'] >= 200 && $res['status'] < 300);
     }
 
@@ -172,6 +216,7 @@ class SupabaseRepository implements RepositoryInterface {
             'Prefer: return=minimal',
         ), array('id' => 'eq.' . $id));
         self::invalidate($key);
+        if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
         return ($upd['status'] >= 200 && $upd['status'] < 300);
     }
 
@@ -189,6 +234,7 @@ class SupabaseRepository implements RepositoryInterface {
             'Prefer: return=minimal',
         ), array('id' => 'eq.' . $id));
         self::invalidate($key);
+        if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
         return ($del['status'] >= 200 && $del['status'] < 300);
     }
 
@@ -197,6 +243,7 @@ class SupabaseRepository implements RepositoryInterface {
             'Prefer: return=minimal',
         ), array('clave' => 'eq.' . $key));
         self::invalidate($key);
+        if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
         return ($del['status'] >= 200 && $del['status'] < 300);
     }
 
