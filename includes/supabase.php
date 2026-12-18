@@ -6,9 +6,10 @@
  * desde el entorno serverless de Vercel, sin sistema de archivos local.
  *
  * Variables de entorno requeridas:
- *   SUPABASE_URL             Ej: https://xxxxxxxx.supabase.co
- *   SUPABASE_SERVICE_KEY     Clave service_role (solo servidor, NUNCA en el cliente)
- *   SUPABASE_STORAGE_BUCKET  (opcional) Bucket de storage, por defecto: uploads
+ *   SUPABASE_URL              Ej: https://xxxxxxxx.supabase.co
+ *   SUPABASE_SECRET_KEY       Clave privada sb_secret_... (nueva de Supabase)
+ *                             o SUPABASE_SERVICE_KEY (service_role clásica)
+ *   SUPABASE_STORAGE_BUCKET   (opcional) Bucket de storage, por defecto: uploads
  *
  * Compatibilidad: PHP 8.1+ con ext-curl (disponible en el runtime vercel-php).
  */
@@ -82,27 +83,72 @@ class Supabase
             }
         }
 
-        $ch = curl_init($url);
-        curl_setopt_array($ch, array(
-            CURLOPT_CUSTOMREQUEST => strtoupper($method),
-            CURLOPT_HTTPHEADER => $hdrs,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_SSL_VERIFYPEER => true,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_CONNECTTIMEOUT => 10,
-        ));
-        if ($payload !== null) {
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+        $raw = null;
+        $err = '';
+        $status = 0;
+
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, array(
+                CURLOPT_CUSTOMREQUEST => strtoupper($method),
+                CURLOPT_HTTPHEADER => $hdrs,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_TIMEOUT => 30,
+                CURLOPT_CONNECTTIMEOUT => 10,
+            ));
+            if ($payload !== null) {
+                curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+            }
+
+            $raw = curl_exec($ch);
+            $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $err = curl_error($ch);
+            // curl_close() está obsoleto desde PHP 8.5 (no hace falta cerrarlo)
+            if (PHP_VERSION_ID < 80500) {
+                curl_close($ch);
+            }
+        } elseif (function_exists('stream_context_create')) {
+            // Fallback sin cURL (streams HTTP) para máxima portabilidad
+            $contexto = stream_context_create(array(
+                'http' => array(
+                    'method' => strtoupper($method),
+                    'header' => implode("\r\n", $hdrs),
+                    'content' => ($payload !== null) ? $payload : '',
+                    'timeout' => 30,
+                    'ignore_errors' => true,
+                ),
+                'ssl' => array(
+                    'verify_peer' => true,
+                    'verify_peer_name' => true,
+                ),
+            ));
+            $raw = @file_get_contents($url, false, $contexto);
+            $status = 0;
+            $cabeceras = array();
+            if (function_exists('http_get_last_response_headers')) {
+                $cabeceras = http_get_last_response_headers();
+            } else {
+                // PHP < 8.5: variable local predefinida (referencia dinámica
+                // para no activar la deprecación de PHP 8.5+)
+                $nombreCabeceras = 'http_response_header';
+                if (isset($$nombreCabeceras) && is_array($$nombreCabeceras)) {
+                    $cabeceras = $$nombreCabeceras;
+                }
+            }
+            if (count($cabeceras) > 0 && preg_match('#\s(\d{3})\s#', (string)$cabeceras[0], $m)) {
+                $status = (int) $m[1];
+            }
+            if ($raw === false) {
+                $err = 'file_get_contents falló (revisa allow_url_fopen y certificados)';
+            }
+        } else {
+            $err = 'Ni cURL ni streams HTTP disponibles';
         }
 
-        $raw = curl_exec($ch);
-        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $err = curl_error($ch);
-        curl_close($ch);
-
-        if ($raw === false || $err) {
-            error_log('Supabase cURL error: ' . $err);
-            return array('status' => 0, 'body' => null, 'raw' => '', 'error' => 'cURL: ' . $err);
+        if ($raw === false || $err !== '') {
+            error_log('Supabase HTTP error: ' . $err);
+            return array('status' => 0, 'body' => null, 'raw' => '', 'error' => 'HTTP: ' . $err);
         }
 
         $decoded = json_decode($raw, true);

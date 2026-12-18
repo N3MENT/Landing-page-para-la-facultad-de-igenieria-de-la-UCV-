@@ -124,9 +124,14 @@ if (env('BLOB_READ_WRITE_TOKEN')) {
 //   1. Supabase      (SUPABASE_URL + SUPABASE_SERVICE_KEY)
 //   2. Base de datos (USE_DATABASE=true + DB_*)
 //   3. Archivos JSON (solo desarrollo local)
+//
+// Variables aceptadas para la clave privada (en orden de prioridad):
+//   SUPABASE_SERVICE_KEY  (nombre clásico / legacy service_role)
+//   SUPABASE_SECRET_KEY   (nombres nuevos de Supabase: sb_secret_...)
+//   SUPABASE_KEY
 // ============================================================
 define('SUPABASE_URL', rtrim(env('SUPABASE_URL', ''), "/ \t\n\r"));
-define('SUPABASE_SERVICE_KEY', env('SUPABASE_SERVICE_KEY', env('SUPABASE_KEY', '')));
+define('SUPABASE_SERVICE_KEY', env('SUPABASE_SERVICE_KEY', env('SUPABASE_SECRET_KEY', env('SUPABASE_KEY', ''))));
 define('SUPABASE_STORAGE_BUCKET', env('SUPABASE_STORAGE_BUCKET', 'uploads'));
 
 // ============================================================
