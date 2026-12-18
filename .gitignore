@@ -44,6 +44,3 @@ desktop.ini
 
 # Sesiones locales
 data/session_*.json
-
-.vercel
-.env*
