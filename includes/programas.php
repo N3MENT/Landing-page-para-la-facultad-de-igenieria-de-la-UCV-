@@ -68,7 +68,7 @@ $filtroTurno = isset($_GET['turno']) ? $_GET['turno'] : '';
     <!-- Horarios (lectura + filtro público) -->
     <div class="tab-panel" id="tab-horarios">
         <h3>Visor de Horarios</h3>
-        <form class="filtro-horario" method="get" action="index.php#programas">
+        <form class="filtro-horario" method="get" action="<?php echo h(isset($_SERVER['SCRIPT_NAME']) && $_SERVER['SCRIPT_NAME'] !== '' ? $_SERVER['SCRIPT_NAME'] : 'index.php'); ?>#programas">
             <input type="hidden" name="tab" value="horarios">
             <select name="programa">
                 <option value="">-- Carrera --</option>

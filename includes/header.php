@@ -139,8 +139,8 @@ if (isset($analytics)) {
 
                 <ul>
             <li><a href="index.php">Inicio</a></li>
-            <li><a href="#mvv">La Escuela</a></li>
-            <li><a href="#departamentos">Departamentos</a></li>
+            <li><a href="index.php#mvv">La Escuela</a></li>
+            <li><a href="index.php#departamentos">Departamentos</a></li>
             <li><a href="pregrado.php">Pregrado</a></li>
             <li><a href="comisiones-tramites.php">Comisiones y Trámites</a></li>
             <li><a href="investigacion.php">Postgrado e Investigación</a></li>
