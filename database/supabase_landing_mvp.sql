@@ -90,7 +90,11 @@ select v.titulo, v.categoria, v.fecha, v.resumen, v.destacada, v.orden, true fro
   ('Apertura de Concurso de Preparadores - Semestre 2026-1', 'Académico', date '2026-01-15', 'Convocatoria abierta para estudiantes interesados en apoyar las actividades académicas del semestre. Recepción de documentos hasta la fecha indicada en las bases.', true, 1),
   ('Cronograma de Defensa de Trabajos Especiales de Grado', 'Trámites', date '2026-01-20', 'Información sobre recepción de tomos y fechas de presentación de los trabajos especiales de grado.', false, 2),
   ('Inscripciones del semestre 2026-1', 'Académico', date '2026-01-10', 'Se habilita el proceso de inscripción de asignaturas para el periodo académico vigente.', false, 3),
-  ('Convocatoria Fórmula SAE UCV', 'Eventos', date '2026-02-05', 'La agrupación estudiantil invita a participar en el equipo de diseño y construcción del monoplaza.', false, 4)
+  ('Convocatoria Fórmula SAE UCV', 'Eventos', date '2026-02-05', 'La agrupación estudiantil invita a participar en el equipo de diseño y construcción del monoplaza.', false, 4),
+  ('Resultados del Concurso de Preparadores 2026-1', 'Académico', date '2026-02-10', 'Se publican los resultados del concurso de preparadores para las asignaturas del semestre 2026-1.', false, 5),
+  ('Jornada de Inducción para Estudiantes de Nuevo Ingreso', 'Académico', date '2026-02-18', 'Actividad de bienvenida y orientación para los estudiantes que ingresan a la Escuela de Ingeniería Mecánica.', false, 6),
+  ('Taller de AutoCAD aplicado al diseño mecánico', 'Eventos', date '2026-03-02', 'Taller práctico de dibujo técnico y modelado asistido por computadora abierto a la comunidad estudiantil.', false, 7),
+  ('Calendario de Exámenes Finales del semestre 2026-1', 'Trámites', date '2026-03-12', 'Se habilita la consulta del cronograma de exámenes finales y las fechas de cierre de notas.', false, 8)
 ) as v(titulo, categoria, fecha, resumen, destacada, orden)
 where not exists (select 1 from public.noticias);
 

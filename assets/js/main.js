@@ -381,6 +381,73 @@ function activarPestanaPorURL() {
     }
 }
 
+/* ---------- Tablón de noticias: cambiar de página ---------- */
+var NoticiasCarrusel = {
+    seccion: null,
+    paginas: [],
+    actual: 0,
+    contador: null,
+
+    init: function() {
+        this.seccion = document.querySelector('.noticias');
+        if (!this.seccion) return;
+
+        var nodos = this.seccion.querySelectorAll('.noticia-pagina');
+        for (var i = 0; i < nodos.length; i++) {
+            this.paginas.push(nodos[i]);
+        }
+        if (this.paginas.length < 2) return; // una sola página: nada que cambiar
+
+        this.contador = this.seccion.querySelector('.noticias-contador');
+        this.mostrar(0);
+
+        var self = this;
+        var sig = this.seccion.querySelector('.btn-noticias-siguiente');
+        var ant = this.seccion.querySelector('.btn-noticias-anterior');
+        if (sig) {
+            addEvent(sig, 'click', function(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                self.siguiente();
+            });
+        }
+        if (ant) {
+            addEvent(ant, 'click', function(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                self.anterior();
+            });
+        }
+    },
+
+    mostrar: function(n) {
+        if (this.paginas.length === 0) return;
+        var total = this.paginas.length;
+        this.actual = ((n % total) + total) % total; // ciclo circular
+
+        for (var i = 0; i < total; i++) {
+            this.paginas[i].style.display = (i === this.actual) ? 'block' : 'none';
+        }
+        if (this.contador) {
+            var texto = (this.actual + 1) + ' / ' + total;
+            if (this.contador.textContent !== undefined) {
+                this.contador.textContent = texto;
+            } else {
+                this.contador.innerHTML = texto;
+            }
+        }
+
+        // Cargar de inmediato las imágenes lazy de la página visible
+        var visibles = this.paginas[this.actual].querySelectorAll('img[data-src]');
+        for (var j = 0; j < visibles.length; j++) {
+            if (typeof LazyLoad !== 'undefined' && LazyLoad.loadImage) {
+                LazyLoad.loadImage(visibles[j]);
+            }
+        }
+    },
+
+    siguiente: function() { this.mostrar(this.actual + 1); },
+    anterior: function() { this.mostrar(this.actual - 1); }
+};
+
 function init() {
     btnScroll = document.getElementById('btnScrollMenu');
     overlay = document.getElementById('drawerOverlay');
@@ -422,6 +489,7 @@ function init() {
     Accessibility.init();
     LazyLoad.init();
     HeroVideo.init();
+    NoticiasCarrusel.init();
 }
 
 if (window.addEventListener) {
