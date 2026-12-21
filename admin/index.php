@@ -17,7 +17,8 @@ requiereAdmin();
             <ul>
                 <li><a href="index.php" class="activo">Dashboard</a></li>
                 <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
+                <li><a href="eventos.php">Calendario / Eventos</a></li>
+                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
                 <li><a href="precios.php">Precios</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
                 <li><a href="investigacion.php">Investigación</a></li>
@@ -47,7 +48,8 @@ requiereAdmin();
                 <h3>Acciones Rápidas</h3>
                 <div style="display:flex; gap:15px; flex-wrap:wrap;">
                     <a class="btn-guardar" href="horarios.php">Gestionar Horarios</a>
-                    <a class="btn-guardar" href="eventos.php">Gestionar Eventos</a>
+                    <a class="btn-guardar" href="eventos.php">Calendario / Eventos</a>
+                    <a class="btn-guardar" href="servicios-academicos.php">Servicios académicos (PDFs)</a>
                     <a class="btn-guardar" href="textos.php">Editar Textos</a>
                     <a class="btn-guardar" href="centro-estudiantes.php">Centro de Estudiantes</a>
                     <a class="btn-guardar" href="perfiles.php">Modificar Perfil / Bibliografía</a>
@@ -64,9 +66,14 @@ requiereAdmin();
                         <a class="btn-guardar" href="horarios.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
                     </div>
                     <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
-                        <h4 style="margin-top:0;color:var(--azul-profundo);">Almanaque de Eventos</h4>
-                        <p style="color:#555;font-size:0.9rem;">Eventos académicos, feriados, charlas y fechas.</p>
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Calendario / Almanaque</h4>
+                        <p style="color:#555;font-size:0.9rem;">Marca días hábiles de clase, feriados, exámenes y actividades.</p>
                         <a class="btn-guardar" href="eventos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Servicios académicos (PDFs)</h4>
+                        <p style="color:#555;font-size:0.9rem;">Normativa TEG, programación docente por profesor, servicio comunitario y Campus Virtual.</p>
+                        <a class="btn-guardar" href="servicios-academicos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
                     </div>
                     <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
                         <h4 style="margin-top:0;color:var(--azul-profundo);">Textos y Contenidos</h4>

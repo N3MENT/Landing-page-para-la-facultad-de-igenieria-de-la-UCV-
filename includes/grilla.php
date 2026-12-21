@@ -6,25 +6,25 @@ require_once dirname(__FILE__) . '/functions.php';
 $accesos = array(
     array(
         'titulo' => 'Calendario Académico',
-        'url'    => isset($CONTENIDO['ACCESO_CALENDARIO_URL']) && $CONTENIDO['ACCESO_CALENDARIO_URL'] !== '' && strpos($CONTENIDO['ACCESO_CALENDARIO_URL'], '{{') === false ? $CONTENIDO['ACCESO_CALENDARIO_URL'] : 'index.php?tab=eventos#programas',
+        'url'    => destino_url(isset($CONTENIDO['ACCESO_CALENDARIO_URL']) ? $CONTENIDO['ACCESO_CALENDARIO_URL'] : '', 'calendario-academico.php', array('index.php?tab=eventos#programas')),
         'icono'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
         'externo' => false,
     ),
     array(
         'titulo' => 'Programación Docente',
-        'url'    => isset($CONTENIDO['ACCESO_PROGRAMACION_URL']) && $CONTENIDO['ACCESO_PROGRAMACION_URL'] !== '' && strpos($CONTENIDO['ACCESO_PROGRAMACION_URL'], '{{') === false ? $CONTENIDO['ACCESO_PROGRAMACION_URL'] : 'index.php?tab=horarios#programas',
+        'url'    => destino_url(isset($CONTENIDO['ACCESO_PROGRAMACION_URL']) ? $CONTENIDO['ACCESO_PROGRAMACION_URL'] : '', 'programacion-docente.php', array('index.php?tab=horarios#programas')),
         'icono'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><polyline points="12 6 12 12 16 14"/></svg>',
         'externo' => false,
     ),
     array(
         'titulo' => 'Normativas TEG',
-        'url'    => destino_url(isset($CONTENIDO['ACCESO_TEG_URL']) ? $CONTENIDO['ACCESO_TEG_URL'] : '', 'comisiones-tramites.php#teg', array('#contacto')),
+        'url'    => destino_url(isset($CONTENIDO['ACCESO_TEG_URL']) ? $CONTENIDO['ACCESO_TEG_URL'] : '', 'normativas-teg.php', array('#contacto', 'comisiones-tramites.php#teg')),
         'icono'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
         'externo' => false,
     ),
     array(
         'titulo' => 'Servicio Comunitario',
-        'url'    => destino_url(isset($CONTENIDO['ACCESO_SERVICIO_URL']) ? $CONTENIDO['ACCESO_SERVICIO_URL'] : '', 'comisiones-tramites.php#servicio', array('#contacto')),
+        'url'    => destino_url(isset($CONTENIDO['ACCESO_SERVICIO_URL']) ? $CONTENIDO['ACCESO_SERVICIO_URL'] : '', 'servicio-comunitario.php', array('#contacto', 'comisiones-tramites.php#servicio')),
         'icono'  => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
         'externo' => false,
     ),
@@ -48,7 +48,7 @@ $accesos = array(
     <h2 class="titulo-seccion">Accesos Directos</h2>
     <div class="accesos-grid">
         <?php foreach ($accesos as $a): ?>
-        <a class="acceso-card" href="<?php echo h($a['url']); ?>"<?php echo $a['externo'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+        <a class="acceso-card" href="<?php echo h($a['url']); ?>" target="_blank" rel="noopener noreferrer">
             <span class="acceso-icono"><?php echo $a['icono']; ?></span>
             <span class="acceso-titulo"><?php echo h($a['titulo']); ?></span>
         </a>

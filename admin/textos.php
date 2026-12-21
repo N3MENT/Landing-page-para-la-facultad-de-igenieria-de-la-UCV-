@@ -190,7 +190,8 @@ function valor_contenido($clave) {
             <ul>
                 <li><a href="index.php">Dashboard</a></li>
                 <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
+                <li><a href="eventos.php">Calendario / Eventos</a></li>
+                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
                 <li><a href="textos.php" class="activo">Textos y Contenidos</a></li>
                 <li><a href="investigacion.php">Investigación</a></li>
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>

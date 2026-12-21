@@ -64,7 +64,7 @@ if (isset($_POST['guardar_evento'])) {
     }
 }
 
-$categorias = array('Académico', 'Inscripción', 'Examen', 'Feriado', 'Charla/Taller');
+$categorias = array('Día de clase / Hábil', 'Académico', 'Inscripción', 'Examen', 'Feriado', 'Sin clases', 'Charla/Taller');
 $eventos = $repository->read('eventos');
 ?>
 <!DOCTYPE html>
@@ -82,7 +82,8 @@ $eventos = $repository->read('eventos');
             <ul>
                 <li><a href="index.php">Dashboard</a></li>
                 <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php" class="activo">Eventos</a></li>
+                <li><a href="eventos.php" class="activo">Calendario / Eventos</a></li>
+                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
                 <li><a href="textos.php">Textos</a></li>
                 <li><a href="investigacion.php">Investigación</a></li>
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
@@ -93,8 +94,9 @@ $eventos = $repository->read('eventos');
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
         <main class="admin-main">
-            <h1>Almanaque de Eventos</h1>
+            <h1>Almanaque de Eventos / Calendario</h1>
             <a class="btn-volver" href="index.php">← Volver al panel</a>
+            <p style="color:#5a6a7a; max-width:820px;">Marca aquí los días del calendario académico: días de clase/hábiles, feriados, exámenes, inscripciones y actividades. Estos eventos se muestran en la página pública <strong>Calendario Académico</strong>.</p>
             <?php if ($msg): ?><div class="<?php echo strpos($msg, 'inválido') !== false ? 'msg-error' : 'msg'; ?>"><?php echo h($msg); ?></div><?php endif; ?>
 
             <form method="post" action="eventos.php">
