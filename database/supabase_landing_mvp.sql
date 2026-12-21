@@ -16,7 +16,16 @@ alter table public.sitio
   add column if not exists acceso_teg_url          text not null default '',
   add column if not exists acceso_servicio_url     text not null default '',
   add column if not exists acceso_campus_url       text not null default '',
-  add column if not exists acceso_control_url      text not null default '';
+  add column if not exists acceso_control_url      text not null default '',
+  add column if not exists cta_mas_noticias_url    text not null default '';
+alter table public.sitio
+  add column if not exists enlace_inst_1_url text not null default '',
+  add column if not exists enlace_inst_2_url text not null default '',
+  add column if not exists enlace_inst_3_url text not null default '',
+  add column if not exists enlace_inst_4_url text not null default '',
+  add column if not exists enlace_legal_1_url text not null default '',
+  add column if not exists enlace_legal_2_url text not null default '',
+  add column if not exists enlace_legal_3_url text not null default '';
 
 alter table public.departamentos
   add column if not exists enlace text not null default '';
@@ -49,16 +58,24 @@ update public.sitio set
   direccion = case when direccion = '' then 'Ciudad Universitaria de Caracas, Los Chaguaramos, Edificio de Ingeniería Mecánica, Caracas 1040, Venezuela.' else direccion end,
   telefono = case when telefono = '' then '+58-212-605-XXXX' else telefono end,
   copyright = case when copyright = '' then '© 2026 Escuela de Ingeniería Mecánica FI-UCV. Desarrollado por estudiantes de la EIM con soporte CTIC.' else copyright end,
-  cta_pensum_url = case when cta_pensum_url = '' then 'index.php?tab=catalogo#programas' else cta_pensum_url end,
-  cta_tramites_url = case when cta_tramites_url = '' then '#contacto' else cta_tramites_url end,
+  cta_pensum_url = case when cta_pensum_url = '' then 'pregrado.php#programas' else cta_pensum_url end,
+  cta_tramites_url = case when cta_tramites_url = '' then 'comisiones-tramites.php' else cta_tramites_url end,
   acceso_calendario_url = case when acceso_calendario_url = '' then 'index.php?tab=eventos#programas' else acceso_calendario_url end,
   acceso_programacion_url = case when acceso_programacion_url = '' then 'index.php?tab=horarios#programas' else acceso_programacion_url end,
-  acceso_teg_url = case when acceso_teg_url = '' then '#contacto' else acceso_teg_url end,
-  acceso_servicio_url = case when acceso_servicio_url = '' then '#contacto' else acceso_servicio_url end,
-  acceso_campus_url = case when acceso_campus_url = '' then 'https://campusvirtual.ucv.ve' else acceso_campus_url end,
-  acceso_control_url = case when acceso_control_url = '' then 'https://control.ing.ucv.ve' else acceso_control_url end,
+  acceso_teg_url = case when acceso_teg_url = '' then 'comisiones-tramites.php#teg' else acceso_teg_url end,
+  acceso_servicio_url = case when acceso_servicio_url = '' then 'comisiones-tramites.php#servicio' else acceso_servicio_url end,
+  acceso_campus_url = case when acceso_campus_url = '' then 'https://campusvirtualucv.org/login' else acceso_campus_url end,
+  acceso_control_url = case when acceso_control_url = '' then 'https://www.ing.ucv.ve/ce' else acceso_control_url end,
+  cta_mas_noticias_url = case when cta_mas_noticias_url = '' then 'noticias.php' else cta_mas_noticias_url end,
+  enlace_inst_1_url = case when enlace_inst_1_url = '' then 'https://www.ucv.ve/' else enlace_inst_1_url end,
+  enlace_inst_2_url = case when enlace_inst_2_url = '' then 'https://www.ing.ucv.ve/' else enlace_inst_2_url end,
+  enlace_inst_3_url = case when enlace_inst_3_url = '' then 'http://biblioteca.ucv.ve/portalbc/sibucv.php' else enlace_inst_3_url end,
+  enlace_inst_4_url = case when enlace_inst_4_url = '' then 'https://www.instagram.com/eim_ucv/' else enlace_inst_4_url end,
+  enlace_legal_1_url = case when enlace_legal_1_url = '' then 'aviso-de-privacidad.php' else enlace_legal_1_url end,
+  enlace_legal_2_url = case when enlace_legal_2_url = '' then 'terminos-de-uso.php' else enlace_legal_2_url end,
+  enlace_legal_3_url = case when enlace_legal_3_url = '' then 'comisiones-tramites.php#contacto' else enlace_legal_3_url end,
   redes = case when redes = '[]'::jsonb then '[{"nombre":"Instagram (@eim_ucv)","url":"https://www.instagram.com/eim_ucv/","icono":"ig"},{"nombre":"Facebook","url":"https://www.facebook.com/eimucv","icono":"fb"}]'::jsonb else redes end,
-  enlaces_footer = case when enlaces_footer = '[]'::jsonb then '[{"texto":"Portal UCV","url":"https://www.ucv.ve","tipo":"inst"},{"texto":"Facultad de Ingeniería","url":"https://www.ing.ucv.ve","tipo":"inst"},{"texto":"Biblioteca Central","url":"https://www.ucv.ve/","tipo":"inst"},{"texto":"@eim_ucv","url":"https://www.instagram.com/eim_ucv/","tipo":"inst"},{"texto":"Aviso de privacidad","url":"#","tipo":"legal"},{"texto":"Términos de uso","url":"#","tipo":"legal"}]'::jsonb else enlaces_footer end
+  enlaces_footer = case when enlaces_footer = '[]'::jsonb then '[{"texto":"Portal UCV","url":"https://www.ucv.ve/","tipo":"inst"},{"texto":"Facultad de Ingeniería","url":"https://www.ing.ucv.ve/","tipo":"inst"},{"texto":"Biblioteca Central","url":"http://biblioteca.ucv.ve/portalbc/sibucv.php","tipo":"inst"},{"texto":"@eim_ucv","url":"https://www.instagram.com/eim_ucv/","tipo":"inst"},{"texto":"Aviso de privacidad","url":"aviso-de-privacidad.php","tipo":"legal"},{"texto":"Términos de uso","url":"terminos-de-uso.php","tipo":"legal"},{"texto":"Canal de contacto","url":"comisiones-tramites.php#contacto","tipo":"legal"}]'::jsonb else enlaces_footer end
 where id = 1;
 
 insert into public.hero (id) values (1) on conflict (id) do nothing;
@@ -71,7 +88,7 @@ update public.talento_estudiantil set
   titulo = case when titulo = '' then 'Innovación hecha por estudiantes UCV' else titulo end,
   texto = case when texto = '' then 'La Escuela de Ingeniería Mecánica impulsa el talento estudiantil a través de agrupaciones y proyectos como Fórmula SAE UCV y ASME, donde los futuros ingenieros diseñan, construyen y compiten con soluciones reales de ingeniería.' else texto end,
   boton = case when boton = '' then 'Conoce la Vida Estudiantil' else boton end,
-  enlace = case when enlace = '' then 'centro-de-estudiantes.php' else enlace end
+  enlace = case when enlace = '' then 'vida-estudiantil.php' else enlace end
 where id = 1;
 
 -- Departamentos del MVP: solo si la tabla está vacía
@@ -281,6 +298,7 @@ select
     s.departamentos_titulo as "DEPARTAMENTOS_TITULO",
     s.areas_titulo        as "TITULO_AREAS",
     s.cta_mas_noticias    as "CTA_MAS_NOTICIAS",
+    s.cta_mas_noticias_url as "CTA_MAS_NOTICIAS_URL",
     s.biblioteca_titulo   as "BIBLIOTECA_TITULO",
     s.biblioteca_nota     as "BIBLIOTECA_NOTA",
     s.direccion           as "DIRECCION",
@@ -296,6 +314,13 @@ select
     s.enlaces_footer -> 3 ->> 'texto' as "ENLACE_LEGAL_1",
     s.enlaces_footer -> 4 ->> 'texto' as "ENLACE_LEGAL_2",
     s.enlaces_footer -> 5 ->> 'texto' as "ENLACE_LEGAL_3",
+    s.enlace_inst_1_url  as "ENLACE_INST_1_URL",
+    s.enlace_inst_2_url  as "ENLACE_INST_2_URL",
+    s.enlace_inst_3_url  as "ENLACE_INST_3_URL",
+    s.enlace_inst_4_url  as "ENLACE_INST_4_URL",
+    s.enlace_legal_1_url as "ENLACE_LEGAL_1_URL",
+    s.enlace_legal_2_url as "ENLACE_LEGAL_2_URL",
+    s.enlace_legal_3_url as "ENLACE_LEGAL_3_URL",
 
     h.video_url    as "HERO_VIDEO_URL",
     h.poster_url   as "HERO_POSTER_URL",

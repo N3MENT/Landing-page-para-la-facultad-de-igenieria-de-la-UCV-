@@ -29,7 +29,7 @@ if (empty($departamentos)) {
                 <div class="dep-cuerpo">
                     <h3 class="dep-nombre"><?php echo placeholder('DEPARTAMENTO_NOMBRE_' . $i); ?></h3>
                     <p class="dep-desc"><?php echo placeholder('DEPARTAMENTO_DESC_' . $i); ?></p>
-                    <a class="dep-link" href="#contacto">Explorar Departamento</a>
+                    <a class="dep-link" href="departamento.php?dep=departamento-<?php echo $i; ?>">Explorar Departamento</a>
                 </div>
             </article>
             <?php endfor; ?>
@@ -39,7 +39,11 @@ if (empty($departamentos)) {
                 $nombre = isset($dep['nombre']) ? trim((string)$dep['nombre']) : '';
                 $descripcion = isset($dep['descripcion']) ? trim((string)$dep['descripcion']) : '';
                 $imagen = isset($dep['imagen']) ? trim((string)$dep['imagen']) : '';
-                $enlace = isset($dep['enlace']) ? trim((string)$dep['enlace']) : '';
+                $enlace = isset($dep['enlace']) ? destino_url($dep['enlace'], '', array('#contacto', '#')) : '';
+                $slug = slug_texto($nombre);
+                if ($enlace === '') {
+                    $enlace = 'departamento.php?dep=' . ($slug !== '' ? rawurlencode($slug) : 'departamento');
+                }
                 $imgUrl = archivo_url($imagen, 'departamentos');
                 if ($imgUrl === '' && $imagen !== '') { $imgUrl = $imagen; }
                 if ($nombre === '' && $descripcion === '' && $imgUrl === '') { continue; }
@@ -58,7 +62,7 @@ if (empty($departamentos)) {
                     <?php if ($descripcion !== ''): ?>
                         <p class="dep-desc"><?php echo h($descripcion); ?></p>
                     <?php endif; ?>
-                    <a class="dep-link" href="<?php echo h($enlace !== '' ? $enlace : '#contacto'); ?>">Explorar Departamento</a>
+                    <a class="dep-link" href="<?php echo h($enlace); ?>">Explorar Departamento</a>
                 </div>
             </article>
             <?php endforeach; ?>

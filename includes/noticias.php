@@ -25,7 +25,8 @@ if (class_exists('ModulosMap')) {
         $imagen = isset($n['imagen']) ? trim((string)$n['imagen']) : '';
         $imgUrl = function_exists('archivo_url') ? archivo_url($imagen, 'noticias') : '';
         if ($imgUrl === '' && $imagen !== '' && strpos($imagen, '{{') === false) { $imgUrl = $imagen; }
-        $noticias[] = array(
+        $item = array(
+            'id'        => isset($n['id']) ? trim((string)$n['id']) : '',
             'titulo'    => $titulo,
             'categoria' => isset($n['categoria']) ? trim((string)$n['categoria']) : '',
             'fecha'     => $fecha,
@@ -33,6 +34,8 @@ if (class_exists('ModulosMap')) {
             'imagen'    => $imgUrl,
             'enlace'    => isset($n['enlace']) ? trim((string)$n['enlace']) : '',
         );
+        $item['destino'] = noticia_destino($item);
+        $noticias[] = $item;
     }
 }
 
@@ -62,7 +65,7 @@ $totalPaginas = count($paginas);
             </div>
             <div class="noticias-secundarias">
                 <?php for ($i = 2; $i <= 4; $i++): ?>
-                <div class="noticia-card">
+                <a class="noticia-card" href="noticias.php">
                     <div class="imagen-card">
                         <img data-src="<?php echo placeholder('IMAGEN_NOTICIA_' . $i); ?>" alt="[ESPACIO_IMAGEN_NOTICIA_<?php echo $i; ?>]" class="lazy" width="400" height="300">
                     </div>
@@ -70,8 +73,9 @@ $totalPaginas = count($paginas);
                         <span class="categoria"><?php echo placeholder('CATEGORIA_NOTICIA_' . $i); ?></span>
                         <h4><?php echo placeholder('TITULO_NOTICIA_' . $i); ?></h4>
                         <span class="fecha"><?php echo placeholder('FECHA_NOTICIA_' . $i); ?></span>
+                        <span class="noticia-mas">Leer más ›</span>
                     </div>
-                </div>
+                </a>
                 <?php endfor; ?>
             </div>
         </div>
@@ -90,14 +94,15 @@ $totalPaginas = count($paginas);
                             <?php endif; ?>
                         </div>
                         <div class="texto-lider">
-                            <h3><?php echo h($noticia['titulo']); ?></h3>
+                            <h3><a href="<?php echo h($noticia['destino']); ?>"><?php echo h($noticia['titulo']); ?></a></h3>
                             <span class="fecha"><?php echo h($noticia['categoria'] !== '' ? $noticia['categoria'] . ' · ' : '') . h($noticia['fecha']); ?></span>
                             <p><?php echo h($noticia['resumen']); ?></p>
+                            <a class="noticia-mas" href="<?php echo h($noticia['destino']); ?>">Leer más ›</a>
                         </div>
                     </div>
                     <div class="noticias-secundarias">
                 <?php else: ?>
-                    <div class="noticia-card">
+                    <a class="noticia-card" href="<?php echo h($noticia['destino']); ?>">
                         <div class="imagen-card">
                             <?php if ($noticia['imagen'] !== ''): ?>
                                 <img data-src="<?php echo h($noticia['imagen']); ?>" alt="<?php echo h($noticia['titulo']); ?>" class="lazy" width="400" height="300">
@@ -109,8 +114,9 @@ $totalPaginas = count($paginas);
                             <span class="categoria"><?php echo h($noticia['categoria']); ?></span>
                             <h4><?php echo h($noticia['titulo']); ?></h4>
                             <span class="fecha"><?php echo h($noticia['fecha']); ?></span>
+                            <span class="noticia-mas">Leer más ›</span>
                         </div>
-                    </div>
+                    </a>
                 <?php endif; ?>
             <?php endforeach; ?>
             </div>
@@ -127,13 +133,20 @@ $totalPaginas = count($paginas);
     <?php endif; ?>
 
     <div class="noticias-acciones">
-        <a class="btn-noticias-todas" href="<?php echo h(isset($CONTENIDO['CTA_MAS_NOTICIAS_URL']) && $CONTENIDO['CTA_MAS_NOTICIAS_URL'] !== '' && strpos($CONTENIDO['CTA_MAS_NOTICIAS_URL'], '{{') === false ? $CONTENIDO['CTA_MAS_NOTICIAS_URL'] : '#noticias'); ?>">Ver todas las noticias</a>
+        <a class="btn-noticias-todas" href="<?php echo h(destino_url(isset($CONTENIDO['CTA_MAS_NOTICIAS_URL']) ? $CONTENIDO['CTA_MAS_NOTICIAS_URL'] : '', 'noticias.php', array('#noticias', '#'))); ?>">Ver todas las noticias</a>
     </div>
 </section>
 <style>
 .noticias-encabezado { max-width: 1100px; margin: 0 auto 24px; padding: 0 20px; }
 .noticias-subtitulo { margin: -6px 0 0; color: #5a6a7a; }
 .noticias-acciones { max-width: 1100px; margin: 28px auto 0; padding: 0 20px; text-align: center; }
+.noticia-lider h3 a, .noticia-card { color: inherit; text-decoration: none; }
+.noticia-card { display: block; }
+.noticia-mas {
+    display: inline-block; margin-top: 10px; color: var(--azul-claro);
+    font-weight: 700; font-size: 0.9rem;
+}
+.noticia-card:hover .noticia-mas, .noticia-lider h3 a:hover { text-decoration: underline; }
 .btn-noticias-todas {
     display: inline-block;
     padding: 12px 24px;

@@ -66,8 +66,10 @@ if (isset($analytics)) {
                 echo '<video autoplay muted loop playsinline' . ($heroImagenValida ? ' poster="' . h($heroImagen) . '"' : '') . '>';
                 echo '<source src="' . h($heroVideo) . '" type="' . $mimeVideo . '">';
                 echo '</video>';
+            } elseif ($heroImagenValida) {
+                echo '<img src="' . h($heroImagen) . '" alt="Imagen institucional de la Escuela" loading="lazy" width="1920" height="1080">';
             } else {
-                echo '<img src="' . h($heroImagen) . '" alt="[ESPACIO_IMAGEN_HERO]" loading="lazy" width="1920" height="1080">';
+                echo '<div class="hero-imagen-placeholder" role="img" aria-label="Espacio para imagen institucional">[ESPACIO_IMAGEN_HERO]</div>';
             }
             ?>
             <div class="velo"></div>
@@ -84,13 +86,18 @@ if (isset($analytics)) {
             <h2 class="texto-animado"><?php echo placeholder('SUBTITULO_HERO'); ?></h2>
             <div class="hero-ctas">
                 <a class="btn-cta btn-cta-primario" href="<?php echo h(isset($CONTENIDO['CTA_PENSUM_URL']) && strpos($CONTENIDO['CTA_PENSUM_URL'], '{{') === false && $CONTENIDO['CTA_PENSUM_URL'] !== '' ? $CONTENIDO['CTA_PENSUM_URL'] : 'index.php?tab=catalogo#programas'); ?>">Consultar Pénsum</a>
-                <a class="btn-cta btn-cta-secundario" href="<?php echo h(isset($CONTENIDO['CTA_TRAMITES_URL']) && strpos($CONTENIDO['CTA_TRAMITES_URL'], '{{') === false && $CONTENIDO['CTA_TRAMITES_URL'] !== '' ? $CONTENIDO['CTA_TRAMITES_URL'] : '#contacto'); ?>">Trámites y Solicitudes</a>
+                <a class="btn-cta btn-cta-secundario" href="<?php echo h(destino_url(isset($CONTENIDO['CTA_TRAMITES_URL']) ? $CONTENIDO['CTA_TRAMITES_URL'] : '', 'comisiones-tramites.php', array('#contacto'))); ?>">Trámites y Solicitudes</a>
             </div>
         </div>
     </section>
     <style>
     .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 26px; }
     .hero-ctas .btn-cta { display: inline-block; text-decoration: none; min-width: 210px; }
+    .hero-imagen-placeholder {
+        width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+        padding: 24px; text-align: center; color: #c8d6e2; font-size: 0.95rem;
+        background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.22);
+    }
     .hero-ctas .btn-cta-secundario {
         background: transparent;
         color: #fff;
@@ -134,11 +141,11 @@ if (isset($analytics)) {
             <li><a href="index.php">Inicio</a></li>
             <li><a href="#mvv">La Escuela</a></li>
             <li><a href="#departamentos">Departamentos</a></li>
-            <li><a href="index.php?tab=catalogo#programas">Pregrado</a></li>
-            <li><a href="#contacto">Comisiones y Trámites</a></li>
+            <li><a href="pregrado.php">Pregrado</a></li>
+            <li><a href="comisiones-tramites.php">Comisiones y Trámites</a></li>
             <li><a href="investigacion.php">Postgrado e Investigación</a></li>
-            <li><a href="centro-de-estudiantes.php">Vida Estudiantil</a></li>
-            <li><a href="#noticias">Noticias y Avisos</a></li>
+            <li><a href="vida-estudiantil.php">Vida Estudiantil</a></li>
+            <li><a href="noticias.php">Noticias y Avisos</a></li>
         </ul>
     </div>
 
@@ -148,10 +155,24 @@ if (isset($analytics)) {
         <h3>Noticias y Eventos</h3>
         <ul id="listaNoticiasDrawer">
             <?php
-            $liderTitulo = isset($CONTENIDO['NOTICIA_LIDER_TITULO']) ? $CONTENIDO['NOTICIA_LIDER_TITULO'] : '';
-            $liderFecha = isset($CONTENIDO['NOTICIA_LIDER_FECHA']) ? $CONTENIDO['NOTICIA_LIDER_FECHA'] : '';
-            if ($liderTitulo !== '' && $liderTitulo !== '{{NOTICIA_LIDER_TITULO}}') {
-                echo '<li><strong>' . h($liderTitulo) . '</strong> - ' . h($liderFecha) . '</li>';
+            $drawerNoticias = class_exists('ModulosMap') ? ModulosMap::lista('noticias') : array();
+            $drawerMostradas = 0;
+            foreach ($drawerNoticias as $dn) {
+                if (!is_array($dn)) { continue; }
+                $dnTitulo = isset($dn['titulo']) ? trim((string)$dn['titulo']) : '';
+                if ($dnTitulo === '' || strpos($dnTitulo, '{{') !== false) { continue; }
+                $dnFecha = isset($dn['fecha']) ? trim((string)$dn['fecha']) : '';
+                if ($dnFecha !== '' && preg_match('/^\d{4}-\d{2}-\d{2}/', $dnFecha)) {
+                    $ts = strtotime($dnFecha);
+                    if ($ts !== false) { $dnFecha = date('d/m/Y', $ts); }
+                }
+                echo '<li><a href="' . h(noticia_destino($dn)) . '"><strong>' . h($dnTitulo) . '</strong>'
+                    . ($dnFecha !== '' ? ' - ' . h($dnFecha) : '') . '</a></li>';
+                $drawerMostradas++;
+                if ($drawerMostradas >= 5) { break; }
+            }
+            if ($drawerMostradas === 0) {
+                echo '<li><a href="noticias.php">Consultar la cartelera informativa</a></li>';
             }
             ?>
         </ul>

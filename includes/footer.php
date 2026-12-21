@@ -1,4 +1,7 @@
-<?php require_once dirname(__FILE__) . '/../config/config.php'; ?>
+<?php
+require_once dirname(__FILE__) . '/../config/config.php';
+require_once dirname(__FILE__) . '/functions.php';
+?>
         </main>
     </div>
 
@@ -9,6 +12,33 @@
         $logoEscuelaValido = ($logoEscuela !== '' && strpos($logoEscuela, '{{') === false);
         $logosOtros = isset($CONTENIDO['LOGOS_OTROS_URL']) ? $CONTENIDO['LOGOS_OTROS_URL'] : '';
         $logosOtrosValido = ($logosOtros !== '' && strpos($logosOtros, '{{') === false);
+
+        $enlacesInstitucionales = array(
+            array('clave' => 'ENLACE_INST_1', 'url_clave' => 'ENLACE_INST_1_URL', 'texto' => 'Portal UCV', 'url' => 'https://www.ucv.ve/'),
+            array('clave' => 'ENLACE_INST_2', 'url_clave' => 'ENLACE_INST_2_URL', 'texto' => 'Facultad de Ingeniería', 'url' => 'https://www.ing.ucv.ve/'),
+            array('clave' => 'ENLACE_INST_3', 'url_clave' => 'ENLACE_INST_3_URL', 'texto' => 'Biblioteca Central', 'url' => 'http://biblioteca.ucv.ve/portalbc/sibucv.php'),
+            array('clave' => 'ENLACE_INST_4', 'url_clave' => 'ENLACE_INST_4_URL', 'texto' => '@eim_ucv', 'url' => 'https://www.instagram.com/eim_ucv/'),
+        );
+        $enlacesLegales = array(
+            array('clave' => 'ENLACE_LEGAL_1', 'url_clave' => 'ENLACE_LEGAL_1_URL', 'texto' => 'Aviso de privacidad', 'url' => 'aviso-de-privacidad.php'),
+            array('clave' => 'ENLACE_LEGAL_2', 'url_clave' => 'ENLACE_LEGAL_2_URL', 'texto' => 'Términos de uso', 'url' => 'terminos-de-uso.php'),
+            array('clave' => 'ENLACE_LEGAL_3', 'url_clave' => 'ENLACE_LEGAL_3_URL', 'texto' => 'Canal de contacto', 'url' => 'comisiones-tramites.php#contacto'),
+        );
+
+        if (!function_exists('texto_enlace_footer')) {
+            function texto_enlace_footer($clave, $defecto) {
+                global $CONTENIDO;
+                $valor = isset($CONTENIDO[$clave]) ? trim((string)$CONTENIDO[$clave]) : '';
+                if ($valor === '' || strpos($valor, '{{') !== false) { return $defecto; }
+                return $valor;
+            }
+        }
+        if (!function_exists('url_enlace_footer')) {
+            function url_enlace_footer($clave, $defecto) {
+                global $CONTENIDO;
+                return destino_url(isset($CONTENIDO[$clave]) ? $CONTENIDO[$clave] : '', $defecto, array('#'));
+            }
+        }
         ?>
         <div class="footer-interior">
             <div class="footer-bloque-superior">
@@ -16,18 +46,17 @@
                     <div class="col-enlaces">
                         <h4>Institucional</h4>
                         <ul>
-                            <li><a href="https://www.ucv.ve" target="_blank" rel="noopener noreferrer">Portal UCV</a></li>
-                            <li><a href="https://www.ing.ucv.ve" target="_blank" rel="noopener noreferrer">Facultad de Ingeniería</a></li>
-                            <li><a href="https://www.ucv.ve/" target="_blank" rel="noopener noreferrer">Biblioteca Central</a></li>
-                            <li><a href="https://www.instagram.com/eim_ucv/" target="_blank" rel="noopener noreferrer">@eim_ucv</a></li>
+                            <?php foreach ($enlacesInstitucionales as $i => $enlace): ?>
+                                <li><a href="<?php echo h(url_enlace_footer($enlace['url_clave'], $enlace['url'])); ?>" target="_blank" rel="noopener noreferrer"><?php echo h(texto_enlace_footer($enlace['clave'], $enlace['texto'])); ?></a></li>
+                            <?php endforeach; ?>
                         </ul>
                     </div>
                     <div class="col-enlaces">
                         <h4>Legales</h4>
                         <ul>
-                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_1'); ?></a></li>
-                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_2'); ?></a></li>
-                            <li><a href="#"><?php echo placeholder('ENLACE_LEGAL_3'); ?></a></li>
+                            <?php foreach ($enlacesLegales as $enlace): ?>
+                                <li><a href="<?php echo h(url_enlace_footer($enlace['url_clave'], $enlace['url'])); ?>"><?php echo h(texto_enlace_footer($enlace['clave'], $enlace['texto'])); ?></a></li>
+                            <?php endforeach; ?>
                         </ul>
                     </div>
                 </div>

@@ -11,7 +11,7 @@ $enlace = isset($CONTENIDO['TALENTO_ENLACE']) ? $CONTENIDO['TALENTO_ENLACE'] : '
 if ($titulo === '' || strpos($titulo, '{{') === 0) { $titulo = 'Innovación hecha por estudiantes UCV'; }
 if ($texto === '' || strpos($texto, '{{') === 0) { $texto = 'La Escuela de Ingeniería Mecánica impulsa el talento estudiantil a través de agrupaciones y proyectos como Fórmula SAE UCV y ASME, donde los futuros ingenieros diseñan, construyen y compiten con soluciones reales de ingeniería.'; }
 if ($boton === '' || strpos($boton, '{{') === 0) { $boton = 'Conoce la Vida Estudiantil'; }
-if ($enlace === '' || strpos($enlace, '{{') === 0) { $enlace = 'centro-de-estudiantes.php'; }
+$enlace = destino_url($enlace, 'vida-estudiantil.php', array('#', 'centro-de-estudiantes.php'));
 $imgUrl = archivo_url($imagen, 'galeria');
 if ($imgUrl === '' && $imagen !== '' && strpos($imagen, '{{') === false) { $imgUrl = $imagen; }
 ?>

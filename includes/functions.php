@@ -56,6 +56,94 @@ function archivo_url($valor, $subdir = '') {
 }
 
 /**
+ * Devuelve un destino seguro: si el valor viene vacío, es un placeholder,
+ * usa javascript: o está en la lista de valores obsoletos, se usa $fallback.
+ */
+function destino_url($url, $fallback = '', $obsoletos = array()) {
+    $url = trim((string)$url);
+    if ($url === '' || strpos($url, '{{') !== false) {
+        return $fallback;
+    }
+    if (preg_match('/^\s*(javascript|vbscript|data):/i', $url)) {
+        return $fallback;
+    }
+    if (!empty($obsoletos)) {
+        foreach ($obsoletos as $obsoleto) {
+            if (strcasecmp($url, (string)$obsoleto) === 0) {
+                return $fallback;
+            }
+        }
+    }
+    return $url;
+}
+
+/** Convierte un texto (por ejemplo un nombre de departamento) en slug de URL. */
+function slug_texto($texto) {
+    $texto = strtolower(trim((string)$texto));
+    $texto = str_replace(
+        array('á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'),
+        array('a', 'e', 'i', 'o', 'u', 'n', 'u'),
+        $texto
+    );
+    $texto = preg_replace('/[^a-z0-9]+/', '-', $texto);
+    return trim($texto, '-');
+}
+
+/** URL de una noticia: enlace configurado o ficha interna por id/título. */
+function noticia_destino($noticia) {
+    if (!is_array($noticia)) {
+        return 'noticias.php';
+    }
+    $enlace = isset($noticia['enlace']) ? destino_url($noticia['enlace'], '') : '';
+    if ($enlace !== '') {
+        return $enlace;
+    }
+    $id = isset($noticia['id']) ? trim((string)$noticia['id']) : '';
+    if ($id !== '') {
+        return 'noticia.php?id=' . rawurlencode($id);
+    }
+    $titulo = isset($noticia['titulo']) ? trim((string)$noticia['titulo']) : '';
+    if ($titulo !== '') {
+        return 'noticia.php?t=' . rawurlencode($titulo);
+    }
+    return 'noticias.php';
+}
+
+/** Lista normalizada de noticias activas (para páginas del sitio). */
+function noticias_activas() {
+    $lista = array();
+    if (!class_exists('ModulosMap')) {
+        return $lista;
+    }
+    foreach (ModulosMap::lista('noticias') as $n) {
+        if (!is_array($n)) { continue; }
+        $titulo = isset($n['titulo']) ? trim((string)$n['titulo']) : '';
+        if ($titulo === '' || strpos($titulo, '{{') !== false) { continue; }
+        if (isset($n['activo']) && (string)$n['activo'] === '0') { continue; }
+        $fecha = isset($n['fecha']) ? trim((string)$n['fecha']) : '';
+        if ($fecha !== '' && preg_match('/^\d{4}-\d{2}-\d{2}/', $fecha)) {
+            $ts = strtotime($fecha);
+            if ($ts !== false) { $fecha = date('d/m/Y', $ts); }
+        }
+        $imagen = isset($n['imagen']) ? trim((string)$n['imagen']) : '';
+        $imgUrl = archivo_url($imagen, 'noticias');
+        if ($imgUrl === '' && $imagen !== '' && strpos($imagen, '{{') === false) { $imgUrl = $imagen; }
+        $item = array(
+            'id'        => isset($n['id']) ? trim((string)$n['id']) : '',
+            'titulo'    => $titulo,
+            'categoria' => isset($n['categoria']) ? trim((string)$n['categoria']) : '',
+            'fecha'     => $fecha,
+            'resumen'   => isset($n['resumen']) ? trim((string)$n['resumen']) : '',
+            'imagen'    => $imgUrl,
+            'enlace'    => isset($n['enlace']) ? destino_url($n['enlace'], '') : '',
+        );
+        $item['destino'] = noticia_destino($item);
+        $lista[] = $item;
+    }
+    return $lista;
+}
+
+/**
  * Sube un archivo validado usando la capa Storage
  * (Supabase Storage / Vercel Blob en producción, disco en desarrollo).
  *
