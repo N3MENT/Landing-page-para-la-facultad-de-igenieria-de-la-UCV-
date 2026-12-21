@@ -12,10 +12,11 @@ require_once 'includes/bootstrap.php';
 ?>
 <?php include 'includes/header.php'; ?>
 
-<?php include 'includes/mvv.php'; ?>
-<?php include 'includes/departamentos.php'; ?>
 <?php include 'includes/grilla.php'; ?>
 <?php include 'includes/noticias.php'; ?>
+<?php include 'includes/departamentos.php'; ?>
+<?php include 'includes/talento.php'; ?>
+<?php include 'includes/mvv.php'; ?>
 <?php include 'includes/galeria.php'; ?>
 <?php include 'includes/perfiles.php'; ?>
 <?php include 'includes/buscador.php'; ?>

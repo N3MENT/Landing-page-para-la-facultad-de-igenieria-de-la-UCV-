@@ -82,8 +82,23 @@ if (isset($analytics)) {
             </div>
             <h1 class="texto-animado"><?php echo placeholder('TITULO_FACULTAD'); ?></h1>
             <h2 class="texto-animado"><?php echo placeholder('SUBTITULO_HERO'); ?></h2>
+            <div class="hero-ctas">
+                <a class="btn-cta btn-cta-primario" href="<?php echo h(isset($CONTENIDO['CTA_PENSUM_URL']) && strpos($CONTENIDO['CTA_PENSUM_URL'], '{{') === false && $CONTENIDO['CTA_PENSUM_URL'] !== '' ? $CONTENIDO['CTA_PENSUM_URL'] : 'index.php?tab=catalogo#programas'); ?>">Consultar Pénsum</a>
+                <a class="btn-cta btn-cta-secundario" href="<?php echo h(isset($CONTENIDO['CTA_TRAMITES_URL']) && strpos($CONTENIDO['CTA_TRAMITES_URL'], '{{') === false && $CONTENIDO['CTA_TRAMITES_URL'] !== '' ? $CONTENIDO['CTA_TRAMITES_URL'] : '#contacto'); ?>">Trámites y Solicitudes</a>
+            </div>
         </div>
     </section>
+    <style>
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 26px; }
+    .hero-ctas .btn-cta { display: inline-block; text-decoration: none; min-width: 210px; }
+    .hero-ctas .btn-cta-secundario {
+        background: transparent;
+        color: #fff;
+        border-color: #fff;
+        box-shadow: 4px 4px 0 rgba(255,255,255,0.35);
+    }
+    .hero-ctas .btn-cta-secundario:hover { box-shadow: 2px 2px 0 rgba(255,255,255,0.35); }
+    </style>
 
     <!-- Botón flotante Centro de Estudiantes (a la izquierda del de Investigación) -->
     <a href="centro-de-estudiantes.php" class="btn-centro-estudiantes-flotante" title="Centro de Estudiantes">Centro de Estudiantes</a>
@@ -115,15 +130,15 @@ if (isset($analytics)) {
             <div id="resultadosBuscador" role="region" aria-label="Resultados de búsqueda"></div>
         </div>
 
-        <ul>
-            <li><a href="investigacion.php">Investigación</a></li>
-            <li><a href="centro-de-estudiantes.php">Centro de Estudiantes</a></li>
+                <ul>
+            <li><a href="index.php">Inicio</a></li>
+            <li><a href="#mvv">La Escuela</a></li>
             <li><a href="#departamentos">Departamentos</a></li>
-            <li><a href="#descubrir">Descubrir</a></li>
-            <li><a href="#noticias">Noticias</a></li>
-            <li><a href="index.php?tab=eventos#programas">Eventos / Calendario</a></li>
-            <li><a href="index.php?tab=catalogo#programas">Pensum / Ficha de Carrera</a></li>
-            <li><a href="#entorno">Campus / Entorno</a></li>
+            <li><a href="index.php?tab=catalogo#programas">Pregrado</a></li>
+            <li><a href="#contacto">Comisiones y Trámites</a></li>
+            <li><a href="investigacion.php">Postgrado e Investigación</a></li>
+            <li><a href="centro-de-estudiantes.php">Vida Estudiantil</a></li>
+            <li><a href="#noticias">Noticias y Avisos</a></li>
         </ul>
     </div>
 

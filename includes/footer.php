@@ -16,9 +16,10 @@
                     <div class="col-enlaces">
                         <h4>Institucional</h4>
                         <ul>
-                            <li><a href="#"><?php echo placeholder('ENLACE_INST_1'); ?></a></li>
-                            <li><a href="#"><?php echo placeholder('ENLACE_INST_2'); ?></a></li>
-                            <li><a href="#"><?php echo placeholder('ENLACE_INST_3'); ?></a></li>
+                            <li><a href="https://www.ucv.ve" target="_blank" rel="noopener noreferrer">Portal UCV</a></li>
+                            <li><a href="https://www.ing.ucv.ve" target="_blank" rel="noopener noreferrer">Facultad de Ingeniería</a></li>
+                            <li><a href="https://www.ucv.ve/" target="_blank" rel="noopener noreferrer">Biblioteca Central</a></li>
+                            <li><a href="https://www.instagram.com/eim_ucv/" target="_blank" rel="noopener noreferrer">@eim_ucv</a></li>
                         </ul>
                     </div>
                     <div class="col-enlaces">
