@@ -9,12 +9,6 @@ global $repository, $CONTENIDO;
 
 $msg = '';
 
-// Cargar valores guardados ANTES del POST (fusionar, no pisar otros textos)
-$guardado_pre = $repository->read('config_textos');
-if (!empty($guardado_pre) && is_array($guardado_pre)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado_pre);
-}
-
 if (isset($_POST['guardar_pensum'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
         $msg = 'Token de seguridad inv�lido.';
@@ -72,20 +66,7 @@ $archivoActual = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIV
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Calendario / Eventos</a></li>
-                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php">Rese�as</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="perfiles.php">Perfil / Bibliograf�a</a></li>
-                <li><a href="pensum.php" class="activo">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesi�n</a>
         </aside>

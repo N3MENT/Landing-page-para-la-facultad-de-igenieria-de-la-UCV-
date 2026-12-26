@@ -114,18 +114,7 @@ $horarios = $repository->read('horarios');
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Menú</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php" class="activo">Horarios</a></li>
-                <li><a href="eventos.php">Calendario / Eventos</a></li>
-                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
-                <li><a href="textos.php">Textos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                            <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>

@@ -37,6 +37,7 @@ if (isset($_POST['guardar_gallery'])) {
             $CONTENIDO['REESENA_' . $i] = $resena;
         }
         $ok1 = $repository->write('config_textos', $CONTENIDO);
+        admin_overrides_guardar_cambios($CONTENIDO);
         $ok2 = $repository->write('config_galeria', $galeria);
         if ($ok1 && $ok2) {
             $msg = 'Reseñas actualizadas correctamente.';
@@ -75,18 +76,7 @@ for ($i = 1; $i <= 3; $i++) {
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php" class="activo">Reseñas</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                            <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>

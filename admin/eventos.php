@@ -48,7 +48,8 @@ if (isset($_POST['guardar_evento'])) {
             'fecha_fin' => isset($_POST['fecha_fin']) ? $_POST['fecha_fin'] : '',
             'horario' => isset($_POST['horario']) ? $_POST['horario'] : '',
             'lugar' => isset($_POST['lugar']) ? $_POST['lugar'] : '',
-            'descripcion' => isset($_POST['descripcion']) ? $_POST['descripcion'] : ''
+            'descripcion' => isset($_POST['descripcion']) ? $_POST['descripcion'] : '',
+            'activo' => !empty($_POST['activo'])
         );
         if ($modoEditar && $indiceEditar !== null) {
             $repository->update('eventos', $indiceEditar, $registro);
@@ -79,18 +80,7 @@ $eventos = $repository->read('eventos');
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Menú</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php" class="activo">Calendario / Eventos</a></li>
-                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
-                <li><a href="textos.php">Textos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                            <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
@@ -145,13 +135,17 @@ $eventos = $repository->read('eventos');
                     <label>Descripción corta</label>
                     <textarea name="descripcion" rows="3"><?php echo isset($registroEditar['descripcion']) ? h($registroEditar['descripcion']) : ''; ?></textarea>
                 </div>
+                <label class="campo-check" style="font-weight:400;">
+                    <input type="checkbox" name="activo" value="1" <?php echo (!$modoEditar || !array_key_exists('activo', $registroEditar) || !empty($registroEditar['activo'])) ? 'checked' : ''; ?> style="width:auto;">
+                    <span>Activo (visible en el calendario académico y el buscador)</span>
+                </label>
                 <button type="submit" name="guardar_evento" class="btn-guardar"><?php echo $modoEditar ? 'Actualizar' : 'Guardar'; ?></button>
             </form>
 
             <table>
                 <thead>
                     <tr>
-                        <th>Título</th><th>Categoría</th><th>Fecha inicio</th><th>Fecha fin</th><th>Horario</th><th>Lugar</th><th>Descripción</th><th>Acciones</th>
+                        <th>Título</th><th>Categoría</th><th>Fecha inicio</th><th>Fecha fin</th><th>Horario</th><th>Lugar</th><th>Descripción</th><th>Activo</th><th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -169,6 +163,7 @@ $eventos = $repository->read('eventos');
                             echo '<td>' . h(isset($e['horario']) ? $e['horario'] : '') . '</td>';
                             echo '<td>' . h(isset($e['lugar']) ? $e['lugar'] : '') . '</td>';
                             echo '<td>' . h(isset($e['descripcion']) ? $e['descripcion'] : '') . '</td>';
+                            echo '<td>' . ((!array_key_exists('activo', $e) || !empty($e['activo'])) ? 'Sí' : 'No') . '</td>';
                             echo '<td class="acciones">';
                             echo '<a href="eventos.php?editar=' . $i . '">Editar</a>';
                             echo '<a href="eventos.php?eliminar=' . $i . '&csrf_token=' . csrfToken() . '" class="eliminar" onclick="return confirm(\'¿Eliminar este registro?\')">Eliminar</a>';
@@ -176,7 +171,7 @@ $eventos = $repository->read('eventos');
                             echo '</tr>';
                         }
                     } else {
-                        echo '<tr><td colspan="8">Sin eventos registrados.</td></tr>';
+                        echo '<tr><td colspan="9">Sin eventos registrados.</td></tr>';
                     }
                     ?>
                 </tbody>

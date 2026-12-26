@@ -9,12 +9,6 @@ global $repository, $CONTENIDO;
 
 $msg = '';
 
-// Cargar valores guardados (fusionar antes de escribir para no pisar otros textos)
-$guardado = $repository->read('config_textos');
-if (!empty($guardado) && is_array($guardado)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado);
-}
-
 // Manejo del formulario de guardar
 if (isset($_POST['guardar_perfil'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
@@ -47,6 +41,7 @@ if (isset($_POST['guardar_perfil'])) {
 
         if ($ok) {
             if ($repository->write('config_textos', $CONTENIDO)) {
+                admin_overrides_guardar_cambios($CONTENIDO);
                 $msg = 'Perfil actualizado correctamente.';
             } else {
                 $msg = 'No se pudo guardar el perfil.';
@@ -111,19 +106,7 @@ if ($datos) {
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="perfiles.php" class="activo">Perfil y Cita</a></li>
-                            <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
@@ -139,6 +122,32 @@ if ($datos) {
                 <div class="grupo">
                     <h3>Nombre de la Persona</h3>
                     <input type="text" name="nombre_persona" value="<?php echo h(isset($CONTENIDO['NOMBRE_PERSONA']) ? $CONTENIDO['NOMBRE_PERSONA'] : ''); ?>" required>
+                </div>
+                <div class="grupo">
+                    <h3>Cita Destacada</h3>
+                    <div class="campos-dobles">
+                        <div class="campo">
+                            <label>Texto de la cita</label>
+                            <textarea name="ph_CITA_DESTACADA" rows="3"><?php echo h(isset($CONTENIDO['CITA_DESTACADA']) ? $CONTENIDO['CITA_DESTACADA'] : ''); ?></textarea>
+                        </div>
+                        <div class="campo">
+                            <label>Autor de la cita</label>
+                            <input type="text" name="ph_AUTOR_CITA" value="<?php echo h(isset($CONTENIDO['AUTOR_CITA']) ? $CONTENIDO['AUTOR_CITA'] : ''); ?>">
+                        </div>
+                    </div>
+                </div>
+                <div class="grupo">
+                    <h3>Enlace del Perfil</h3>
+                    <div class="campos-dobles">
+                        <div class="campo">
+                            <label>Enlace del perfil</label>
+                            <input type="text" name="ph_ENLACE_PERFIL" value="<?php echo h(isset($CONTENIDO['ENLACE_PERFIL']) ? $CONTENIDO['ENLACE_PERFIL'] : ''); ?>" placeholder="#perfil">
+                        </div>
+                        <div class="campo">
+                            <label>Biografía (texto largo)</label>
+                            <textarea name="ph_BIOGRAFIA" rows="4"><?php echo h(isset($CONTENIDO['BIOGRAFIA']) ? $CONTENIDO['BIOGRAFIA'] : ''); ?></textarea>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grupo">

@@ -8,13 +8,10 @@ requiereAdmin();
 global $repository, $CONTENIDO;
 
 $msg = '';
-$guardado_pre = $repository->read('config_textos');
-if (!empty($guardado_pre) && is_array($guardado_pre)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado_pre);
-}
 
 function guardar_textos_admin($repository, &$CONTENIDO, $msgOk) {
     if ($repository->write('config_textos', $CONTENIDO)) {
+        admin_overrides_guardar_cambios($CONTENIDO);
         return $msgOk;
     }
     return 'No se pudo guardar la configuración.';
@@ -83,12 +80,18 @@ if (isset($_POST['eliminar_servicio'])) {
     }
 }
 
-if (isset($_POST['guardar_campus'])) {
+if (isset($_POST['guardar_accesos'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
         $msg = 'Token de seguridad inválido.';
     } else {
-        $CONTENIDO['ACCESO_CAMPUS_URL'] = isset($_POST['campus_url']) ? trim($_POST['campus_url']) : '';
-        $msg = guardar_textos_admin($repository, $CONTENIDO, 'Enlace de Campus Virtual actualizado.');
+        foreach (array(
+            'ACCESO_CALENDARIO_URL', 'ACCESO_PROGRAMACION_URL', 'ACCESO_TEG_URL',
+            'ACCESO_SERVICIO_URL', 'ACCESO_CAMPUS_URL', 'ACCESO_CONTROL_URL',
+            'CALENDARIO_TITULO', 'CALENDARIO_INTRO',
+        ) as $clave) {
+            $CONTENIDO[$clave] = isset($_POST['acceso_' . $clave]) ? trim($_POST['acceso_' . $clave]) : '';
+        }
+        $msg = guardar_textos_admin($repository, $CONTENIDO, 'Enlaces de Accesos Directos y encabezado del calendario actualizados.');
     }
 }
 
@@ -154,14 +157,19 @@ if (isset($_POST['guardar_programacion'])) {
     }
 }
 
-$datos = $repository->read('config_textos');
-if (!empty($datos) && is_array($datos)) { $CONTENIDO = array_merge($CONTENIDO, $datos); }
 $programaciones = $repository->read('programacion_docente');
 if (!is_array($programaciones)) { $programaciones = array(); }
 $tegActual = isset($CONTENIDO['TEG_NORMATIVA_PDF_URL']) ? $CONTENIDO['TEG_NORMATIVA_PDF_URL'] : '';
 $servicioActual = isset($CONTENIDO['SERVICIO_COMUNITARIO_PDF_URL']) ? $CONTENIDO['SERVICIO_COMUNITARIO_PDF_URL'] : '';
 $servicioTexto = isset($CONTENIDO['SERVICIO_COMUNITARIO_TEXTO']) ? $CONTENIDO['SERVICIO_COMUNITARIO_TEXTO'] : '';
-$campusUrl = isset($CONTENIDO['ACCESO_CAMPUS_URL']) ? $CONTENIDO['ACCESO_CAMPUS_URL'] : '';
+$accesos = array(
+    'ACCESO_CALENDARIO_URL'   => 'Calendario Académico',
+    'ACCESO_PROGRAMACION_URL' => 'Programación Docente',
+    'ACCESO_TEG_URL'          => 'Normativas TEG',
+    'ACCESO_SERVICIO_URL'     => 'Servicio Comunitario',
+    'ACCESO_CAMPUS_URL'       => 'Campus Virtual UCV',
+    'ACCESO_CONTROL_URL'      => 'Control de Estudios',
+);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -175,15 +183,7 @@ $campusUrl = isset($CONTENIDO['ACCESO_CAMPUS_URL']) ? $CONTENIDO['ACCESO_CAMPUS_
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Calendario / Eventos</a></li>
-                <li><a href="servicios-academicos.php" class="activo">Servicios académicos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
@@ -194,11 +194,21 @@ $campusUrl = isset($CONTENIDO['ACCESO_CAMPUS_URL']) ? $CONTENIDO['ACCESO_CAMPUS_
             <?php if ($msg): ?><div class="<?php echo (strpos($msg, 'inválido') !== false || strpos($msg, 'No se pudo') !== false || strpos($msg, 'Debe ') !== false || strpos($msg, 'Indique') !== false) ? 'msg-error' : 'msg'; ?>"><?php echo h($msg); ?></div><?php endif; ?>
 
             <div class="grupo">
-                <h3>Campus Virtual (enlace)</h3>
+                <h3>Accesos Directos (destinos) y Calendario Académico</h3>
+                <p class="nota">Deje un destino vacío para usar la página interna correspondiente. Para los enlaces externos (Campus Virtual y Control de Estudios) se abre una pestaña nueva.</p>
                 <form method="post" action="servicios-academicos.php">
                     <input type="hidden" name="csrf_token" value="<?php echo csrfToken(); ?>">
-                    <div class="campo"><label>URL del Campus Virtual</label><input type="text" name="campus_url" value="<?php echo h($campusUrl); ?>" placeholder="https://campusvirtualucv.org/login"></div>
-                    <button type="submit" name="guardar_campus" class="btn-guardar">Guardar enlace</button>
+                    <?php foreach ($accesos as $clave => $etiqueta): ?>
+                    <div class="campo">
+                        <label><?php echo h($etiqueta); ?> (URL o ruta)</label>
+                        <input type="text" name="acceso_<?php echo $clave; ?>" value="<?php echo h(isset($CONTENIDO[$clave]) ? $CONTENIDO[$clave] : ''); ?>">
+                    </div>
+                    <?php endforeach; ?>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Título del Calendario Académico</label><input type="text" name="acceso_CALENDARIO_TITULO" value="<?php echo h(isset($CONTENIDO['CALENDARIO_TITULO']) ? $CONTENIDO['CALENDARIO_TITULO'] : 'Calendario Académico'); ?>"></div>
+                        <div class="campo"><label>Introducción del Calendario Académico</label><input type="text" name="acceso_CALENDARIO_INTRO" value="<?php echo h(isset($CONTENIDO['CALENDARIO_INTRO']) ? $CONTENIDO['CALENDARIO_INTRO'] : ''); ?>"></div>
+                    </div>
+                    <button type="submit" name="guardar_accesos" class="btn-guardar">Guardar accesos y calendario</button>
                 </form>
             </div>
 

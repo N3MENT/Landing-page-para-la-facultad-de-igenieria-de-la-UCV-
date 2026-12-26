@@ -84,8 +84,80 @@ class SupabaseRepository implements RepositoryInterface {
     /** Cache por petición para evitar GET repetidos */
     private static $cache = array();
 
+    /**
+     * Tablas normalizadas gestionadas con CRUD real desde el panel admin.
+     * El orden de las filas debe coincidir entre lectura, edición y borrado.
+     */
+    private static $tablasCrud = array(
+        'eventos'        => array('tabla' => 'eventos',        'orden' => 'fecha_inicio.asc,id.asc'),
+        'noticias'       => array('tabla' => 'noticias',       'orden' => 'orden.asc,id.asc'),
+        'departamentos'  => array('tabla' => 'departamentos',  'orden' => 'orden.asc,id.asc'),
+    );
+
     private static function invalidate($key) {
         unset(self::$cache[$key]);
+    }
+
+    /** @return array|null Filas de una tabla normalizada (o null si no corresponde) */
+    private static function leerTablaCrud($key) {
+        if (!isset(self::$tablasCrud[$key])) {
+            return null;
+        }
+        $cfg = self::$tablasCrud[$key];
+        $res = Supabase::rest('GET', $cfg['tabla'], null, array(), array(
+            'select' => '*',
+            'order'  => $cfg['orden'],
+        ));
+        if ($res['status'] !== 200 || !is_array($res['body'])) {
+            return array();
+        }
+        return $res['body'];
+    }
+
+    /** @return int|null Id de la fila normalizada en la posición $index */
+    private static function idTablaCrud($key, $index) {
+        if (!isset(self::$tablasCrud[$key])) {
+            return null;
+        }
+        $cfg = self::$tablasCrud[$key];
+        $res = Supabase::rest('GET', $cfg['tabla'], null, array(), array(
+            'select' => 'id',
+            'order'  => $cfg['orden'],
+        ));
+        if ($res['status'] !== 200 || !is_array($res['body']) || !isset($res['body'][$index]['id'])) {
+            return null;
+        }
+        return $res['body'][$index]['id'];
+    }
+
+    /** Normaliza valores vacíos para columnas date/int/boolean de tablas normalizadas */
+    private static function limpiarFilaCrud($key, $record) {
+        if (!is_array($record)) {
+            return array();
+        }
+        $dateFields = ($key === 'eventos') ? array('fecha_inicio', 'fecha_fin')
+            : (($key === 'noticias') ? array('fecha') : array());
+        foreach ($dateFields as $f) {
+            if (array_key_exists($f, $record) && trim((string)$record[$f]) === '') {
+                $record[$f] = null;
+            }
+        }
+        foreach (array('orden', 'destacada', 'activo') as $f) {
+            if (array_key_exists($f, $record) && $record[$f] === '') {
+                unset($record[$f]);
+            }
+        }
+        if (isset($record['orden']) && $record['orden'] !== '') {
+            $record['orden'] = (int)$record['orden'];
+        }
+        foreach (array('destacada', 'activo') as $f) {
+            if (array_key_exists($f, $record)) {
+                $record[$f] = (bool)$record[$f];
+            }
+        }
+        // created_at / actualizado_en los gestiona Postgres
+        unset($record['id'], $record['actualizado_en'], $record['creado_en']);
+        return $record;
     }
 
     /**
@@ -112,6 +184,13 @@ class SupabaseRepository implements RepositoryInterface {
     public function read($key) {
         if (isset(self::$cache[$key])) {
             return self::$cache[$key];
+        }
+
+        // 0a) Tablas normalizadas con CRUD desde el panel admin (incluye inactivos)
+        if (isset(self::$tablasCrud[$key])) {
+            $filas = self::leerTablaCrud($key);
+            self::$cache[$key] = $filas;
+            return $filas;
         }
 
         // 0) Tablas normalizadas (vista única de módulos). Si la tabla tiene
@@ -153,6 +232,15 @@ class SupabaseRepository implements RepositoryInterface {
     }
 
     public function append($key, $record) {
+        if (isset(self::$tablasCrud[$key])) {
+            $fila = self::limpiarFilaCrud($key, $record);
+            $res = Supabase::rest('POST', self::$tablasCrud[$key]['tabla'], $fila, array(
+                'Prefer: return=minimal',
+            ));
+            self::invalidate($key);
+            if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
+            return ($res['status'] >= 200 && $res['status'] < 300);
+        }
         // Los formularios públicos pasan a la tabla normalizada de mensajes.
         if ($key === 'contactos' || $key === 'inscripciones') {
             $fila = array(
@@ -198,6 +286,19 @@ class SupabaseRepository implements RepositoryInterface {
     }
 
     public function update($key, $index, $record) {
+        if (isset(self::$tablasCrud[$key])) {
+            $id = self::idTablaCrud($key, $index);
+            if ($id === null) {
+                return false;
+            }
+            $fila = self::limpiarFilaCrud($key, $record);
+            $res = Supabase::rest('PATCH', self::$tablasCrud[$key]['tabla'], $fila, array(
+                'Prefer: return=minimal',
+            ), array('id' => 'eq.' . $id));
+            self::invalidate($key);
+            if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
+            return ($res['status'] >= 200 && $res['status'] < 300);
+        }
         $filas = $this->readRegistros($key);
         if (!isset($filas[$index])) {
             return false;
@@ -221,6 +322,18 @@ class SupabaseRepository implements RepositoryInterface {
     }
 
     public function delete($key, $index) {
+        if (isset(self::$tablasCrud[$key])) {
+            $id = self::idTablaCrud($key, $index);
+            if ($id === null) {
+                return false;
+            }
+            $res = Supabase::rest('DELETE', self::$tablasCrud[$key]['tabla'], null, array(
+                'Prefer: return=minimal',
+            ), array('id' => 'eq.' . $id));
+            self::invalidate($key);
+            if (class_exists('ModulosMap')) { ModulosMap::invalidate(); }
+            return ($res['status'] >= 200 && $res['status'] < 300);
+        }
         $res = Supabase::rest('GET', 'registros_app', null, array(), array(
             'clave' => 'eq.' . $key,
             'select' => 'id',

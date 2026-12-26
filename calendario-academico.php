@@ -27,9 +27,12 @@ $mesSiguiente = (clone $base)->modify('+1 month')->format('Y-m');
 $meses = array(1=>'Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre');
 $nombreMes = $meses[$mes] . ' ' . $anio;
 
-global $repository;
+global $repository, $CONTENIDO;
 $eventos = $repository ? $repository->read('eventos') : array();
 if (!is_array($eventos)) { $eventos = array(); }
+$eventos = array_values(array_filter($eventos, function($ev) {
+    return is_array($ev) && (!array_key_exists('activo', $ev) || (bool)$ev['activo']);
+}));
 
 function evento_en_fecha($ev, $ymd) {
     $ini = isset($ev['fecha_inicio']) ? trim((string)$ev['fecha_inicio']) : '';
@@ -71,8 +74,8 @@ function clase_categoria($cat) {
 <section class="pagina-interna">
     <div class="pagina-contenedor">
         <p class="pagina-eyebrow">Accesos directos</p>
-        <h1>Calendario Académico</h1>
-        <p class="pagina-intro">Consulta los días hábiles de clase, feriados, evaluaciones y actividades del período. La información se actualiza desde el panel docente.</p>
+        <h1><?php echo h(isset($CONTENIDO['CALENDARIO_TITULO']) && trim((string)$CONTENIDO['CALENDARIO_TITULO']) !== '' ? $CONTENIDO['CALENDARIO_TITULO'] : 'Calendario Académico'); ?></h1>
+        <p class="pagina-intro"><?php echo h(isset($CONTENIDO['CALENDARIO_INTRO']) && trim((string)$CONTENIDO['CALENDARIO_INTRO']) !== '' ? $CONTENIDO['CALENDARIO_INTRO'] : 'Consulta los días hábiles de clase, feriados, evaluaciones y actividades del período. La información se actualiza desde el panel docente.'); ?></p>
 
         <div class="calendario-wrap">
             <div class="calendario-nav">

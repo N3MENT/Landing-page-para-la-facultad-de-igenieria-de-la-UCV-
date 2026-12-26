@@ -52,6 +52,9 @@ require_once dirname(__FILE__) . '/repository.php';
 // 4b. Mapa de tablas normalizadas -> placeholders del sitio
 require_once dirname(__FILE__) . '/modulos_map.php';
 
+// 4c. Overrides guardados desde el panel docente (precedencia sobre la vista)
+require_once dirname(__FILE__) . '/admin_overrides.php';
+
 // 5. Cargar manejador de errores globales
 require_once dirname(__FILE__) . '/error_handler.php';
 
@@ -62,10 +65,13 @@ global $CONTENIDO, $CARRERAS, $TRIMESTRES, $APP_STATE, $repository;
 $CONTENIDO = $CONTENIDO ?? [];
 $CARRERAS = $CARRERAS ?? [];
 $TRIMESTRES = $TRIMESTRES ?? [];
+// Instantánea del contenido efectivo al inicio de la petición: permite a
+// admin_overrides_guardar_cambios() detectar únicamente lo editado en el panel.
+$CONTENIDO_BASE = array();
 
 class Bootstrap {
     public static function init() {
-        global $CONTENIDO, $CARRERAS, $TRIMESTRES, $APP_STATE, $repository;
+        global $CONTENIDO, $CARRERAS, $TRIMESTRES, $APP_STATE, $repository, $CONTENIDO_BASE;
 
         // En producción remota (Supabase o BD relacional), cargar desde el repositorio
         $isProduction = RepositoryFactory::isRemote();
@@ -118,6 +124,12 @@ class Bootstrap {
         if (class_exists('ModulosMap')) {
             ModulosMap::aplicar($CONTENIDO, $CARRERAS, $TRIMESTRES);
         }
+
+        // 8. Ediciones del panel docente: tienen la última palabra sobre la vista
+        if (function_exists('admin_overrides_aplicar')) {
+            admin_overrides_aplicar($CONTENIDO);
+        }
+        $CONTENIDO_BASE = $CONTENIDO;
 
         $APP_STATE = [
             'contenido' => $CONTENIDO,

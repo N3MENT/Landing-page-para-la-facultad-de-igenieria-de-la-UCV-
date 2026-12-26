@@ -22,6 +22,10 @@ $t = $repository->read('config_trimestres');
 if (!empty($t) && is_array($t)) {
     $TRIMESTRES = array_values(array_filter($t));
 }
+$gaDatos = $repository->read('config_Google_Analytics_ID');
+$gaId = is_array($gaDatos) ? (isset($gaDatos['GOOGLE_ANALYTICS_ID']) ? $gaDatos['GOOGLE_ANALYTICS_ID'] : (isset($gaDatos[0]) ? $gaDatos[0] : '')) : '';
+$gtmDatos = $repository->read('config_Google_Tag_Manager_ID');
+$gtmId = is_array($gtmDatos) ? (isset($gtmDatos['GOOGLE_TAG_MANAGER_ID']) ? $gtmDatos['GOOGLE_TAG_MANAGER_ID'] : (isset($gtmDatos[0]) ? $gtmDatos[0] : '')) : '';
 
 /**
  * Guarda un archivo subido desde el panel y devuelve la ruta relativa
@@ -49,7 +53,7 @@ function eliminar_archivo_contenido($clave, $valor) {
     if ($valor === '' || strpos($valor, '{{') !== false) {
         return;
     }
-    $subdir = (strpos($clave, 'GALERIA_ARCHIVO_') === 0) ? 'galeria' : 'uploads';
+    $subdir = (strpos($clave, 'GALERIA_ARCHIVO_') === 0 || $clave === 'TALENTO_IMAGEN') ? 'galeria' : 'uploads';
     borrar_archivo_admin($valor, $subdir);
 }
 
@@ -64,13 +68,15 @@ if (isset($_POST['borrar_imagen'])) {
             'HERO_IMAGEN_URL', 'HERO_VIDEO_URL',
             'NOTICIA_LIDER_IMG', 'IMAGEN_NOTICIA_2', 'IMAGEN_NOTICIA_3', 'IMAGEN_NOTICIA_4',
             'GALERIA_ARCHIVO_1', 'GALERIA_ARCHIVO_2', 'GALERIA_ARCHIVO_3',
-            'LOGO_ESCUELA_URL', 'LOGO_ISOTIPO_URL', 'LOGOS_OTROS_URL'
+            'LOGO_ESCUELA_URL', 'LOGO_ISOTIPO_URL', 'LOGOS_OTROS_URL',
+            'TALENTO_IMAGEN'
         );
         if (in_array($clave, $permitidas, true)) {
             $valor = isset($CONTENIDO[$clave]) ? $CONTENIDO[$clave] : '';
             eliminar_archivo_contenido($clave, $valor);
             $CONTENIDO[$clave] = '';
             $repository->write('config_textos', $CONTENIDO);
+            admin_overrides_guardar_cambios($CONTENIDO);
             $msg = 'Archivo eliminado correctamente.';
         } else {
             $msg = 'Solicitud no válida.';
@@ -93,13 +99,7 @@ if (isset($_POST['guardar_textos'])) {
             // campo del formulario      => clave de contenido, extensiones, tamaño máx, carpeta
             'file_hero_imagen'        => array('HERO_IMAGEN_URL', $imagenes, 10 * 1024 * 1024, 'uploads'),
             'file_hero_video'         => array('HERO_VIDEO_URL', $videos, 100 * 1024 * 1024, 'uploads'),
-            'file_lider_img'          => array('NOTICIA_LIDER_IMG', $imagenes, 10 * 1024 * 1024, 'uploads'),
-            'file_img_noticia_2'      => array('IMAGEN_NOTICIA_2', $imagenes, 10 * 1024 * 1024, 'uploads'),
-            'file_img_noticia_3'      => array('IMAGEN_NOTICIA_3', $imagenes, 10 * 1024 * 1024, 'uploads'),
-            'file_img_noticia_4'      => array('IMAGEN_NOTICIA_4', $imagenes, 10 * 1024 * 1024, 'uploads'),
-            'file_galeria_1'          => array('GALERIA_ARCHIVO_1', $imagenes, 10 * 1024 * 1024, 'galeria'),
-            'file_galeria_2'          => array('GALERIA_ARCHIVO_2', $imagenes, 10 * 1024 * 1024, 'galeria'),
-            'file_galeria_3'          => array('GALERIA_ARCHIVO_3', $imagenes, 10 * 1024 * 1024, 'galeria'),
+            'file_talento_imagen'     => array('TALENTO_IMAGEN', $imagenes, 10 * 1024 * 1024, 'galeria'),
             'file_logo_escuela'       => array('LOGO_ESCUELA_URL', $imagenes, 5 * 1024 * 1024, 'uploads'),
             'file_logo_isotipo'       => array('LOGO_ISOTIPO_URL', $imagenes, 5 * 1024 * 1024, 'uploads'),
             'file_logos_otros'        => array('LOGOS_OTROS_URL', $imagenes, 5 * 1024 * 1024, 'uploads')
@@ -148,8 +148,13 @@ if (isset($_POST['guardar_textos'])) {
 
         // 4) Guardar usando el repositorio (JSON o BD)
         $repository->write('config_textos', $CONTENIDO);
+        admin_overrides_guardar_cambios($CONTENIDO);
         $repository->write('config_carreras', $CARRERAS);
         $repository->write('config_trimestres', $TRIMESTRES);
+        $gaId = isset($_POST['ga_id']) ? trim($_POST['ga_id']) : '';
+        $gtmId = isset($_POST['gtm_id']) ? trim($_POST['gtm_id']) : '';
+        $repository->write('config_Google_Analytics_ID', array($gaId));
+        $repository->write('config_Google_Tag_Manager_ID', array($gtmId));
         if ($msg === '') {
             $msg = 'Cambios guardados.';
         }
@@ -161,7 +166,7 @@ function vista_previa($clave, $valor) {
     if ($valor === '' || strpos($valor, '{{') !== false) {
         return '';
     }
-    $subdir = (strpos($clave, 'GALERIA_ARCHIVO_') === 0) ? 'galeria' : 'uploads';
+    $subdir = (strpos($clave, 'GALERIA_ARCHIVO_') === 0 || $clave === 'TALENTO_IMAGEN') ? 'galeria' : 'uploads';
     $url = archivo_url($valor, $subdir);
     if ($url === '') {
         return '';
@@ -187,21 +192,7 @@ function valor_contenido($clave) {
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Calendario / Eventos</a></li>
-                <li><a href="servicios-academicos.php">Servicios académicos (PDFs)</a></li>
-                <li><a href="textos.php" class="activo">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="biblioteca.php">Biblioteca</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
-                <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
@@ -253,16 +244,45 @@ function valor_contenido($clave) {
                 </div>
 
                 <div class="grupo">
-                    <h3>Grilla 2x2 - Pilares</h3>
+                    <h3>Botones de Acción (CTA)</h3>
+                    <p class="nota">Textos y destinos de los botones principales del encabezado y del tablón de noticias.</p>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>CTA Inscripción</label><input type="text" name="ph_CTA_INSCRIPCION" value="<?php echo h(valor_contenido('CTA_INSCRIPCION')); ?>"></div>
+                        <div class="campo"><label>CTA Contacto o Visita</label><input type="text" name="ph_CTA_CONTACTO_O_VISITA" value="<?php echo h(valor_contenido('CTA_CONTACTO_O_VISITA')); ?>"></div>
+                    </div>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>CTA Ver Programas</label><input type="text" name="ph_CTA_VER_PROGRAMAS" value="<?php echo h(valor_contenido('CTA_VER_PROGRAMAS')); ?>"></div>
+                        <div class="campo"><label>CTA Más Noticias</label><input type="text" name="ph_CTA_MAS_NOTICIAS" value="<?php echo h(valor_contenido('CTA_MAS_NOTICIAS')); ?>"></div>
+                    </div>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>URL Botón Consultar Pénsum</label><input type="text" name="ph_CTA_PENSUM_URL" value="<?php echo h(valor_contenido('CTA_PENSUM_URL')); ?>" placeholder="index.php?tab=catalogo#programas"></div>
+                        <div class="campo"><label>URL Botón Trámites y Solicitudes</label><input type="text" name="ph_CTA_TRAMITES_URL" value="<?php echo h(valor_contenido('CTA_TRAMITES_URL')); ?>" placeholder="comisiones-tramites.php"></div>
+                    </div>
+                    <div class="campo"><label>URL Botón Ver todas las noticias</label><input type="text" name="ph_CTA_MAS_NOTICIAS_URL" value="<?php echo h(valor_contenido('CTA_MAS_NOTICIAS_URL')); ?>" placeholder="noticias.php"></div>
+                </div>
+
+                <div class="grupo">
+                    <h3>Proyección y Talento Estudiantil</h3>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Título</label><input type="text" name="ph_TALENTO_TITULO" value="<?php echo h(valor_contenido('TALENTO_TITULO')); ?>"></div>
+                        <div class="campo"><label>Texto del botón</label><input type="text" name="ph_TALENTO_BOTON" value="<?php echo h(valor_contenido('TALENTO_BOTON')); ?>"></div>
+                    </div>
+                    <div class="campo"><label>Texto descriptivo</label><textarea name="ph_TALENTO_TEXTO" rows="3"><?php echo h(valor_contenido('TALENTO_TEXTO')); ?></textarea></div>
+                    <div class="campo"><label>Enlace del botón</label><input type="text" name="ph_TALENTO_ENLACE" value="<?php echo h(valor_contenido('TALENTO_ENLACE')); ?>" placeholder="vida-estudiantil.php"></div>
+                    <div class="campo">
+                        <label>Fotografía del talento estudiantil</label>
+                        <input type="file" name="file_talento_imagen" accept="image/*">
+                        <?php $vp = vista_previa('TALENTO_IMAGEN', valor_contenido('TALENTO_IMAGEN')); if ($vp !== ''): ?>
+                            <p><img src="<?php echo h($vp); ?>" alt="" style="max-width:220px;border-radius:8px;border:1px solid #ddd;"></p>
+                            <button type="submit" name="borrar_imagen" value="TALENTO_IMAGEN" formnovalidate class="btn-modal btn-modal-peligro" style="padding:8px 16px;font-size:0.85rem;">Eliminar fotografía</button>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <div class="grupo">
+                    <h3>Accesos Directos y Etiqueta Descubrir</h3>
                     <div class="campo"><label>Etiqueta Descubrir</label><input type="text" name="ph_ETIQUETA_DESCUBRIR" value="<?php echo h(valor_contenido('ETIQUETA_DESCUBRIR')); ?>"></div>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Pilar 1</label><input type="text" name="ph_PILAR_1" value="<?php echo h(valor_contenido('PILAR_1')); ?>"></div>
-                        <div class="campo"><label>Pilar 2</label><input type="text" name="ph_PILAR_2" value="<?php echo h(valor_contenido('PILAR_2')); ?>"></div>
-                    </div>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Pilar 3</label><input type="text" name="ph_PILAR_3" value="<?php echo h(valor_contenido('PILAR_3')); ?>"></div>
-                        <div class="campo"><label>Pilar 4</label><input type="text" name="ph_PILAR_4" value="<?php echo h(valor_contenido('PILAR_4')); ?>"></div>
-                    </div>
+                    <p class="nota">Los destinos de las 6 tarjetas de Accesos Directos se configuran en <a href="servicios-academicos.php">Servicios académicos (PDFs)</a> y los botones de arriba.</p>
                 </div>
 
                 <div class="grupo">
@@ -275,54 +295,25 @@ function valor_contenido($clave) {
 
                 <div class="grupo">
                     <h3>Noticias y Novedades</h3>
-
-                    <h4 style="color:var(--azul-profundo);margin:0 0 10px;">Noticia Líder</h4>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Título</label><input type="text" name="ph_NOTICIA_LIDER_TITULO" value="<?php echo h(valor_contenido('NOTICIA_LIDER_TITULO')); ?>"></div>
-                        <div class="campo"><label>Fecha</label><input type="text" name="ph_NOTICIA_LIDER_FECHA" value="<?php echo h(valor_contenido('NOTICIA_LIDER_FECHA')); ?>"></div>
-                    </div>
-                    <div class="campo"><label>Resumen</label><input type="text" name="ph_NOTICIA_LIDER_RESUMEN" value="<?php echo h(valor_contenido('NOTICIA_LIDER_RESUMEN')); ?>"></div>
-                    <div class="campo">
-                        <label>Imagen de la Noticia Líder</label>
-                        <input type="file" name="file_lider_img" accept="image/*">
-                        <?php $vp = vista_previa('NOTICIA_LIDER_IMG', valor_contenido('NOTICIA_LIDER_IMG')); if ($vp !== ''): ?>
-                            <p><img src="<?php echo h($vp); ?>" alt="" style="max-width:220px;border-radius:8px;border:1px solid #ddd;"></p>
-                            <button type="submit" name="borrar_imagen" value="NOTICIA_LIDER_IMG" formnovalidate class="btn-modal btn-modal-peligro" style="padding:8px 16px;font-size:0.85rem;">Eliminar imagen</button>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php for ($n = 2; $n <= 4; $n++): ?>
-                    <hr style="border:none;border-top:1px solid #e1e5ea;margin:24px 0;">
-                    <h4 style="color:var(--azul-profundo);margin:0 0 10px;">Noticia <?php echo $n; ?></h4>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Categoría</label><input type="text" name="ph_CATEGORIA_NOTICIA_<?php echo $n; ?>" value="<?php echo h(valor_contenido('CATEGORIA_NOTICIA_' . $n)); ?>"></div>
-                        <div class="campo"><label>Título</label><input type="text" name="ph_TITULO_NOTICIA_<?php echo $n; ?>" value="<?php echo h(valor_contenido('TITULO_NOTICIA_' . $n)); ?>"></div>
-                    </div>
-                    <div class="campo"><label>Fecha</label><input type="text" name="ph_FECHA_NOTICIA_<?php echo $n; ?>" value="<?php echo h(valor_contenido('FECHA_NOTICIA_' . $n)); ?>"></div>
-                    <div class="campo">
-                        <label>Imagen de la Noticia <?php echo $n; ?></label>
-                        <input type="file" name="file_img_noticia_<?php echo $n; ?>" accept="image/*">
-                        <?php $vp = vista_previa('IMAGEN_NOTICIA_' . $n, valor_contenido('IMAGEN_NOTICIA_' . $n)); if ($vp !== ''): ?>
-                            <p><img src="<?php echo h($vp); ?>" alt="" style="max-width:220px;border-radius:8px;border:1px solid #ddd;"></p>
-                            <button type="submit" name="borrar_imagen" value="IMAGEN_NOTICIA_<?php echo $n; ?>" formnovalidate class="btn-modal btn-modal-peligro" style="padding:8px 16px;font-size:0.85rem;">Eliminar imagen</button>
-                        <?php endif; ?>
-                    </div>
-                    <?php endfor; ?>
+                    <p class="nota">Las noticias del tablón (líder y secundarias) se gestionan individualmente en <a href="noticias.php">Gestionar Noticias</a>: título, categoría, fecha, resumen, imagen, enlace, destacada, orden y visibilidad.</p>
                 </div>
 
                 <div class="grupo">
                     <h3>Galería / Reseñas (fotos)</h3>
-                    <p class="nota">Las fotos se muestran en la sección "Reseña" del landing. Los nombres y textos de cada reseña se editan en el módulo <a href="galeria.php">Reseñas</a>.</p>
-                    <?php for ($i = 1; $i <= 3; $i++): ?>
-                    <div class="campo">
-                        <label>Foto <?php echo $i; ?></label>
-                        <input type="file" name="file_galeria_<?php echo $i; ?>" accept="image/*">
-                        <?php $vp = vista_previa('GALERIA_ARCHIVO_' . $i, valor_contenido('GALERIA_ARCHIVO_' . $i)); if ($vp !== ''): ?>
-                            <p><img src="<?php echo h($vp); ?>" alt="" style="max-width:220px;border-radius:8px;border:1px solid #ddd;"></p>
-                            <button type="submit" name="borrar_imagen" value="GALERIA_ARCHIVO_<?php echo $i; ?>" formnovalidate class="btn-modal btn-modal-peligro" style="padding:8px 16px;font-size:0.85rem;">Eliminar foto <?php echo $i; ?></button>
-                        <?php endif; ?>
+                    <p class="nota">Las fotos, nombres y reseñas se editan en un solo lugar: <a href="galeria.php">Reseñas</a>.</p>
+                </div>
+
+                <div class="grupo">
+                    <h3>Buscador, Biblioteca y Solicitudes</h3>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Título de Áreas</label><input type="text" name="ph_TITULO_AREAS" value="<?php echo h(valor_contenido('TITULO_AREAS')); ?>"></div>
+                        <div class="campo"><label>Áreas de búsqueda (separadas por | )</label><input type="text" name="ph_AREAS_LISTA" value="<?php echo h(valor_contenido('AREAS_LISTA')); ?>"></div>
                     </div>
-                    <?php endfor; ?>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Título Biblioteca</label><input type="text" name="ph_BIBLIOTECA_TITULO" value="<?php echo h(valor_contenido('BIBLIOTECA_TITULO')); ?>"></div>
+                        <div class="campo"><label>Nota Biblioteca</label><input type="text" name="ph_BIBLIOTECA_NOTA" value="<?php echo h(valor_contenido('BIBLIOTECA_NOTA')); ?>"></div>
+                    </div>
+                    <div class="campo"><label>Prefijo de número de solicitud</label><input type="text" name="ph_NUMERO_SOLICITUD_PREFIJO" value="<?php echo h(valor_contenido('NUMERO_SOLICITUD_PREFIJO')); ?>" placeholder="SOL-"></div>
                 </div>
 
                 <div class="grupo">
@@ -371,34 +362,37 @@ function valor_contenido($clave) {
                         <div class="campo"><label>Teléfono</label><input type="text" name="ph_TELEFONO" value="<?php echo h(valor_contenido('TELEFONO')); ?>"></div>
                     </div>
                     <div class="campo"><label>Copyright</label><input type="text" name="ph_COPYRIGHT" value="<?php echo h(valor_contenido('COPYRIGHT')); ?>"></div>
+                    <h4 style="color:var(--azul-profundo);margin:16px 0 10px;">Enlaces Institucionales (texto y URL)</h4>
+                    <?php for ($i = 1; $i <= 4; $i++): ?>
                     <div class="campos-dobles">
-                        <div class="campo"><label>Enlace Institucional 1</label><input type="text" name="ph_ENLACE_INST_1" value="<?php echo h(valor_contenido('ENLACE_INST_1')); ?>"></div>
-                        <div class="campo"><label>Enlace Institucional 2</label><input type="text" name="ph_ENLACE_INST_2" value="<?php echo h(valor_contenido('ENLACE_INST_2')); ?>"></div>
+                        <div class="campo"><label>Enlace Institucional <?php echo $i; ?> (texto)</label><input type="text" name="ph_ENLACE_INST_<?php echo $i; ?>" value="<?php echo h(valor_contenido('ENLACE_INST_' . $i)); ?>"></div>
+                        <div class="campo"><label>Enlace Institucional <?php echo $i; ?> (URL)</label><input type="text" name="ph_ENLACE_INST_<?php echo $i; ?>_URL" value="<?php echo h(valor_contenido('ENLACE_INST_' . $i . '_URL')); ?>"></div>
                     </div>
-                    <div class="campo"><label>Enlace Institucional 3</label><input type="text" name="ph_ENLACE_INST_3" value="<?php echo h(valor_contenido('ENLACE_INST_3')); ?>"></div>
+                    <?php endfor; ?>
+                    <h4 style="color:var(--azul-profundo);margin:16px 0 10px;">Enlaces Legales (texto y URL)</h4>
+                    <?php for ($i = 1; $i <= 3; $i++): ?>
                     <div class="campos-dobles">
-                        <div class="campo"><label>Enlace Legal 1</label><input type="text" name="ph_ENLACE_LEGAL_1" value="<?php echo h(valor_contenido('ENLACE_LEGAL_1')); ?>"></div>
-                        <div class="campo"><label>Enlace Legal 2</label><input type="text" name="ph_ENLACE_LEGAL_2" value="<?php echo h(valor_contenido('ENLACE_LEGAL_2')); ?>"></div>
+                        <div class="campo"><label>Enlace Legal <?php echo $i; ?> (texto)</label><input type="text" name="ph_ENLACE_LEGAL_<?php echo $i; ?>" value="<?php echo h(valor_contenido('ENLACE_LEGAL_' . $i)); ?>"></div>
+                        <div class="campo"><label>Enlace Legal <?php echo $i; ?> (URL)</label><input type="text" name="ph_ENLACE_LEGAL_<?php echo $i; ?>_URL" value="<?php echo h(valor_contenido('ENLACE_LEGAL_' . $i . '_URL')); ?>"></div>
                     </div>
-                    <div class="campo"><label>Enlace Legal 3</label><input type="text" name="ph_ENLACE_LEGAL_3" value="<?php echo h(valor_contenido('ENLACE_LEGAL_3')); ?>"></div>
+                    <?php endfor; ?>
+                    <h4 style="color:var(--azul-profundo);margin:16px 0 10px;">Redes Sociales (nombres)</h4>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Red 1</label><input type="text" name="ph_REDES_1" value="<?php echo h(valor_contenido('REDES_1')); ?>"></div>
+                        <div class="campo"><label>Red 2</label><input type="text" name="ph_REDES_2" value="<?php echo h(valor_contenido('REDES_2')); ?>"></div>
+                    </div>
+                    <div class="campos-dobles">
+                        <div class="campo"><label>Red 3</label><input type="text" name="ph_REDES_3" value="<?php echo h(valor_contenido('REDES_3')); ?>"></div>
+                        <div class="campo"><label>Red 4</label><input type="text" name="ph_REDES_4" value="<?php echo h(valor_contenido('REDES_4')); ?>"></div>
+                    </div>
                 </div>
 
                 <div class="grupo">
-                    <h3>Ficha de Carrera</h3>
+                    <h3>Analítica (opcional)</h3>
                     <div class="campos-dobles">
-                        <div class="campo"><label>Título Catálogo</label><input type="text" name="ph_TITULO_CATALOGO" value="<?php echo h(valor_contenido('TITULO_CATALOGO')); ?>"></div>
-                        <div class="campo"><label>Título Otorgado</label><input type="text" name="ph_TITULO_OTORGADO" value="<?php echo h(valor_contenido('TITULO_OTORGADO')); ?>"></div>
+                        <div class="campo"><label>Google Analytics ID</label><input type="text" name="ga_id" value="<?php echo h(isset($gaId) ? $gaId : ''); ?>" placeholder="G-XXXXXXXXXX"></div>
+                        <div class="campo"><label>Google Tag Manager ID</label><input type="text" name="gtm_id" value="<?php echo h(isset($gtmId) ? $gtmId : ''); ?>" placeholder="GTM-XXXXXXX"></div>
                     </div>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Código Oficial</label><input type="text" name="ph_CODIGO_OFICIAL" value="<?php echo h(valor_contenido('CODIGO_OFICIAL')); ?>"></div>
-                        <div class="campo"><label>Duración (trimestres)</label><input type="text" name="ph_DURACION_TRIMESTRES" value="<?php echo h(valor_contenido('DURACION_TRIMESTRES')); ?>"></div>
-                    </div>
-                    <div class="campos-dobles">
-                        <div class="campo"><label>Modalidad</label><input type="text" name="ph_MODALIDAD" value="<?php echo h(valor_contenido('MODALIDAD')); ?>"></div>
-                        <div class="campo"><label>Créditos</label><input type="text" name="ph_CREDITOS" value="<?php echo h(valor_contenido('CREDITOS')); ?>"></div>
-                    </div>
-                    <div class="campo"><label>Plan de Estudios</label><input type="text" name="ph_PLAN_ESTUDIOS" value="<?php echo h(valor_contenido('PLAN_ESTUDIOS')); ?>"></div>
-                    <div class="campo"><label>Requisitos</label><input type="text" name="ph_REQUISITOS" value="<?php echo h(valor_contenido('REQUISITOS')); ?>"></div>
                 </div>
 
                 <div class="grupo">

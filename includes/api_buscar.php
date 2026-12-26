@@ -6,6 +6,7 @@
 require_once dirname(__FILE__) . '/../config/config.php';
 require_once dirname(__FILE__) . '/storage.php';
 require_once dirname(__FILE__) . '/repository.php';
+require_once dirname(__FILE__) . '/functions.php';
 require_once dirname(__FILE__) . '/bootstrap.php';
 
 /**
@@ -62,7 +63,7 @@ if ($q !== '') {
 
     // Buscar en eventos
     $repo = RepositoryFactory::getRepository();
-    $eventos = $repo->read('eventos');
+    $eventos = eventos_activos();
     if (is_array($eventos)) {
         foreach ($eventos as $e) {
             if (!is_array($e)) {

@@ -224,4 +224,17 @@ function verificarCsrf($token) {
 function requiereAdmin() {
     require_admin();
 }
+
+/**
+ * Eventos visibles para el público (excluye los desactivados desde el panel).
+ */
+function eventos_activos() {
+    global $repository;
+    if (!$repository) { return array(); }
+    $lista = $repository->read('eventos');
+    if (!is_array($lista)) { return array(); }
+    return array_values(array_filter($lista, function($ev) {
+        return is_array($ev) && (!array_key_exists('activo', $ev) || (bool)$ev['activo']);
+    }));
+}
 ?>

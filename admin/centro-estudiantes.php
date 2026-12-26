@@ -10,12 +10,6 @@ global $repository, $CONTENIDO;
 $msg = '';
 $msgError = false;
 
-// Cargar valores guardados
-$guardado = $repository->read('config_textos');
-if (!empty($guardado) && is_array($guardado)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado);
-}
-
 function ce_admin_valor($clave) {
     global $CONTENIDO;
     return isset($CONTENIDO[$clave]) ? $CONTENIDO[$clave] : '';
@@ -125,20 +119,7 @@ if (isset($_POST['guardar_centro'])) {
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="biblioteca.php">Biblioteca</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php" class="activo">Centro de Estudiantes</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
-                <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>

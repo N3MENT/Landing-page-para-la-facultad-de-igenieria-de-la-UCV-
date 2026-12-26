@@ -6,11 +6,6 @@ requiereAdmin();
 
 global $repository, $CONTENIDO;
 
-$guardado = $repository->read('config_textos');
-if (!empty($guardado) && is_array($guardado)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado);
-}
-
 $msg = '';
 $msgError = false;
 
@@ -37,6 +32,7 @@ if (isset($_POST['borrar_libro'])) {
             borrar_archivo_admin($valor, 'libros');
             $CONTENIDO[$clave] = '';
             $repository->write('config_textos', $CONTENIDO);
+            admin_overrides_guardar_cambios($CONTENIDO);
             $msg = 'Archivo eliminado correctamente.';
         } else {
             $msg = 'Solicitud no válida.';
@@ -98,6 +94,7 @@ if (isset($_POST['guardar_biblioteca'])) {
             }
         }
         $repository->write('config_textos', $CONTENIDO);
+        admin_overrides_guardar_cambios($CONTENIDO);
         if ($msg === '') {
             $msg = 'Libro guardado correctamente.';
         }
@@ -129,16 +126,7 @@ $urlLibro = ($urlLibroTmp !== '') ? ((strpos($urlLibroTmp, 'data/') === 0) ? ('.
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="biblioteca.php" class="activo">Biblioteca</a></li>
-                <li><a href="departamentos.php">Departamentos</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>

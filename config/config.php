@@ -177,6 +177,9 @@ $CONTENIDO = array(
     'CTA_INSCRIPCION' => '{{CTA_INSCRIPCION}}',
     'CTA_CONTACTO_O_VISITA' => '{{CTA_CONTACTO_O_VISITA}}',
     'CTA_VER_PROGRAMAS' => '{{CTA_VER_PROGRAMAS}}',
+    'CTA_PENSUM_URL' => '',
+    'CTA_TRAMITES_URL' => '',
+    'CTA_MAS_NOTICIAS_URL' => '',
 
     // Manifiesto
     'MANIFIESTO_LINEA_1' => '{{MANIFIESTO_LINEA_1}}',
@@ -236,6 +239,25 @@ $CONTENIDO = array(
     'NOTICIA_LIDER_IMG' => '{{NOTICIA_LIDER_IMG}}',
     'CTA_MAS_NOTICIAS' => '{{CTA_MAS_NOTICIAS}}',
 
+    // Proyección y Talento Estudiantil
+    'TALENTO_TITULO' => '',
+    'TALENTO_TEXTO' => '',
+    'TALENTO_IMAGEN' => '',
+    'TALENTO_BOTON' => '',
+    'TALENTO_ENLACE' => '',
+
+    // Accesos Directos (URLs)
+    'ACCESO_CALENDARIO_URL' => '',
+    'ACCESO_PROGRAMACION_URL' => '',
+    'ACCESO_TEG_URL' => '',
+    'ACCESO_SERVICIO_URL' => '',
+    'ACCESO_CAMPUS_URL' => '',
+    'ACCESO_CONTROL_URL' => '',
+
+    // Calendario Académico (encabezado)
+    'CALENDARIO_TITULO' => 'Calendario Académico',
+    'CALENDARIO_INTRO' => 'Consulta los días hábiles de clase, feriados, evaluaciones y actividades del período. La información se actualiza desde el panel docente.',
+
     // Noticias secundarias
     'CATEGORIA_NOTICIA_2' => '{{CATEGORIA_NOTICIA_2}}',
     'TITULO_NOTICIA_2' => '{{TITULO_NOTICIA_2}}',
@@ -268,6 +290,7 @@ $CONTENIDO = array(
     'CITA_DESTACADA' => '{{CITA_DESTACADA}}',
     'AUTOR_CITA' => '{{AUTOR_CITA}}',
     'ENLACE_PERFIL' => '{{ENLACE_PERFIL}}',
+    'BIOGRAFIA' => '{{BIOGRAFIA}}',
 
     // Buscador / Áreas
     'TITULO_AREAS' => '{{TITULO_AREAS}}',
@@ -289,9 +312,19 @@ $CONTENIDO = array(
     'ENLACE_INST_1' => '{{ENLACE_INST_1}}',
     'ENLACE_INST_2' => '{{ENLACE_INST_2}}',
     'ENLACE_INST_3' => '{{ENLACE_INST_3}}',
+    'ENLACE_INST_4' => '{{ENLACE_INST_4}}',
+    'ENLACE_INST_1_URL' => '',
+    'ENLACE_INST_2_URL' => '',
+    'ENLACE_INST_3_URL' => '',
+    'ENLACE_INST_4_URL' => '',
     'ENLACE_LEGAL_1' => '{{ENLACE_LEGAL_1}}',
     'ENLACE_LEGAL_2' => '{{ENLACE_LEGAL_2}}',
     'ENLACE_LEGAL_3' => '{{ENLACE_LEGAL_3}}',
+    'ENLACE_LEGAL_1_URL' => '',
+    'ENLACE_LEGAL_2_URL' => '',
+    'ENLACE_LEGAL_3_URL' => '',
+    'BIBLIOTECA_TITULO' => '',
+    'BIBLIOTECA_NOTA' => '',
 
     // FAQ
     'FAQ_ITEMS' => array(),

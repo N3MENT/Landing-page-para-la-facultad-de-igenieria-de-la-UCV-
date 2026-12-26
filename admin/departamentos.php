@@ -9,12 +9,6 @@ global $repository, $CONTENIDO;
 
 $msg = '';
 
-// Cargar valores guardados
-$guardado = $repository->read('config_textos');
-if (!empty($guardado) && is_array($guardado)) {
-    $CONTENIDO = array_merge($CONTENIDO, $guardado);
-}
-
 if (isset($_POST['guardar_departamentos'])) {
     if (!isset($_POST['csrf_token']) || !verificarCsrf($_POST['csrf_token'])) {
         $msg = 'Token de seguridad inválido.';
@@ -24,6 +18,7 @@ if (isset($_POST['guardar_departamentos'])) {
         for ($i = 1; $i <= 6; $i++) {
             $nombre = isset($_POST['nombre_dep' . $i]) ? trim($_POST['nombre_dep' . $i]) : '';
             $CONTENIDO['DEPARTAMENTO_NOMBRE_' . $i] = $nombre;
+            $CONTENIDO['DEPARTAMENTO_DESC_' . $i] = isset($_POST['desc_dep' . $i]) ? trim($_POST['desc_dep' . $i]) : '';
 
             // Imagen subida desde el panel (Supabase Storage / Blob / disco local)
             if (isset($_FILES['foto_dep' . $i]) && $_FILES['foto_dep' . $i]['error'] === UPLOAD_ERR_OK) {
@@ -42,6 +37,7 @@ if (isset($_POST['guardar_departamentos'])) {
         }
 
         if ($repository->write('config_textos', $CONTENIDO)) {
+            admin_overrides_guardar_cambios($CONTENIDO);
             $msg = 'Departamentos actualizados correctamente.';
         } else {
             $msg = 'No se pudo guardar.';
@@ -61,6 +57,7 @@ if (isset($_POST['eliminar_foto']) && is_numeric($_POST['eliminar_foto'])) {
         }
         $CONTENIDO['DEPARTAMENTO_ARCHIVO_' . $idx] = '';
         if ($repository->write('config_textos', $CONTENIDO)) {
+            admin_overrides_guardar_cambios($CONTENIDO);
             $msg = 'Imagen eliminada.';
         } else {
             $msg = 'No se pudo eliminar la imagen.';
@@ -80,19 +77,7 @@ if (isset($_POST['eliminar_foto']) && is_numeric($_POST['eliminar_foto'])) {
     <div class="admin-wrap">
         <aside class="admin-sidebar">
             <h3>Panel Docente</h3>
-            <ul>
-                <li><a href="index.php">Dashboard</a></li>
-                <li><a href="horarios.php">Horarios</a></li>
-                <li><a href="eventos.php">Eventos</a></li>
-                <li><a href="textos.php">Textos y Contenidos</a></li>
-                <li><a href="investigacion.php">Investigación</a></li>
-                <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
-                <li><a href="galeria.php">Reseñas</a></li>
-                <li><a href="departamentos.php" class="activo">Departamentos (landing)</a></li>
-                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
-                <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
-                <li><a href="pensum.php">Pensum</a></li>
-            </ul>
+            <?php include 'sidebar.php'; ?>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>
         </aside>
@@ -120,6 +105,10 @@ if (isset($_POST['eliminar_foto']) && is_numeric($_POST['eliminar_foto'])) {
                     <div class="campo">
                         <label>Nombre</label>
                         <input type="text" name="nombre_dep<?php echo $i; ?>" value="<?php echo h(isset($CONTENIDO['DEPARTAMENTO_NOMBRE_' . $i]) ? $CONTENIDO['DEPARTAMENTO_NOMBRE_' . $i] : ''); ?>" placeholder="{{DEPARTAMENTO_NOMBRE_<?php echo $i; ?>}}">
+                    </div>
+                    <div class="campo">
+                        <label>Descripción breve</label>
+                        <textarea name="desc_dep<?php echo $i; ?>" rows="2"><?php echo h(isset($CONTENIDO['DEPARTAMENTO_DESC_' . $i]) ? $CONTENIDO['DEPARTAMENTO_DESC_' . $i] : ''); ?></textarea>
                     </div>
                     <div class="campo">
                         <label>Imagen / Ícono</label>

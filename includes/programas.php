@@ -9,7 +9,7 @@ global $CARRERAS, $TRIMESTRES, $CONTENIDO;
 $repository = RepositoryFactory::getRepository();
 $precios = $repository->read('precios');
 $horarios = $repository->read('horarios');
-$eventos = $repository->read('eventos');
+$eventos = eventos_activos();
 
 $archivoPensum = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIVO'] : '';
 $urlPensum = archivo_url($archivoPensum, 'pensum');
