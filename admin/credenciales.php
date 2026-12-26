@@ -103,6 +103,7 @@ if (isset($_POST['guardar_credenciales'])) {
                 <li><a href="investigacion.php">Investigación</a></li>
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="credenciales.php" class="activo">Cambiar Clave/Usuario</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
             </ul>

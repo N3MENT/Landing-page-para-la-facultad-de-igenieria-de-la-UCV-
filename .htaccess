@@ -17,6 +17,13 @@ Options -Indexes
 # RewriteCond %{REQUEST_FILENAME} !-f
 # RewriteCond %{REQUEST_FILENAME} !-d
 # RewriteRule ^(.*)$ index.php [L]
+
+# Departamentos Académicos (vista general y subpáginas)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^departamentos/?$ departamentos.php [L]
+    RewriteRule ^departamentos/([a-z0-9-]+)/?$ departamento-detalle.php?dep=$1 [L,QSA]
+</IfModule>
 # --- Límites de subida para la biblioteca (solo aplica con Apache + mod_php) ---
 <IfModule php_module>
     php_value upload_max_filesize 32M

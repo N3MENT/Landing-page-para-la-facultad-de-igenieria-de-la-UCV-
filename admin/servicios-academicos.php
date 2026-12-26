@@ -180,6 +180,7 @@ $campusUrl = isset($CONTENIDO['ACCESO_CAMPUS_URL']) ? $CONTENIDO['ACCESO_CAMPUS_
                 <li><a href="horarios.php">Horarios</a></li>
                 <li><a href="eventos.php">Calendario / Eventos</a></li>
                 <li><a href="servicios-academicos.php" class="activo">Servicios académicos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="textos.php">Textos y Contenidos</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
             </ul>

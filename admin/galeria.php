@@ -84,6 +84,7 @@ for ($i = 1; $i <= 3; $i++) {
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php" class="activo">Reseñas</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                             <li><a href="pensum.php">Pensum</a></li>
             </ul>
             <br>

@@ -62,6 +62,7 @@ function inv_admin_valor($clave) {
                 <li><a href="investigacion.php" class="activo">Investigación</a></li>
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
             </ul>

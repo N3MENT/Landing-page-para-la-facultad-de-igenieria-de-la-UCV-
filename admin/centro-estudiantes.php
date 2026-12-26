@@ -135,6 +135,7 @@ if (isset($_POST['guardar_centro'])) {
                 <li><a href="investigacion.php">Investigación</a></li>
                 <li><a href="centro-estudiantes.php" class="activo">Centro de Estudiantes</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
             </ul>

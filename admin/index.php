@@ -26,6 +26,7 @@ requiereAdmin();
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php">Reseñas</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
                 <li><a href="aspirantes.php">Aspirantes / Contactos</a></li>
@@ -50,6 +51,7 @@ requiereAdmin();
                     <a class="btn-guardar" href="horarios.php">Gestionar Horarios</a>
                     <a class="btn-guardar" href="eventos.php">Calendario / Eventos</a>
                     <a class="btn-guardar" href="servicios-academicos.php">Servicios académicos (PDFs)</a>
+                    <a class="btn-guardar" href="departamentos-contenido.php">Contenido de Departamentos</a>
                     <a class="btn-guardar" href="textos.php">Editar Textos</a>
                     <a class="btn-guardar" href="centro-estudiantes.php">Centro de Estudiantes</a>
                     <a class="btn-guardar" href="perfiles.php">Modificar Perfil / Bibliografía</a>
@@ -74,6 +76,11 @@ requiereAdmin();
                         <h4 style="margin-top:0;color:var(--azul-profundo);">Servicios académicos (PDFs)</h4>
                         <p style="color:#555;font-size:0.9rem;">Normativa TEG, programación docente por profesor, servicio comunitario y Campus Virtual.</p>
                         <a class="btn-guardar" href="servicios-academicos.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
+                    </div>
+                    <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
+                        <h4 style="margin-top:0;color:var(--azul-profundo);">Contenido de Departamentos</h4>
+                        <p style="color:#555;font-size:0.9rem;">Jefatura, banner, asignaturas con programa sinóptico, laboratorios y planta profesoral.</p>
+                        <a class="btn-guardar" href="departamentos-contenido.php" style="display:inline-block;margin-top:10px;font-size:0.9rem;padding:8px 16px;">Abrir</a>
                     </div>
                     <div style="background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 10px 40px rgba(0,0,0,0.05);">
                         <h4 style="margin-top:0;color:var(--azul-profundo);">Textos y Contenidos</h4>

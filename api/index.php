@@ -38,6 +38,11 @@ if ($uri === '/' || $uri === '') {
     $target = '/admin/index.php';
 } elseif ($uri === '/api') {
     $target = '/api/health.php';
+} elseif ($uri === '/departamentos') {
+    $target = '/departamentos.php';
+} elseif (preg_match('#^/departamentos/([a-z0-9-]+)$#i', $uri, $match)) {
+    $target = '/departamento-detalle.php';
+    $_GET['dep'] = strtolower($match[1]);
 } else {
     $target = $uri;
 }

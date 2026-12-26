@@ -198,6 +198,7 @@ function valor_contenido($clave) {
                 <li><a href="galeria.php">Reseñas</a></li>
                 <li><a href="biblioteca.php">Biblioteca</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliografía</a></li>
                 <li><a href="pensum.php">Pensum</a></li>
             </ul>

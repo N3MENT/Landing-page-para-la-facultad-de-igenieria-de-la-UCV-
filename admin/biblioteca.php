@@ -137,6 +137,7 @@ $urlLibro = ($urlLibroTmp !== '') ? ((strpos($urlLibroTmp, 'data/') === 0) ? ('.
                 <li><a href="galeria.php">Reseñas</a></li>
                 <li><a href="biblioteca.php" class="activo">Biblioteca</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
             </ul>
             <br>
             <a href="logout.php" style="color:#ffb3b3;">Cerrar sesión</a>

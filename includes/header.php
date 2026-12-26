@@ -8,6 +8,7 @@ require_once dirname(__FILE__) . '/analytics.php';
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo (isset($tituloPagina) && $tituloPagina !== '') ? h($tituloPagina) . ' | ' . placeholder('NOMBRE_INSTITUCION') : placeholder('NOMBRE_INSTITUCION'); ?></title>
+    <?php if (!empty($paginaBaseHref)): ?><base href="<?php echo h($paginaBaseHref); ?>"><?php endif; ?>
     <link rel="stylesheet" href="<?php echo h(BASE_URL); ?>assets/css/style.css">
     <?php
     if (isset($analytics)) {
@@ -24,7 +25,7 @@ if (isset($analytics)) {
 ?>
 
     <!-- Skip Link for Accessibility -->
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="<?php echo !empty($paginaBaseHref) ? h(strtok($_SERVER['REQUEST_URI'], '?')) . '#main-content' : '#main-content'; ?>" class="skip-link">Saltar al contenido principal</a>
 
     <?php
     $logoIsotipo = isset($CONTENIDO['LOGO_ISOTIPO_URL']) ? $CONTENIDO['LOGO_ISOTIPO_URL'] : '';
@@ -117,7 +118,7 @@ if (isset($analytics)) {
     <a href="biblioteca.php" class="btn-biblioteca-flotante" title="Biblioteca">Biblioteca</a>
 
     <!-- Botón flotante Menú (☰) -->
-    <a href="#" id="btnScrollMenu" class="btn-scroll-menu" title="Menú" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="drawerMenu" data-drawer-target="drawerMenu">☰</a>
+    <a href="<?php echo !empty($paginaBaseHref) ? h(strtok($_SERVER['REQUEST_URI'], '?')) . '#drawerMenu' : '#'; ?>" id="btnScrollMenu" class="btn-scroll-menu" title="Menú" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="drawerMenu" data-drawer-target="drawerMenu">☰</a>
 
     <!-- Cajones laterales (drawer) -->
     <div class="drawer-overlay" id="drawerOverlay"></div>
@@ -140,7 +141,7 @@ if (isset($analytics)) {
                 <ul>
             <li><a href="index.php">Inicio</a></li>
             <li><a href="index.php#mvv">La Escuela</a></li>
-            <li><a href="index.php#departamentos">Departamentos</a></li>
+            <li><a href="departamentos.php">Departamentos</a></li>
             <li><a href="pregrado.php">Pregrado</a></li>
             <li><a href="comisiones-tramites.php">Comisiones y Trámites</a></li>
             <li><a href="investigacion.php">Postgrado e Investigación</a></li>

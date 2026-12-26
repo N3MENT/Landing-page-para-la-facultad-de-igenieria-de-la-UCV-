@@ -82,6 +82,7 @@ $archivoActual = isset($CONTENIDO['PENSUM_ARCHIVO']) ? $CONTENIDO['PENSUM_ARCHIV
                 <li><a href="centro-estudiantes.php">Centro de Estudiantes</a></li>
                 <li><a href="galeria.php">Rese�as</a></li>
                 <li><a href="departamentos.php">Departamentos</a></li>
+                <li><a href="departamentos-contenido.php">Contenido de Departamentos</a></li>
                 <li><a href="perfiles.php">Perfil / Bibliograf�a</a></li>
                 <li><a href="pensum.php" class="activo">Pensum</a></li>
             </ul>

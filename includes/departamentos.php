@@ -29,7 +29,7 @@ if (empty($departamentos)) {
                 <div class="dep-cuerpo">
                     <h3 class="dep-nombre"><?php echo placeholder('DEPARTAMENTO_NOMBRE_' . $i); ?></h3>
                     <p class="dep-desc"><?php echo placeholder('DEPARTAMENTO_DESC_' . $i); ?></p>
-                    <a class="dep-link" href="departamento.php?dep=departamento-<?php echo $i; ?>">Explorar Departamento</a>
+                    <a class="dep-link" href="departamentos.php">Ver Departamento</a>
                 </div>
             </article>
             <?php endfor; ?>
@@ -42,7 +42,7 @@ if (empty($departamentos)) {
                 $enlace = isset($dep['enlace']) ? destino_url($dep['enlace'], '', array('#contacto', '#')) : '';
                 $slug = slug_texto($nombre);
                 if ($enlace === '') {
-                    $enlace = 'departamento.php?dep=' . ($slug !== '' ? rawurlencode($slug) : 'departamento');
+                    $enlace = $slug !== '' ? ('departamentos/' . rawurlencode($slug)) : 'departamentos.php';
                 }
                 $imgUrl = archivo_url($imagen, 'departamentos');
                 if ($imgUrl === '' && $imagen !== '') { $imgUrl = $imagen; }
@@ -62,7 +62,7 @@ if (empty($departamentos)) {
                     <?php if ($descripcion !== ''): ?>
                         <p class="dep-desc"><?php echo h($descripcion); ?></p>
                     <?php endif; ?>
-                    <a class="dep-link" href="<?php echo h($enlace); ?>">Explorar Departamento</a>
+                    <a class="dep-link" href="<?php echo h($enlace); ?>">Ver Departamento</a>
                 </div>
             </article>
             <?php endforeach; ?>
