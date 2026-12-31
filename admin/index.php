@@ -32,7 +32,9 @@ requiereAdmin();
                 <div style="display:flex; gap:15px; flex-wrap:wrap;">
                     <a class="btn-guardar" href="horarios.php">Gestionar Horarios</a>
                     <a class="btn-guardar" href="eventos.php">Calendario / Eventos</a>
+                    <a class="btn-guardar" href="noticias.php">Noticias y Avisos</a>
                     <a class="btn-guardar" href="servicios-academicos.php">Servicios académicos (PDFs)</a>
+                    <a class="btn-guardar" href="la-escuela.php">La Escuela</a>
                     <a class="btn-guardar" href="departamentos-contenido.php">Contenido de Departamentos</a>
                     <a class="btn-guardar" href="textos.php">Editar Textos</a>
                     <a class="btn-guardar" href="centro-estudiantes.php">Centro de Estudiantes</a>

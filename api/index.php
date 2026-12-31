@@ -38,6 +38,8 @@ if ($uri === '/' || $uri === '') {
     $target = '/admin/index.php';
 } elseif ($uri === '/api') {
     $target = '/api/health.php';
+} elseif ($uri === '/la-escuela') {
+    $target = '/la-escuela.php';
 } elseif ($uri === '/departamentos') {
     $target = '/departamentos.php';
 } elseif (preg_match('#^/departamentos/([a-z0-9-]+)$#i', $uri, $match)) {

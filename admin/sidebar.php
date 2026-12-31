@@ -13,6 +13,7 @@ $opciones = array(
     'departamentos.php'           => 'Departamentos (landing)',
     'departamentos-contenido.php' => 'Contenido de Departamentos',
     'textos.php'                  => 'Textos y Contenidos',
+    'la-escuela.php'              => 'La Escuela',
     'investigacion.php'           => 'Investigación',
     'centro-estudiantes.php'      => 'Centro de Estudiantes',
     'biblioteca.php'              => 'Biblioteca',

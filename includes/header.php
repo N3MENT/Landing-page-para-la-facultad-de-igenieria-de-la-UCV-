@@ -108,8 +108,11 @@ if (isset($analytics)) {
     .hero-ctas .btn-cta-secundario:hover { box-shadow: 2px 2px 0 rgba(255,255,255,0.35); }
     </style>
 
-    <!-- Botón flotante Centro de Estudiantes (a la izquierda del de Investigación) -->
+    <!-- Botón flotante Centro de Estudiantes -->
     <a href="centro-de-estudiantes.php" class="btn-centro-estudiantes-flotante" title="Centro de Estudiantes">Centro de Estudiantes</a>
+
+    <!-- Botón flotante La Escuela (junto a Investigación y Biblioteca) -->
+    <a href="la-escuela.php" class="btn-escuela-flotante" title="La Escuela">La Escuela</a>
 
     <!-- Botón flotante Investigación (junto al de Biblioteca) -->
     <a href="investigacion.php" class="btn-investigacion-flotante" title="Área de Investigación">Investigación</a>
@@ -140,7 +143,7 @@ if (isset($analytics)) {
 
                 <ul>
             <li><a href="index.php">Inicio</a></li>
-            <li><a href="index.php#mvv">La Escuela</a></li>
+            <li><a href="la-escuela.php">La Escuela</a></li>
             <li><a href="departamentos.php">Departamentos</a></li>
             <li><a href="pregrado.php">Pregrado</a></li>
             <li><a href="comisiones-tramites.php">Comisiones y Trámites</a></li>
